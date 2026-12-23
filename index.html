@@ -4,922 +4,496 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="Lab Partículas" />
-  <meta name="description" content="Laboratorio de introducción a la física de partículas y cuántica — Estudiante: Claudio Miranda Obreque." />
-  <title>Laboratorio de introducción a la física de partículas y cuántica — Claudio Miranda Obreque</title>
+  <title>Laboratorio de Aceleradores de Partículas — Claudio Miranda Obreque</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
     :root {
-      --bg: #000000;
-      --bg-2: #090909;
-      --card: #101010;
-      --card-hi: #161616;
-      --border: #232323;
-      --border-hi: #3a3a3a;
-      --text: #f3f2ee;
-      --muted: #9f9f98;
-      --dim: #6f6f69;
-      --amber: #e6a23c;
-      --amber-soft: rgba(230, 162, 60, 0.13);
-      --ok: #6abf7b;
-      --ok-soft: rgba(106, 191, 123, 0.12);
-      --err: #e05a47;
-      --err-soft: rgba(224, 90, 71, 0.12);
-      --steel: #97a8ba;
-      --steel-soft: rgba(151, 168, 186, 0.11);
-      --ivory: #ebe8df;
-      --brass: #c9a25f;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --serif: Georgia, "Times New Roman", Cambria, serif;
+      --bg:#000; --bg-2:#0a0a0a; --card:#101010; --card-hi:#171717;
+      --border:#232323; --border-hi:#3a3a3a; --text:#f3f2ee; --muted:#9f9f98; --dim:#6f6f69;
+      --amber:#e6a23c; --amber-soft:rgba(230,162,60,.13);
+      --ok:#6abf7b; --ok-soft:rgba(106,191,123,.12);
+      --err:#e05a47; --err-soft:rgba(224,90,71,.12);
+      --steel:#97a8ba; --steel-soft:rgba(151,168,186,.11);
+      --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      --serif:Georgia,Cambria,serif;
     }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--text);
-      font-family: var(--sans); line-height: 1.54;
-      -webkit-font-smoothing: antialiased; min-height: 100%;
-    }
-    button, select, input, textarea { font-family: inherit; color: inherit; }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.58;-webkit-font-smoothing:antialiased}
+    button,select,input,textarea{font-family:inherit;color:inherit}
 
-    /* ==================== PORTADA ESTILO LABORATORIO-IMAGEN ==================== */
-    #cover-screen {
-      min-height: 100vh; min-height: 100dvh;
-      background: #000000;
-      padding: 36px 18px 56px;
-    }
-    .cover-wrap { max-width: 920px; margin: 0 auto; }
-    .cover-eyebrow {
-      font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--amber); margin: 0 0 10px;
-    }
-    .cover-h1 {
-      font-family: var(--serif); font-weight: 700;
-      font-size: clamp(2rem, 5.4vw, 3.25rem); line-height: 1.09;
-      letter-spacing: -0.02em; margin: 0 0 12px; color: var(--text);
-    }
-    .cover-lead {
-      color: var(--muted); font-size: 1rem; max-width: 720px; margin: 0 0 18px;
-    }
-    .cover-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      padding: 12px 0 18px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-    }
-    .cover-stat {
-      font-family: var(--mono); font-size: 0.76rem; color: var(--muted);
-      padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-2);
-    }
-    .cover-stat strong { color: var(--text); }
-    .cover-stat.ok strong { color: var(--ok); }
+    /* Portada estilo Laboratorio de Imagen */
+    #cover{min-height:100vh;padding:36px 18px 60px;background:#000}
+    .wrap{max-width:980px;margin:0 auto}
+    .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+    .h1{font-family:var(--serif);font-size:clamp(2rem,5.2vw,3.15rem);line-height:1.09;margin:0 0 12px}
+    .lead{color:var(--muted);font-size:1rem;max-width:740px;margin:0 0 18px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0 18px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:24px}
+    .pill{font-family:var(--mono);font-size:.76rem;padding:5px 10px;border:1px solid var(--border);border-radius:999px;background:var(--bg-2);color:var(--muted)}
+    .pill strong{color:var(--text)} .pill.ok strong{color:var(--ok)}
+    .block-h{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:26px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+    .tema-card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:.14s}
+    @media(hover:hover){.tema-card:hover{border-color:var(--amber);background:var(--card-hi)}}
+    .tema-card.done{border-color:rgba(106,191,123,.48)}
+    .tema-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:.73rem;color:var(--amber)}
+    .tema-card.done .tema-top{color:var(--ok)}
+    .tema-title{font-size:1.06rem;font-weight:700;margin:4px 0 6px}
+    .chips{display:flex;flex-wrap:wrap;gap:5px}
+    .chip{font-family:var(--mono);font-size:.72rem;background:var(--bg-2);border:1px solid var(--border);border-radius:6px;padding:2px 8px;color:#cfcec8}
 
-    .block-heading {
-      font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--dim);
-      margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border);
-    }
-    .tema-card {
-      display: block; width: 100%; text-align: left;
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px 18px; margin-bottom: 10px; cursor: pointer;
-      transition: border-color 0.14s, background 0.14s, transform 0.08s;
-    }
-    @media (hover: hover) { .tema-card:hover { border-color: var(--amber); background: var(--card-hi); } }
-    .tema-card:active { transform: translateY(1px); }
-    .tema-card.done { border-color: rgba(106, 191, 123, 0.45); }
-    .tema-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .tema-tag {
-      font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
-      color: var(--amber); letter-spacing: 0.05em;
-    }
-    .tema-card.done .tema-tag { color: var(--ok); }
-    .tema-title { font-size: 1.06rem; font-weight: 700; color: var(--text); margin: 4px 0 6px; }
-    .tema-chips {
-      display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
-      font-size: 0.79rem; color: var(--muted);
-    }
-    .tema-chip {
-      background: var(--bg-2); border: 1px solid var(--border);
-      border-radius: 6px; padding: 2px 8px; font-family: var(--mono); font-size: 0.72rem; color: #cfcec8;
-    }
-    .tema-go { font-family: var(--mono); font-size: 0.78rem; color: var(--amber); }
+    /* App shell */
+    #app{display:none;min-height:100vh}
+    .topbar{position:sticky;top:0;z-index:50;height:44px;display:flex;align-items:stretch;background:rgba(0,0,0,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+    .home-btn{background:#000;border:none;border-right:1px solid var(--border);color:var(--amber);padding:0 13px;cursor:pointer;font-size:1rem}
+    .tabs{flex:1;display:flex;overflow-x:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab-btn{background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted);padding:0 13px;cursor:pointer;font-size:.8rem;font-weight:600;white-space:nowrap}
+    .tab-btn.active{color:var(--amber);border-bottom-color:var(--amber);background:#0e0e0e}
+    .tab-btn.done::after{content:" ·";color:var(--ok);font-weight:900}
 
-    .cover-foot {
-      margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border);
-      font-size: 0.78rem; color: var(--dim);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    }
+    main{max-width:1160px;margin:0 auto;padding:16px 14px 60px}
+    .panel{display:none}.panel.active{display:block;animation:fade .18s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 
-    /* ==================== APP SHELL & SLIM TOP BAR ==================== */
-    #app-shell { display: none; min-height: 100vh; background: var(--bg); }
-    .topbar {
-      background: rgba(0, 0, 0, 0.95); border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px);
-      display: flex; align-items: stretch; height: 44px;
-    }
-    .home-btn {
-      flex: 0 0 auto; background: #000; border: none; border-right: 1px solid var(--border);
-      color: var(--amber); padding: 0 13px; cursor: pointer; font-size: 1rem;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .tabs {
-      flex: 1 1 auto; display: flex; align-items: stretch; overflow-x: auto;
-      scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      background: transparent; border: none; border-bottom: 2px solid transparent;
-      color: var(--muted); padding: 0 13px; cursor: pointer; font-size: 0.81rem;
-      font-weight: 600; white-space: nowrap; flex: 0 0 auto; transition: 0.14s;
-    }
-    @media (hover: hover) { .tab-btn:hover { color: var(--text); background: #0f0f0f; } }
-    .tab-btn.active { color: var(--amber); border-bottom-color: var(--amber); background: #0e0e0e; }
-    .tab-btn.done::after { content: " ·"; color: var(--ok); font-weight: 900; }
+    .grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+    .grid-even{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    @media(max-width:900px){.grid-2,.grid-even{grid-template-columns:1fr}}
 
-    /* Sub-tabs */
-    .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
-    .subtabs::-webkit-scrollbar { display: none; }
-    .subtab-btn {
-      background: var(--bg-2); border: 1px solid var(--border); color: var(--muted);
-      padding: 6px 11px; border-radius: 999px; font-size: 0.79rem; font-weight: 600;
-      cursor: pointer; white-space: nowrap; flex: 0 0 auto;
-    }
-    .subtab-btn.active { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
-    .subpanel { display: none; animation: fadeIn 0.18s ease; }
-    .subpanel.active { display: block; }
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+    .card h3{margin:0 0 10px;font-size:1rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .story{background:var(--bg-2);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+    .story h2{margin:4px 0 6px;font-size:1.22rem}
+    .eq-box{background:#060706;border:1px solid #252d25;border-radius:9px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+    .narrator{background:var(--ok-soft);border:1px solid rgba(106,191,123,.28);border-left:3px solid var(--ok);border-radius:9px;padding:10px 12px;margin-top:10px;font-size:.88rem}
+    .warn-box{background:var(--amber-soft);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 12px;margin-top:10px;font-size:.85rem;color:#f6e7c5}
 
-    /* Main */
-    main { max-width: 1180px; margin: 0 auto; padding: 14px 12px 48px; }
-    .panel { display: none; animation: fadeIn 0.18s ease; }
-    .panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .ctrl{margin-bottom:11px}
+    .ctrl-lbl{display:flex;justify-content:space-between;font-size:.83rem;color:#cccac4;margin-bottom:4px}
+    .ctrl-lbl strong{color:var(--amber);font-family:var(--mono)}
+    input[type="range"]{width:100%;accent-color:var(--amber);cursor:pointer}
+    select,input[type="text"],textarea{width:100%;background:#070707;border:1px solid var(--border-hi);border-radius:7px;padding:8px 10px;font-size:.86rem}
 
-    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; align-items: start; }
-    .grid-even { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
-    @media (max-width: 920px) { .grid-2, .grid-even, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 500px) { .grid-4 { grid-template-columns: 1fr; } }
+    .btn{background:#171717;border:1px solid var(--border-hi);color:var(--text);padding:7px 12px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer}
+    .btn.amber{background:var(--amber);border-color:var(--amber);color:#000}
+    .btn.primary{background:var(--amber-soft);border-color:rgba(230,162,60,.6);color:#f6d192}
+    .btn.success{background:var(--ok-soft);border-color:rgba(106,191,123,.55);color:#cfead4}
+    .btn.danger{background:var(--err-soft);border-color:rgba(224,90,71,.55);color:#f6c4bc}
+    .btn.sm{padding:5px 9px;font-size:.77rem}
 
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 14px; }
-    .card h3 { margin: 0 0 10px; font-size: 0.96rem; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .card h4 { margin: 13px 0 6px; font-size: 0.86rem; color: var(--amber); font-weight: 600; }
-    .muted { color: var(--muted); font-size: 0.84rem; }
-    .mono { font-family: var(--mono); }
+    canvas{display:block;width:100%;height:auto;background:#020202;border:1px solid var(--border);border-radius:10px}
+    table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:8px}
+    th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+    th{background:#0b0b0b}
 
-    .story-box { background: var(--bg-2); border: 1px solid var(--border); border-left: 3px solid var(--amber); border-radius: 10px; padding: 13px 15px; margin-bottom: 12px; }
-    .story-tag { display: inline-block; font-family: var(--mono); font-size: 0.69rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); margin-bottom: 4px; }
-    .story-box h2 { margin: 0 0 6px; font-size: 1.16rem; color: var(--text); line-height: 1.25; }
-    .story-box p { margin: 0 0 6px; font-size: 0.9rem; color: #dcdad4; }
-    .story-box .analogy { margin-top: 8px; padding: 8px 11px; border-radius: 7px; background: #050505; border: 1px solid var(--border); font-size: 0.84rem; color: #e9d19e; }
-
-    .missions-bar { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
-    .missions-bar .m-label { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 6px; display: block; }
-    .mission-note { margin-top: 8px; font-size: 0.84rem; padding: 8px 11px; background: var(--amber-soft); border-left: 3px solid var(--amber); border-radius: 0 7px 7px 0; color: #f6e7c5; display: none; }
-
-    .narrator { background: var(--ok-soft); border: 1px solid rgba(106,191,123,0.28); border-left: 3px solid var(--ok); border-radius: 9px; padding: 10px 12px; margin-top: 10px; font-size: 0.87rem; color: #e4f2e7; }
-    .narrator .n-title { font-family: var(--mono); font-size: 0.69rem; font-weight: 700; text-transform: uppercase; color: var(--ok); letter-spacing: 0.05em; display: block; margin-bottom: 3px; }
-    .narrator.warn { background: var(--amber-soft); border-color: rgba(230,162,60,0.3); border-left-color: var(--amber); color: #f6e8ca; }
-    .narrator.warn .n-title { color: var(--amber); }
-    .narrator.err { background: var(--err-soft); border-color: rgba(224,90,71,0.32); border-left-color: var(--err); color: #f9dbd6; }
-    .narrator.err .n-title { color: var(--err); }
-
-    .chalkboard { background: #060706; border: 1px solid #262e26; border-radius: 9px; padding: 10px 12px; margin-top: 10px; font-family: var(--mono); font-size: 0.8rem; color: #dde5d5; line-height: 1.62; overflow-x: auto; }
-    .chalkboard .cb-title { font-family: var(--sans); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--ok); letter-spacing: 0.05em; display: block; margin-bottom: 4px; }
-    .chalkboard .step-dim { color: #a7bd9c; }
-
-    .minicheck { background: #0c0c0c; border: 1px solid var(--border-hi); border-radius: 11px; padding: 13px 15px; margin-top: 12px; }
-    .minicheck .mc-tag { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--amber); letter-spacing: 0.05em; margin-bottom: 4px; display: block; }
-    .minicheck p { margin: 0 0 8px; font-size: 0.9rem; font-weight: 600; color: var(--text); }
-    .mc-feedback { margin-top: 8px; padding: 8px 11px; border-radius: 7px; font-size: 0.84rem; display: none; }
-    .mc-feedback.ok { background: var(--ok-soft); border-left: 3px solid var(--ok); color: #e2f2e5; }
-    .mc-feedback.bad { background: var(--err-soft); border-left: 3px solid var(--err); color: #f7d9d4; }
-
-    details.pro-box { margin-top: 10px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; font-size: 0.83rem; color: #d4d3cd; }
-    details.pro-box summary { cursor: pointer; font-weight: 600; color: var(--steel); }
-    details.pro-box[open] summary { margin-bottom: 6px; }
-
-    .control-group { margin-bottom: 11px; }
-    .control-label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: #cccac4; margin-bottom: 4px; }
-    .control-label strong { color: var(--amber); font-family: var(--mono); }
-    input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
-    select, input[type="text"], textarea { width: 100%; background: #070707; border: 1px solid var(--border-hi); border-radius: 7px; padding: 8px 10px; font-size: 0.86rem; color: var(--text); }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 2px rgba(230,162,60,0.2); }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .btn { background: #171717; border: 1px solid var(--border-hi); color: var(--text); padding: 7px 11px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.13s; }
-    @media (hover: hover) { .btn:hover { background: #222; border-color: #555; } }
-    .btn.primary { background: var(--amber-soft); border-color: rgba(230,162,60,0.6); color: #f6d192; }
-    .btn.success { background: var(--ok-soft); border-color: rgba(106,191,123,0.55); color: #cfead4; }
-    .btn.amber { background: var(--amber); border-color: var(--amber); color: #000; }
-    .btn.danger { background: var(--err-soft); border-color: rgba(224,90,71,0.55); color: #f6c4bc; }
-    .btn.active { background: var(--amber); color: #000; border-color: var(--amber); }
-    .btn.sm { padding: 5px 9px; font-size: 0.76rem; }
-
-    canvas { display: block; width: 100%; height: auto; background: #020202; border: 1px solid var(--border); border-radius: 9px; }
-    .stat { background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; }
-    .callout { border-left: 3px solid var(--steel); background: var(--steel-soft); padding: 9px 11px; border-radius: 0 7px 7px 0; font-size: 0.83rem; margin-top: 10px; }
-    .callout.warn { border-left-color: var(--amber); background: var(--amber-soft); color: #f3e4c3; }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-top: 6px; }
-    th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }
-    th { background: #0b0b0b; color: #dcdad4; font-weight: 600; font-size: 0.76rem; }
-    .ok-cell { color: var(--ok); font-weight: 700; }
-    .bad-cell { color: var(--err); font-weight: 700; }
-
-    .progress-track { width: 100%; height: 6px; background: #141414; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .progress-fill { height: 100%; background: var(--amber); transition: width 0.3s; }
-
-    .glow-preview { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 9px; margin-bottom: 10px; }
-    .glow-bar { width: 68px; height: 30px; border-radius: 6px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.18); }
-    .spectrum-bar { width: 100%; height: 42px; border-radius: 7px; border: 1px solid var(--border); background: #020202; position: relative; overflow: hidden; margin-top: 8px; }
-
-    .sm-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-    @media (max-width: 700px) { .sm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .p-tile { border-radius: 8px; padding: 8px; border: 1px solid var(--border); background: var(--bg-2); cursor: pointer; text-align: left; }
-    .p-tile.selected { box-shadow: 0 0 0 1.5px var(--amber); border-color: var(--amber); background: #16140f; }
-    .p-tile .sym { font-size: 1.22rem; font-weight: 800; line-height: 1.1; }
-    .p-tile .pname { font-size: 0.71rem; color: #dcdad4; margin-top: 2px; }
-    .p-tile .pmeta { font-size: 0.64rem; font-family: var(--mono); color: var(--muted); margin-top: 4px; }
-    .p-quark { border-top: 2.5px solid var(--brass); } .p-quark .sym { color: #dec087; }
-    .p-lepton { border-top: 2.5px solid var(--ok); } .p-lepton .sym { color: #8ad098; }
-    .p-gauge { border-top: 2.5px solid var(--err); } .p-gauge .sym { color: #ec8171; }
-    .p-scalar { border-top: 2.5px solid var(--ivory); } .p-scalar .sym { color: var(--ivory); }
-    .sm-empty { display: flex; align-items: center; justify-content: center; color: var(--dim); font-size: 0.7rem; opacity: 0.4; border: 1px dashed var(--border); border-radius: 8px; }
-
-    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; min-height: 38px; padding: 6px; background: #070707; border: 1px solid var(--border); border-radius: 7px; }
-    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-family: var(--mono); background: #1a1a1a; border: 1px solid var(--border-hi); }
-    .chip button { background: transparent; border: none; color: var(--err); cursor: pointer; padding: 0; font-weight: 800; font-size: 0.9rem; line-height: 1; }
-
-    .exam-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 11px 13px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; }
-    .timer-display { font-family: var(--mono); font-size: 1.12rem; font-weight: 700; color: var(--amber); }
-    .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 13px; margin-bottom: 10px; }
-    .q-card.correct { border-color: rgba(106,191,123,0.7); }
-    .q-card.wrong { border-color: rgba(224,90,71,0.7); }
-    .q-title { font-weight: 600; font-size: 0.91rem; margin-bottom: 8px; }
-    .opt-label { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 7px; cursor: pointer; font-size: 0.85rem; margin-bottom: 3px; border: 1px solid transparent; }
-    .opt-label input { margin-top: 3px; accent-color: var(--amber); }
-    .q-hint { margin-top: 7px; font-size: 0.81rem; padding: 7px 10px; border-radius: 7px; background: var(--amber-soft); border-left: 3px solid var(--amber); color: #f6e7c5; display: none; }
-    .q-rationale { margin-top: 8px; font-size: 0.82rem; padding: 9px 11px; border-radius: 7px; background: #0a0a0a; border-left: 3px solid var(--steel); display: none; }
-    .grade-badge { display: inline-flex; flex-direction: column; align-items: center; padding: 10px 18px; border-radius: 10px; border: 1.5px solid var(--border-hi); background: #080808; min-width: 112px; }
-    .grade-badge .num { font-size: 2rem; font-weight: 800; font-family: var(--mono); line-height: 1; }
-    .grade-badge.pass { border-color: var(--ok); } .grade-badge.pass .num { color: var(--ok); }
-    .grade-badge.fail { border-color: var(--err); } .grade-badge.fail .num { color: var(--err); }
-
-    .color-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; border: 1px solid rgba(255,255,255,0.3); margin-right: 4px; }
-
-    footer { max-width: 1180px; margin: 0 auto; padding: 14px 12px 32px; color: var(--dim); font-size: 0.76rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.82); align-items: center; justify-content: center; padding: 16px; }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { background: #101010; border: 1px solid var(--border-hi); border-radius: 13px; max-width: 500px; width: 100%; padding: 20px; }
-    .modal-box h3 { margin: 0 0 8px; font-size: 1.08rem; display: flex; justify-content: space-between; align-items: center; }
-    .modal-close { background: transparent; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
-    .modal-box ol { margin: 8px 0 12px; padding-left: 20px; font-size: 0.86rem; color: #dcdad4; }
-    .modal-box li { margin-bottom: 6px; }
-    .modal-box code { background: #1c1c1c; padding: 1px 5px; border-radius: 4px; font-family: var(--mono); color: var(--amber); }
-
-    #print-report { display: none; }
-    @media print {
-      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
-      #cover-screen, #app-shell, .modal-backdrop { display: none !important; }
-      #print-report { display: block !important; padding: 12px 18px; color: #000; }
-      #print-report h1 { font-size: 16pt; border-bottom: 2px solid #000; padding-bottom: 4px; }
-      #print-report h2 { font-size: 12pt; border-bottom: 1px solid #888; margin-top: 14px; }
-      #print-report table { width: 100%; border-collapse: collapse; font-size: 9pt; }
-      #print-report th, #print-report td { border: 1px solid #666; padding: 4px 6px; color: #000; }
-    }
+    .q-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:14px;margin-bottom:11px}
+    .q-card.ok{border-color:rgba(106,191,123,.7)} .q-card.bad{border-color:rgba(224,90,71,.7)}
+    .opt{display:flex;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:.88rem}
+    .opt input{margin-top:3px;accent-color:var(--amber)}
+    .badge{display:inline-flex;flex-direction:column;align-items:center;padding:10px 18px;border-radius:10px;border:2px solid var(--ok);background:#080808}
+    .badge .n{font-size:2rem;font-weight:800;font-family:var(--mono);color:var(--ok);line-height:1}
+    .badge.fail{border-color:var(--err)} .badge.fail .n{color:var(--err)}
+    footer{max-width:1160px;margin:0 auto;padding:14px 14px 36px;color:var(--dim);font-size:.78rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </style>
 </head>
 <body>
 
-<!-- ==================== PORTADA TIPO LABORATORIO-IMAGEN ==================== -->
-<section id="cover-screen" aria-label="Portada del laboratorio">
-  <div class="cover-wrap">
-    <p class="cover-eyebrow">Estudiante: Claudio Miranda Obreque · v4</p>
-    <h1 class="cover-h1">Laboratorio de introducción a la física de partículas y cuántica</h1>
-    <p class="cover-lead">Simulaciones para jugar con la física de cada tema desde el navegador, sin instalar nada (y con opción de instalar en Chrome). Funcionan en móvil y escritorio.</p>
-
-    <div class="cover-toolbar">
-      <button class="btn amber" id="enter-lab-btn">Entrar al laboratorio →</button>
-      <button class="btn primary" id="cover-install-btn">↓ Instalar acceso directo</button>
-      <span class="cover-stat ok">Dominados: <strong id="cover-prog">0/6</strong></span>
-      <span class="cover-stat">Última nota: <strong id="cover-grade">—</strong></span>
-      <span class="cover-stat" id="cover-env">Modo archivo local</span>
+<section id="cover">
+  <div class="wrap">
+    <p class="eyebrow">Estudiante: Claudio Miranda Obreque · Física I</p>
+    <h1 class="h1">Laboratorio de Aceleradores de Partículas</h1>
+    <p class="lead">Guía interactiva extensiva con derivaciones matemáticas en KaTeX, cuadros interactivos, simuladores en tiempo real, corrección de erratas del apunte y examen final (escala 1.0–7.0).</p>
+    <div class="toolbar">
+      <button class="btn amber" onclick="openApp('t1')">Entrar al laboratorio →</button>
+      <button class="btn primary" id="btn-install">↓ Instalar en Chrome</button>
+      <span class="pill ok">Dominados: <strong id="cov-done">0/6</strong></span>
+      <span class="pill">Examen final: <strong id="cov-exam">—</strong></span>
+      <span class="pill" id="cov-env">Modo local</span>
     </div>
 
-    <div class="block-heading">Bloque I · Cuántica y espectroscopia</div>
-
-    <button class="tema-card" id="tcard-blackbody" onclick="enterLab('blackbody')">
-      <div class="tema-top"><span class="tema-tag">TEMA 1</span><span class="tema-go">Abrir →</span></div>
-      <div class="tema-title">Radiación de cuerpo negro y cuantización</div>
-      <div class="tema-chips">
-        <span class="tema-chip">Planck vs. Rayleigh-Jeans</span>
-        <span class="tema-chip">Ley de Wien</span>
-        <span class="tema-chip">Brillo térmico (300–6500 K)</span>
-        <span class="tema-chip">Mini-reto</span>
-      </div>
+    <div class="block-h">Bloque I · Fundamentos y relatividad</div>
+    <button class="tema-card" id="tc-t1" onclick="openApp('t1')">
+      <div class="tema-top"><span>TEMA 1</span><span>Abrir →</span></div>
+      <div class="tema-title">Electromagnetismo, Lorentz, selector de velocidades y espectrometría</div>
+      <div class="chips"><span class="chip">Coulomb</span><span class="chip">Fuerza de Lorentz</span><span class="chip">Selector v_s = E/B</span><span class="chip">Espectrómetro m/q</span><span class="chip">Simulador interactivo</span></div>
+    </button>
+    <button class="tema-card" id="tc-t2" onclick="openApp('t2')">
+      <div class="tema-top"><span>TEMA 2</span><span>Abrir →</span></div>
+      <div class="tema-title">Relatividad especial, Lorentz, energía y trabajo del campo</div>
+      <div class="chips"><span class="chip">Factor γ</span><span class="chip">Dilatación y contracción</span><span class="chip">Suma de velocidades</span><span class="chip">E² = p²c² + (mc²)²</span><span class="chip">Calculadora γ</span></div>
     </button>
 
-    <button class="tema-card" id="tcard-quantum" onclick="enterLab('quantum','pe')">
-      <div class="tema-top"><span class="tema-tag">TEMA 2</span><span class="tema-go">Abrir →</span></div>
-      <div class="tema-title">Fenómenos cuánticos y dualidad onda–partícula</div>
-      <div class="tema-chips">
-        <span class="tema-chip">Fotoeléctrico animado</span>
-        <span class="tema-chip">Compton</span>
-        <span class="tema-chip">De Broglie</span>
-        <span class="tema-chip">Heisenberg</span>
-        <span class="tema-chip">Doble rendija</span>
-        <span class="tema-chip">Errata pág. 7</span>
-      </div>
+    <div class="block-h">Bloque II · Aceleradores lineales y circulares</div>
+    <button class="tema-card" id="tc-t3" onclick="openApp('t3')">
+      <div class="tema-top"><span>TEMA 3</span><span>Abrir →</span></div>
+      <div class="tema-title">Aceleradores lineales: voltaje directo, Cockcroft-Walton, Van de Graaff y LINAC</div>
+      <div class="chips"><span class="chip">Multiplicador 2nV</span><span class="chip">Tándem + stripper</span><span class="chip">Tubos de deriva RF</span><span class="chip">SLAC (3,2 km)</span></div>
+    </button>
+    <button class="tema-card" id="tc-t4" onclick="openApp('t4')">
+      <div class="tema-top"><span>TEMA 4</span><span>Abrir →</span></div>
+      <div class="tema-title">Aceleradores circulares: ciclotrón, microtrón y sincrotrón (LHC)</div>
+      <div class="chips"><span class="chip">ω = qB/m</span><span class="chip">Sincrociclotrón / isociclotrón</span><span class="chip">Pista de carreras</span><span class="chip">Imanes multipolares &amp; LHC</span></div>
     </button>
 
-    <button class="tema-card" id="tcard-bohr" onclick="enterLab('bohr')">
-      <div class="tema-top"><span class="tema-tag">TEMA 3</span><span class="tema-go">Abrir →</span></div>
-      <div class="tema-title">Modelo atómico de Bohr y espectros</div>
-      <div class="tema-chips">
-        <span class="tema-chip">Órbitas n = 1…7</span>
-        <span class="tema-chip">Emisión y absorción</span>
-        <span class="tema-chip">Serie de Balmer</span>
-        <span class="tema-chip">Corrección Fig. 7</span>
-      </div>
+    <div class="block-h">Bloque III · Comparativa, erratas y evaluación</div>
+    <button class="tema-card" id="tc-t5" onclick="openApp('t5')">
+      <div class="tema-top"><span>TEMA 5</span><span>Abrir →</span></div>
+      <div class="tema-title">Cuadro comparativo, 4 interacciones y erratas del apunte</div>
+      <div class="chips"><span class="chip">Tabla comparativa</span><span class="chip">Erratas de notación</span><span class="chip">Bitácora JSON</span></div>
     </button>
-
-    <div class="block-heading">Bloque II · Partículas, detectores y evaluación</div>
-
-    <button class="tema-card" id="tcard-sm" onclick="enterLab('sm')">
-      <div class="tema-top"><span class="tema-tag">TEMA 4</span><span class="tema-go">Abrir →</span></div>
-      <div class="tema-title">Modelo Estándar y balance de reacciones</div>
-      <div class="tema-chips">
-        <span class="tema-chip">17 partículas</span>
-        <span class="tema-chip">Constructor de hadrones</span>
-        <span class="tema-chip">Verificador Q, B, L</span>
-        <span class="tema-chip">Corrección β⁻</span>
-      </div>
+    <button class="tema-card" id="tc-t6" onclick="openApp('t6')">
+      <div class="tema-top"><span>EXAMEN FINAL</span><span>Abrir →</span></div>
+      <div class="tema-title">Examen final interactivo (12 preguntas · escala 1.0–7.0)</div>
+      <div class="chips"><span class="chip">Reloj 25 min</span><span class="chip">Pistas</span><span class="chip">Justificación con LaTeX</span><span class="chip">Historial</span></div>
     </button>
-
-    <button class="tema-card" id="tcard-cloud" onclick="enterLab('cloud')">
-      <div class="tema-top"><span class="tema-tag">TEMA 5</span><span class="tema-go">Abrir →</span></div>
-      <div class="tema-title">Detección y cámara de niebla</div>
-      <div class="tema-chips">
-        <span class="tema-chip">Campo magnético B</span>
-        <span class="tema-chip">Lluvia cósmica</span>
-        <span class="tema-chip">Evento neutro Λ⁰</span>
-        <span class="tema-chip">Modo detective</span>
-      </div>
-    </button>
-
-    <button class="tema-card" id="tcard-exam" onclick="enterLab('exam')">
-      <div class="tema-top"><span class="tema-tag">TEMA 6</span><span class="tema-go">Abrir →</span></div>
-      <div class="tema-title">Práctica guiada y examen (escala 1.0–7.0)</div>
-      <div class="tema-chips">
-        <span class="tema-chip">15 preguntas</span>
-        <span class="tema-chip">Pistas paso a paso</span>
-        <span class="tema-chip">Reloj 20 min</span>
-        <span class="tema-chip">Historial local</span>
-      </div>
-    </button>
-
-    <button class="tema-card" onclick="enterLab('logbook')">
-      <div class="tema-top"><span class="tema-tag">BITÁCORA</span><span class="tema-go">Abrir →</span></div>
-      <div class="tema-title">Experimentos caseros, 6 erratas y exportación PDF</div>
-      <div class="tema-chips">
-        <span class="tema-chip">PDF (jsPDF)</span>
-        <span class="tema-chip">Imprimir</span>
-        <span class="tema-chip">HTML</span>
-        <span class="tema-chip">Respaldo JSON</span>
-      </div>
-    </button>
-
-    <div class="cover-foot">
-      <span>Estudiante: Claudio Miranda Obreque · P. Tipler &amp; G. Mosca · D. Griffiths</span>
-      <span>Simulaciones generadas en el navegador</span>
-    </div>
   </div>
 </section>
 
-<!-- ==================== SHELL INTERACTIVO (BARRA MÍNIMA ARRIBA) ==================== -->
-<div id="app-shell">
-  <header class="topbar" role="banner">
-    <button class="home-btn" id="home-btn" title="Volver a la portada" aria-label="Volver a la portada">⌂</button>
-    <nav class="tabs" id="main-tabs" aria-label="Temas del laboratorio">
-      <button class="tab-btn active" data-tab="start">Guía</button>
-      <button class="tab-btn" data-tab="blackbody" id="tbtn-blackbody">1. Cuerpo Negro</button>
-      <button class="tab-btn" data-tab="quantum" id="tbtn-quantum">2. Cuántica</button>
-      <button class="tab-btn" data-tab="bohr" id="tbtn-bohr">3. Bohr</button>
-      <button class="tab-btn" data-tab="sm" id="tbtn-sm">4. Modelo Estándar</button>
-      <button class="tab-btn" data-tab="cloud" id="tbtn-cloud">5. Cámara de Niebla</button>
-      <button class="tab-btn" data-tab="exam" id="tbtn-exam">6. Práctica y Examen</button>
-      <button class="tab-btn" data-tab="logbook">7. Bitácora y PDF</button>
+<div id="app">
+  <header class="topbar">
+    <button class="home-btn" id="btn-home" title="Portada">⌂</button>
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-t="t1" id="tb-t1">1. Electromagnetismo</button>
+      <button class="tab-btn" data-t="t2" id="tb-t2">2. Relatividad</button>
+      <button class="tab-btn" data-t="t3" id="tb-t3">3. Lineales</button>
+      <button class="tab-btn" data-t="t4" id="tb-t4">4. Circulares y LHC</button>
+      <button class="tab-btn" data-t="t5" id="tb-t5">5. Cuadros y Erratas</button>
+      <button class="tab-btn" data-t="t6" id="tb-t6">6. Examen Final</button>
     </nav>
   </header>
 
   <main>
-    <!-- TAB 0 -->
-    <section class="panel active" id="tab-start">
-      <div class="story-box">
-        <span class="story-tag">Guía rápida</span>
-        <h2>Cómo aprovechar cada simulación</h2>
-        <p>Cada módulo incluye <strong>misiones guiadas</strong>, <strong>narrador en vivo</strong>, <strong>cálculo en pizarra</strong> y un <strong>mini-reto</strong> para marcarlo como dominado.</p>
-      </div>
-      <div class="card" style="margin-bottom:12px">
-        <h3><span>Avance general</span><span class="mono" id="start-prog-text" style="color:var(--ok);font-size:0.84rem">0 de 6 dominados</span></h3>
-        <div class="progress-track"><div class="progress-fill" id="start-prog-fill" style="width:0%"></div></div>
-        <div class="grid-3" style="margin-top:12px" id="roadmap-grid"></div>
-      </div>
-      <div class="grid-even">
-        <div class="card">
-          <h3>Las 4 escalas de la física</h3>
-          <div class="table-wrap"><table><thead><tr><th>Escala</th><th>Teoría</th><th>Ejemplo</th></tr></thead><tbody>
-            <tr><td>Grande y lento</td><td>Newton</td><td>Moto, bomba de agua</td></tr>
-            <tr><td>Grande y rápido</td><td>Relatividad</td><td>GPS, agujeros negros</td></tr>
-            <tr><td><strong>Diminuto y lento</strong></td><td><strong>Cuántica</strong></td><td><strong>LEDs, paneles, PLC</strong></td></tr>
-            <tr><td><strong>Diminuto y rápido</strong></td><td><strong>Partículas</strong></td><td><strong>Muones, decaimiento β⁻</strong></td></tr>
-          </tbody></table></div>
-        </div>
-        <div class="card">
-          <h3>Símbolos clave</h3>
-          <div class="table-wrap"><table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody>
-            <tr><td class="mono"><strong>λ, ν</strong></td><td>Longitud de onda (nm/pm) y frecuencia (Hz).</td></tr>
-            <tr><td class="mono"><strong>h, ħ</strong></td><td>Constante de Planck y h/(2π).</td></tr>
-            <tr><td class="mono"><strong>eV, W₀</strong></td><td>Energía en eV; función trabajo ("peaje").</td></tr>
-            <tr><td class="mono"><strong>Q, B, L, s</strong></td><td>Carga, bariones, familias leptónicas y espín.</td></tr>
-          </tbody></table></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 1: BLACKBODY -->
-    <section class="panel" id="tab-blackbody">
-      <div class="story-box">
-        <span class="story-tag">Tema 1 · Cuerpo negro</span>
-        <h2>Radiación térmica y cuantización de Planck</h2>
-        <p>La física clásica predecía energía infinita en altas frecuencias. Planck lo resolvió con paquetes <strong>E = hν</strong>.</p>
-        <div class="analogy">Analogía: una máquina que exige monedas mínimas; si T es baja, casi no hay energía para fotones UV.</div>
-      </div>
-      <div class="missions-bar">
-        <span class="m-label">Misiones guiadas</span>
-        <div class="btn-row" style="margin:0">
-          <button class="btn sm primary" onclick="bbMission(1)">1. Error clásico (1500 K)</button>
-          <button class="btn sm primary" onclick="bbMission(2)">2. Sol (5778 K)</button>
-          <button class="btn sm primary" onclick="bbMission(3)">3. Cuerpo (300 K)</button>
-        </div>
-        <div class="mission-note" id="bb-mission-note"></div>
+    <!-- T1 -->
+    <section class="panel active" id="p-t1">
+      <div class="story"><span class="eyebrow">Tema 1 · Fundamentos</span><h2>Electromagnetismo, Lorentz, selector de velocidades y espectrómetro</h2>
+        <p>Los campos eléctricos aceleran cargas (hacen trabajo $\Delta E = qV$), mientras que los campos magnéticos curvan y enfocan sin hacer trabajo ($\vec{F}_m \perp \vec{v}$).</p>
+        <div class="eq-box">$$\vec{F} = q\left(\vec{E} + \vec{v}\times\vec{B}\right), \qquad v_s = \frac{E}{B}, \qquad r = \frac{mv}{qB}, \qquad \frac{m}{q} = \frac{r^2 B^2}{2|\Delta V|}$$</div>
       </div>
       <div class="grid-2">
-        <div class="card">
-          <h3><span id="bb-title">¿Cuánta luz sale en cada color (λ)?</span><span class="btn-row" style="margin:0"><button class="btn sm active" id="bb-mode-lam">Por λ</button><button class="btn sm" id="bb-mode-nu">Por ν</button></span></h3>
-          <canvas id="bb-canvas" width="680" height="390"></canvas>
-          <div class="narrator" id="bb-narrator"></div>
-        </div>
-        <div class="card">
-          <h3>Temperatura</h3>
-          <div class="glow-preview"><div class="glow-bar" id="bb-glow-bar"></div><div><div style="font-weight:700;font-size:0.89rem" id="bb-glow-title">Rojo anaranjado</div><div class="muted" style="font-size:0.78rem" id="bb-glow-sub"></div></div></div>
-          <div class="control-group">
-            <div class="control-label"><span>T (K = °C + 273)</span><strong id="bb-t-val">1500 K</strong></div>
-            <input type="range" id="bb-temp" min="300" max="6500" step="10" value="1500" />
-            <div class="btn-row"><button class="btn sm" onclick="setBBTemp(300)">300 K</button><button class="btn sm" onclick="setBBTemp(1500)">1500 K</button><button class="btn sm" onclick="setBBTemp(1595)">1595 K</button><button class="btn sm" onclick="setBBTemp(2800)">2800 K</button><button class="btn sm" onclick="setBBTemp(5778)">5778 K</button></div>
-          </div>
-          <label class="opt-label" style="border:1px solid var(--border);background:var(--bg-2)"><input type="checkbox" id="bb-show-classic" checked /><span>Mostrar clásica errónea</span></label>
-          <div class="chalkboard" id="bb-chalk"></div>
-          <details class="pro-box"><summary>¿Por qué difieren los picos en λ y ν?</summary>Por el cambio de variable <em>dν = −c/λ² dλ</em>; a 1500 K el pico por λ es 1932 nm y por ν es 0,88×10¹⁴ Hz.</details>
+        <div class="card"><h3>Simulador: Selector + Espectrómetro de masas</h3><canvas id="c-lorentz" width="660" height="330"></canvas><div class="narrator" id="n-lorentz"></div></div>
+        <div class="card"><h3>Controles interactivos</h3>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Campo $E$ (kV/m)</span><strong id="v-E">50 kV/m</strong></div><input type="range" id="s-E" min="10" max="200" value="50" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Campo $B$ (T)</span><strong id="v-B">0,50 T</strong></div><input type="range" id="s-B" min="0.1" max="2.0" step="0.05" value="0.5" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Voltaje acelerador $|\Delta V|$ (kV)</span><strong id="v-V">20 kV</strong></div><input type="range" id="s-V" min="5" max="100" value="20" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Masa isotópica $A$ (u)</span><strong id="v-A">24 u</strong></div><select id="s-A"><option value="24" selected>²⁴Mg (78,7%)</option><option value="25">²⁵Mg (10,1%)</option><option value="26">²⁶Mg (11,2%)</option></select></div>
+          <div class="warn-box"><strong>Nota del apunte:</strong> en las ecuaciones (28)–(31) aparece escrito «$\sin\theta = 1/qE$» por error tipográfico; la condición de equilibrio es $qvB = qE \implies v_s = E/B$.</div>
         </div>
       </div>
-      <div class="minicheck">
-        <span class="mc-tag">Mini-Reto · Tema 1</span>
-        <p>Al subir de 1500 K a 5778 K, ¿hacia dónde se mueve la cima?</p>
-        <div class="btn-row">
-          <button class="btn sm" onclick="answerMC('blackbody',false,'Al revés: mayor T implica λ_max menor.')">Hacia el infrarrojo</button>
-          <button class="btn sm" onclick="answerMC('blackbody',true,'Exacto: por Wien (λ_max·T = cte), al subir T baja λ_max.')">Hacia longitudes menores (visible/azul)</button>
-          <button class="btn sm" onclick="answerMC('blackbody',false,'Sí se desplaza.')">No se mueve</button>
-        </div>
-        <div class="mc-feedback" id="mc-blackbody"></div>
-      </div>
+      <div class="card"><h3>Mini-reto · Tema 1</h3><p>Si en un selector de velocidades duplicas $E$ manteniendo fijo $B$, ¿qué ocurre con la velocidad seleccionada $v_s$?</p><div class="btn-row"><button class="btn sm" onclick="markDone('t1',false,'Revisa v_s = E/B.')">Se reduce a la mitad</button><button class="btn sm" onclick="markDone('t1',true,'Correcto: v_s = E/B es directamente proporcional a E.')">Se duplica</button><button class="btn sm" onclick="markDone('t1',false,'Depende de E y B.')">No cambia</button></div><div id="fb-t1" class="narrator" style="display:none"></div></div>
     </section>
 
-    <!-- TAB 2: QUANTUM -->
-    <section class="panel" id="tab-quantum">
-      <div class="subtabs" id="q-subtabs">
-        <button class="subtab-btn active" data-sub="pe">2A. Fotoeléctrico</button>
-        <button class="subtab-btn" data-sub="compton">2B. Compton</button>
-        <button class="subtab-btn" data-sub="debroglie">2C. De Broglie</button>
-        <button class="subtab-btn" data-sub="heisenberg">2D. Heisenberg</button>
-        <button class="subtab-btn" data-sub="slit">2E. Doble Rendija</button>
-      </div>
-      <div class="subpanel active" id="sub-pe">
-        <div class="story-box"><span class="story-tag">2A · Fotoeléctrico</span><h2>Color vs. brillo</h2><p>Cada fotón debe superar el peaje <strong>W₀</strong> para arrancar electrones.</p></div>
-        <div class="missions-bar"><span class="m-label">Misiones</span><div class="btn-row" style="margin:0"><button class="btn sm primary" onclick="peMission(1)">Roja 100% Na</button><button class="btn sm primary" onclick="peMission(2)">Azul Na</button><button class="btn sm primary" onclick="peMission(3)">Platino</button></div><div class="mission-note" id="pe-mission-note"></div></div>
-        <div class="grid-2">
-          <div class="card"><h3>Animación</h3><canvas id="pe-canvas" width="660" height="300"></canvas><div class="narrator" id="pe-narrator"></div></div>
-          <div class="card"><h3>Controles</h3>
-            <div class="control-group"><div class="control-label"><span>λ</span><strong id="pe-lam-val">400 nm</strong></div><input type="range" id="pe-lam" min="120" max="800" step="2" value="400" /></div>
-            <div class="control-group"><div class="control-label"><span>Metal (W₀)</span><strong id="pe-mat-val">2,28 eV</strong></div><select id="pe-mat"><option value="2.10">Cs — 2,10 eV</option><option value="2.28" selected>Na — 2,28 eV</option><option value="4.08">Al — 4,08 eV</option><option value="4.50">W — 4,50 eV</option><option value="6.35">Pt — 6,35 eV</option></select></div>
-            <div class="control-group"><div class="control-label"><span>Intensidad</span><strong id="pe-int-val">50 %</strong></div><input type="range" id="pe-int" min="10" max="100" step="5" value="50" /></div>
-            <div class="chalkboard" id="pe-chalk"></div>
-          </div>
-        </div>
-      </div>
-      <div class="subpanel" id="sub-compton">
-        <div class="story-box"><span class="story-tag">2B · Compton</span><h2>Estiramiento de onda por choque</h2><p>Δλ = 2,426·(1 − cos θ) pm.</p></div>
-        <div class="missions-bar"><span class="m-label">Misiones</span><div class="btn-row" style="margin:0"><button class="btn sm primary" onclick="cpMission(1)">Visible</button><button class="btn sm primary" onclick="cpMission(2)">Rayos X 180°</button></div><div class="mission-note" id="cp-mission-note"></div></div>
-        <div class="grid-2">
-          <div class="card"><h3>Choque</h3><canvas id="cp-canvas" width="620" height="270"></canvas><div class="narrator" id="cp-narrator"></div></div>
-          <div class="card"><h3>Controles</h3>
-            <div class="control-group"><div class="control-label"><span>θ</span><strong id="cp-ang-val">90°</strong></div><input type="range" id="cp-ang" min="0" max="180" step="1" value="90" /></div>
-            <div class="control-group"><div class="control-label"><span>λ₀</span></div><select id="cp-lam"><option value="500">Visible (500 nm)</option><option value="100">UV (100 nm)</option><option value="0.1" selected>Rayos X (0,1 nm)</option><option value="0.01">X duros (0,01 nm)</option><option value="0.001">γ (0,001 nm)</option></select></div>
-            <div class="chalkboard" id="cp-chalk"></div>
-          </div>
-        </div>
-      </div>
-      <div class="subpanel" id="sub-debroglie">
-        <div class="story-box"><span class="story-tag">2C · De Broglie</span><h2>Ondas de materia</h2><p>λ = h / p; para electrones no relativistas, λ(nm) ≈ 1,23 / √V.</p></div>
-        <div class="grid-2">
-          <div class="card"><h3>Escala vs. átomo</h3><canvas id="db-canvas" width="620" height="240"></canvas><div class="narrator" id="db-narrator"></div></div>
-          <div class="card"><h3>Controles</h3>
-            <div class="control-group"><select id="db-mode"><option value="electron" selected>Electrón (V)</option><option value="proton">Protón (E_c)</option><option value="ball">Pelota (0,145 kg)</option></select></div>
-            <div class="control-group"><div class="control-label"><span id="db-in-lbl">V</span><strong id="db-in-val">100 V</strong></div><input type="range" id="db-slider" min="0" max="600" step="2" value="200" /></div>
-            <div class="btn-row"><button class="btn sm primary" onclick="setDBQuick('electron',200)">e⁻ 100 V</button><button class="btn sm" onclick="setDBQuick('electron',500)">e⁻ 100 kV</button><button class="btn sm" onclick="setDBQuick('ball',300)">Pelota</button></div>
-            <div class="chalkboard" id="db-chalk"></div>
-            <div class="callout warn" style="font-size:0.78rem"><strong>Errata apunte pág. 7:</strong> Davisson y Germer hicieron difracción en cristal de níquel, no doble rendija.</div>
-          </div>
-        </div>
-      </div>
-      <div class="subpanel" id="sub-heisenberg">
-        <div class="story-box"><span class="story-tag">2D · Heisenberg</span><h2>Paquete de ondas</h2><p>Δx·Δp ≥ ħ/2.</p></div>
-        <div class="grid-2">
-          <div class="card"><h3>Posición vs. Momento</h3><canvas id="hz-canvas" width="620" height="270"></canvas><div class="narrator" id="hz-narrator"></div></div>
-          <div class="card"><h3>Controles</h3>
-            <div class="control-group"><div class="control-label"><span>Δx</span><strong id="hz-dx-val">1×10⁻¹⁰ m</strong></div><input type="range" id="hz-dx" min="-15" max="-2" step="0.1" value="-10" /></div>
-            <div class="control-group"><select id="hz-mass"><option value="9.10938e-31" selected>Electrón</option><option value="1.67262e-27">Protón</option><option value="0.145">Pelota</option></select></div>
-            <div class="chalkboard" id="hz-chalk"></div>
-          </div>
-        </div>
-      </div>
-      <div class="subpanel" id="sub-slit">
-        <div class="story-box"><span class="story-tag">2E · Doble rendija</span><h2>Ondas, bolitas y electrones 1×1</h2></div>
-        <div class="missions-bar"><span class="m-label">Modo</span><div class="btn-row" style="margin:0"><button class="btn sm active" id="ds-mode-wave">a) Ondas</button><button class="btn sm" id="ds-mode-classic">b) Bolitas</button><button class="btn sm" id="ds-mode-quantum">c) Electrones</button><button class="btn sm danger" id="ds-reset">Reiniciar</button></div><div class="mission-note" id="ds-mission-note" style="display:block"></div></div>
-        <div class="grid-2">
-          <div class="card"><canvas id="ds-canvas" width="660" height="295"></canvas></div>
-          <div class="card">
-            <div class="control-group"><div class="control-label"><span>λ</span><strong id="ds-lam-val">532 nm</strong></div><input type="range" id="ds-lam" min="380" max="750" step="2" value="532" /></div>
-            <div class="control-group"><div class="control-label"><span>d</span><strong id="ds-d-val">150 µm</strong></div><input type="range" id="ds-d" min="40" max="350" step="5" value="150" /></div>
-            <div class="control-group"><div class="control-label"><span>L</span><strong id="ds-L-val">1,5 m</strong></div><input type="range" id="ds-L" min="0.5" max="4.0" step="0.1" value="1.5" /></div>
-            <div class="control-group"><div class="control-label"><span>a</span><strong id="ds-a-val">30 µm</strong></div><input type="range" id="ds-a" min="10" max="80" step="2" value="30" /></div>
-            <div class="chalkboard" id="ds-chalk"></div>
-          </div>
-        </div>
-      </div>
-      <div class="minicheck"><span class="mc-tag">Mini-Reto · Tema 2</span><p>Si la luz roja no saca electrones, ¿qué sí funciona?</p><div class="btn-row"><button class="btn sm" onclick="answerMC('quantum',false,'Más brillo no sube E_fotón.')">Más brillo rojo</button><button class="btn sm" onclick="answerMC('quantum',true,'Correcto: menor λ = mayor E_fotón.')">Luz azul o UV</button></div><div class="mc-feedback" id="mc-quantum"></div></div>
-    </section>
-
-    <!-- TAB 3: BOHR -->
-    <section class="panel" id="tab-bohr">
-      <div class="story-box"><span class="story-tag">Tema 3 · Bohr</span><h2>Escalones de energía del hidrógeno</h2><p>E_n = −13,606 / n² eV. Al bajar emite; al subir absorbe.</p></div>
-      <div class="missions-bar"><span class="m-label">Misiones</span><div class="btn-row" style="margin:0"><button class="btn sm primary" onclick="bohrMission(3,2,'Hα roja (656 nm).')">3→2 Hα</button><button class="btn sm primary" onclick="bohrMission(4,2,'Hβ azul (486 nm).')">4→2 Hβ</button><button class="btn sm primary" onclick="bohrMission(2,1,'Lyman UV.')">2→1 UV</button><button class="btn sm primary" onclick="bohrMission(1,3,'Absorción UV.')">1→3</button></div><div class="mission-note" id="bohr-mission-note"></div></div>
-      <div class="grid-2">
-        <div class="card"><canvas id="bohr-canvas" width="680" height="400"></canvas><div class="narrator" id="bohr-narrator"></div><h4>Balmer visible</h4><div class="spectrum-bar" id="balmer-bar"></div></div>
-        <div class="card">
-          <div class="grid-even" style="gap:10px">
-            <div class="control-group"><div class="control-label"><span>n<sub>i</sub></span></div><select id="bohr-ni"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
-            <div class="control-group"><div class="control-label"><span>n<sub>f</sub></span></div><select id="bohr-nf"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
-          </div>
-          <button class="btn primary" id="bohr-fire" style="width:100%">Repetir</button>
-          <div class="chalkboard" id="bohr-chalk"></div>
-          <div class="callout warn" style="font-size:0.8rem"><strong>Apunte Fig. 7:</strong> n=3 es −1,51 eV (no −1,6 eV redondeado).</div>
-        </div>
-      </div>
-      <div class="minicheck"><span class="mc-tag">Mini-Reto · Tema 3</span><p>¿Por qué 2→1 es UV y 3→2 es rojo?</p><div class="btn-row"><button class="btn sm" onclick="answerMC('bohr',true,'Correcto: 10,2 eV vs. 1,89 eV.')">Mayor salto energético</button><button class="btn sm" onclick="answerMC('bohr',false,'Al revés.')">Menor salto</button></div><div class="mc-feedback" id="mc-bohr"></div></div>
-    </section>
-
-    <!-- TAB 4: SM -->
-    <section class="panel" id="tab-sm">
-      <div class="story-box"><span class="story-tag">Tema 4 · Modelo Estándar</span><h2>17 partículas, hadrones y balance</h2></div>
-      <div class="grid-2">
-        <div class="card"><h3>Partículas</h3><div class="sm-grid" id="sm-grid"></div></div>
-        <div class="card"><h3>Inspector</h3><div id="sm-detail"></div><h4>Hadrones</h4><div class="btn-row"><button class="btn sm primary" onclick="showHadron('p')">Protón</button><button class="btn sm primary" onclick="showHadron('n')">Neutrón</button><button class="btn sm" onclick="showHadron('pi+')">π⁺</button><button class="btn sm" onclick="showHadron('K-')">K⁻</button><button class="btn sm" onclick="showHadron('Om-')">Ω⁻</button></div><div class="chalkboard" id="hadron-box"></div></div>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3>Verificador de reacciones</h3>
-        <div class="btn-row" id="rx-presets"></div>
-        <div class="grid-even" style="margin-top:8px">
-          <div><label class="muted"><strong>Antes</strong></label><div class="chip-list" id="rx-left-chips"></div><div class="btn-row"><select id="rx-left-sel" style="flex:1;width:auto"></select><button class="btn sm primary" id="rx-left-add">+ Añadir</button></div></div>
-          <div><label class="muted"><strong>Después</strong></label><div class="chip-list" id="rx-right-chips"></div><div class="btn-row"><select id="rx-right-sel" style="flex:1;width:auto"></select><button class="btn sm primary" id="rx-right-add">+ Añadir</button></div></div>
-        </div>
-        <div class="btn-row"><button class="btn success" id="rx-check">Verificar</button><button class="btn danger sm" id="rx-clear">Vaciar</button></div>
-        <div id="rx-result"></div>
-        <div class="callout warn" style="font-size:0.8rem"><strong>Errata apunte pág. 23:</strong> en β⁻, d emite W⁻ (no W⁺) y U/D de n y p están invertidos.</div>
-      </div>
-      <div class="minicheck"><span class="mc-tag">Mini-Reto · Tema 4</span><p>¿Por qué μ⁻ → e⁻ + γ está prohibida?</p><div class="btn-row"><button class="btn sm" onclick="answerMC('sm',true,'Correcto: viola Lμ y Lₑ.')">Viola familias leptónicas</button><button class="btn sm" onclick="answerMC('sm',false,'La carga sí cuadra.')">Viola carga Q</button></div><div class="mc-feedback" id="mc-sm"></div></div>
-    </section>
-
-    <!-- TAB 5: CLOUD -->
-    <section class="panel" id="tab-cloud">
-      <div class="story-box"><span class="story-tag">Tema 5 · Cámara de niebla</span><h2>Estelas y campo magnético</h2></div>
-      <div class="missions-bar"><span class="m-label">Detective y eventos</span><div class="btn-row" style="margin:0"><button class="btn sm primary" onclick="ccStartMystery()">Traza misteriosa</button><button class="btn sm" onclick="spawnCosmicShower()">Lluvia</button><button class="btn sm" onclick="spawnParticle('alpha')">α²⁺</button><button class="btn sm" onclick="spawnParticle('mu-')">μ⁻</button><button class="btn sm" onclick="spawnParticle('e-')">e⁻</button><button class="btn sm" onclick="spawnParticle('e+')">e⁺</button><button class="btn sm amber" onclick="spawnNeutralLambda()">Λ⁰</button><button class="btn sm danger" id="cc-clear">Limpiar</button></div>
-        <div id="cc-mystery-box" style="display:none;margin-top:9px;padding:9px 11px;background:var(--card);border:1px solid var(--amber);border-radius:8px"><strong style="color:var(--amber)">¿Qué partícula es?</strong><div class="btn-row"><button class="btn sm" onclick="ccGuess('alpha')">Alfa</button><button class="btn sm" onclick="ccGuess('mu')">Muón</button><button class="btn sm" onclick="ccGuess('e')">e⁻/e⁺</button><button class="btn sm" onclick="ccGuess('lambda')">Λ⁰</button></div><div id="cc-mystery-fb" style="margin-top:6px;font-size:0.83rem"></div></div>
+    <!-- T2 -->
+    <section class="panel" id="p-t2">
+      <div class="story"><span class="eyebrow">Tema 2 · Relatividad especial</span><h2>Transformaciones de Lorentz, factor $\gamma$ y energía relativista</h2>
+        <div class="eq-box">$$\gamma = \frac{1}{\sqrt{1-\beta^2}}, \quad \beta = \frac{v}{c}, \quad \Delta t = \gamma \Delta t_p, \quad \Delta L = \frac{\Delta L_p}{\gamma}, \quad E^2 = (pc)^2 + (mc^2)^2, \quad E_c = (\gamma - 1)mc^2$$</div>
       </div>
       <div class="grid-2">
-        <div class="card"><h3><span>Visor</span><span class="mono muted" id="cc-b-badge">B = +0,8 T ⊗</span></h3><canvas id="cc-canvas" width="680" height="400"></canvas><div class="narrator" id="cc-narrator"></div></div>
-        <div class="card"><div class="control-group"><div class="control-label"><span>Campo B</span><strong id="cc-b-val">+0,8 T</strong></div><input type="range" id="cc-b" min="-1.5" max="1.5" step="0.1" value="0.8" /></div><label class="opt-label" style="border:1px solid var(--border);background:var(--bg-2)"><input type="checkbox" id="cc-auto" checked /><span>Automático</span></label><div class="chalkboard" id="cc-chalk"></div></div>
-      </div>
-      <div class="minicheck"><span class="mc-tag">Mini-Reto · Tema 5</span><p>¿Por qué Λ⁰ va punteada?</p><div class="btn-row"><button class="btn sm" onclick="answerMC('cloud',true,'Correcto: no ioniza por carga nula.')">Sin carga eléctrica</button><button class="btn sm" onclick="answerMC('cloud',false,'No.')">Por velocidad</button></div><div class="mc-feedback" id="mc-cloud"></div></div>
-    </section>
-
-    <!-- TAB 6: EXAM -->
-    <section class="panel" id="tab-exam">
-      <div class="story-box"><span class="story-tag">Tema 6 · Evaluación</span><h2>Práctica guiada y examen (1.0–7.0)</h2></div>
-      <div class="exam-bar">
-        <div class="btn-row" style="margin:0"><button class="btn sm active" id="mode-practice">Práctica</button><button class="btn sm" id="mode-real">Examen</button></div>
-        <div style="display:flex;align-items:center;gap:8px"><span class="timer-display" id="exam-timer">20:00</span><button class="btn sm primary" id="timer-toggle">Iniciar</button><button class="btn sm" id="timer-reset">Reset</button></div>
-        <div class="btn-row" style="margin:0"><button class="btn sm" id="exam-shuffle">Mezclar</button><button class="btn sm danger" id="exam-reset">Nuevo</button><button class="btn success" id="exam-submit">Corregir</button></div>
-      </div>
-      <div id="exam-summary" style="display:none;margin-bottom:12px"></div>
-      <div id="exam-questions"></div>
-    </section>
-
-    <!-- TAB 7: LOGBOOK -->
-    <section class="panel" id="tab-logbook">
-      <div class="story-box"><span class="story-tag">Bitácora</span><h2>Exportación PDF, JSON y 6 erratas</h2></div>
-      <div class="card" style="margin-bottom:12px">
-        <div class="btn-row">
-          <button class="btn primary" id="exp-jspdf">1. PDF (jsPDF)</button>
-          <button class="btn success" id="exp-print">2. Imprimir / PDF</button>
-          <button class="btn" id="exp-html">3. HTML</button>
-          <button class="btn" id="exp-json">JSON</button>
-          <label class="btn" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">Importar JSON <input type="file" id="imp-json" accept="application/json" style="display:none" /></label>
-          <button class="btn amber" id="log-install-btn">↓ Instalar</button>
+        <div class="card"><h3>Curva de $\gamma(\beta)$ y $E_c/E_0$</h3><canvas id="c-rel" width="660" height="310"></canvas><div class="narrator" id="n-rel"></div></div>
+        <div class="card"><h3>Calculadora relativista</h3>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Velocidad $\beta = v/c$</span><strong id="v-beta">0,80 c</strong></div><input type="range" id="s-beta" min="0.01" max="0.995" step="0.005" value="0.80" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Partícula</span></div><select id="s-part"><option value="0.511">Electrón (0,511 MeV)</option><option value="938.272" selected>Protón (938,27 MeV)</option><option value="105.658">Muón (105,66 MeV)</option></select></div>
+          <div class="eq-box" id="calc-rel"></div>
+          <div class="warn-box"><strong>Erratas del apunte:</strong> en la ec. (70) figura $m_r = m/(1-u^2/c^2)$ sin raíz (falta $\sqrt{\cdot}$), y en las ecs. (48)–(49) se escribe $\cos\beta = v/c$ en vez de $\beta = v/c$.</div>
         </div>
-        <div id="export-msg" class="muted" style="margin-top:8px"></div>
       </div>
-      <div class="grid-even">
-        <div class="card"><h3>Notas (<span id="log-count">0</span>)</h3><div class="control-group"><select id="log-exp"><option>Planck LEDs</option><option>Espectro CD</option><option>Doble rendija</option><option>Cuerpo negro</option><option>Cámara niebla</option></select></div><div class="control-group"><input type="text" id="log-title" placeholder="Título" /></div><div class="control-group"><textarea id="log-notes" rows="2" placeholder="Notas"></textarea></div><button class="btn primary" id="log-add">Guardar</button><div id="log-list" style="margin-top:10px"></div></div>
-        <div class="card"><h3><span>Exámenes</span><button class="btn sm danger" id="hist-clear">Borrar</button></h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Pts</th><th>%</th><th>Tiempo</th><th>Nota</th></tr></thead><tbody id="hist-body"></tbody></table></div></div>
+      <div class="card"><h3>Mini-reto · Tema 2</h3><p>El campo magnético estático realiza trabajo sobre una carga móvil:</p><div class="btn-row"><button class="btn sm" onclick="markDone('t2',false,'Recordar W = ∫ F·dr y F_m ⊥ v.')">Sí, aumenta su energía cinética</button><button class="btn sm" onclick="markDone('t2',true,'Correcto: como F_m es perpendicular a v, W_m = 0.')">No, siempre es nulo</button></div><div id="fb-t2" class="narrator" style="display:none"></div></div>
+    </section>
+
+    <!-- T3 -->
+    <section class="panel" id="p-t3">
+      <div class="story"><span class="eyebrow">Tema 3 · Lineales</span><h2>Voltaje directo, Cockcroft-Walton, Van de Graaff y LINAC</h2>
+        <div class="eq-box">$$V_{\text{CW, max}} = 2n V_m, \qquad E_i = i\,q V_{\max}, \qquad L_i = \frac{\beta_i \lambda}{2}$$</div>
       </div>
-      <div class="card" style="margin-top:12px"><h3>Las 6 erratas del apunte base</h3><div class="table-wrap"><table><thead><tr><th>Pág.</th><th>Original</th><th>Corrección</th></tr></thead><tbody id="errata-tbody"></tbody></table></div></div>
+      <div class="grid-2">
+        <div class="card"><h3>Multiplicador Cockcroft-Walton y escalera RF</h3><canvas id="c-linac" width="660" height="310"></canvas><div class="narrator" id="n-linac"></div></div>
+        <div class="card"><h3>Parámetros</h3>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Etapas $n$ (CW)</span><strong id="v-n">6</strong></div><input type="range" id="s-n" min="1" max="12" value="6" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Voltaje pico $V_m$ (kV)</span><strong id="v-Vm">300 kV</strong></div><input type="range" id="s-Vm" min="50" max="600" step="25" value="300" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Tubos RF atravesados $i$</span><strong id="v-tubes">20</strong></div><input type="range" id="s-tubes" min="1" max="100" value="20" /></div>
+          <p class="muted">En un <strong>acelerador en tándem</strong>, iones negativos pasan por un <em>gas stripper</em> y aprovechan el alto voltaje dos veces. El <strong>SLAC</strong> (3,2 km) acelera $e^-/e^+$ hasta ~50 GeV.</p>
+        </div>
+      </div>
+      <div class="card"><h3>Mini-reto · Tema 3</h3><p>¿Por qué los tubos de deriva en un LINAC de RF crecen en longitud?</p><div class="btn-row"><button class="btn sm" onclick="markDone('t3',true,'Correcto: mantienen constante el tiempo de tránsito T/2 en cada tubo.')">Para sincronizar con el semiperiodo T/2</button><button class="btn sm" onclick="markDone('t3',false,'No.')">Para reducir el vacío</button></div><div id="fb-t3" class="narrator" style="display:none"></div></div>
+    </section>
+
+    <!-- T4 -->
+    <section class="panel" id="p-t4">
+      <div class="story"><span class="eyebrow">Tema 4 · Circulares y LHC</span><h2>Ciclotrón, microtrón y sincrotrón</h2>
+        <div class="eq-box">$$\omega_c = \frac{qB}{m} \text{ (no relativista)}, \qquad R = \frac{p}{qB} \approx \frac{E}{qcB} \text{ (ultrarrelativista)}$$</div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Trayectoria circular / espiral</h3><canvas id="c-cyc" width="660" height="310"></canvas><div class="narrator" id="n-cyc"></div></div>
+        <div class="card"><h3>Configuración</h3>
+          <div class="ctrl"><select id="s-cyc-mode"><option value="cyc">Ciclotrón (espiral, B fijo)</option><option value="sync">Sincrotrón (radio fijo, B↑ con E)</option></select></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Campo $B$ (T)</span><strong id="v-cb">1,5 T</strong></div><input type="range" id="s-cb" min="0.5" max="5.0" step="0.1" value="1.5" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Energía (GeV, sincrotrón)</span><strong id="v-ce">100 GeV</strong></div><input type="range" id="s-ce" min="1" max="6500" step="50" value="100" /></div>
+          <p class="muted"><strong>LHC (CERN):</strong> 27 km de circunferencia; haces de protones de 6,5 TeV → 13 TeV en centro de masas (detectores ATLAS, CMS, ALICE, LHCb).</p>
+        </div>
+      </div>
+      <div class="card"><h3>Mini-reto · Tema 4</h3><p>¿Por qué el ciclotrón clásico pierde sincronía a energías relativistas?</p><div class="btn-row"><button class="btn sm" onclick="markDone('t4',true,'Correcto: al aumentar γ, ω_c = qB/(γm) disminuye.')">Porque aumenta $\\gamma m$ y cae $\\omega_c$</button><button class="btn sm" onclick="markDone('t4',false,'No.')">Porque cambia el signo de $q$</button></div><div id="fb-t4" class="narrator" style="display:none"></div></div>
+    </section>
+
+    <!-- T5 -->
+    <section class="panel" id="p-t5">
+      <div class="story"><span class="eyebrow">Tema 5 · Cuadros y erratas</span><h2>Comparativa de aceleradores, 4 interacciones y correcciones</h2></div>
+      <div class="card"><h3>Interacciones fundamentales (apunte)</h3>
+        <table><thead><tr><th>Interacción</th><th>Intensidad rel.</th><th>Alcance</th><th>Partículas</th></tr></thead><tbody>
+          <tr><td>Fuerte</td><td>1</td><td>$\sim 10^{-15}\text{ m}$</td><td>Quarks y hadrones</td></tr>
+          <tr><td>Electromagnética</td><td>$\sim 10^{-2}$ (nota: apunte dice $10^{-12}$)</td><td>$\infty$</td><td>Cargas eléctricas</td></tr>
+          <tr><td>Débil</td><td>$\sim 10^{-13}$ (nota: apunte dice $10^{-14}$)</td><td>$\sim 10^{-17}\text{ m}$</td><td>Quarks y leptones</td></tr>
+          <tr><td>Gravitatoria</td><td>$\sim 10^{-38}$ (nota: apunte dice $10^{-40}$)</td><td>$\infty$</td><td>Todas</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card"><h3>Comparativa de aceleradores</h3>
+        <table><thead><tr><th>Tipo</th><th>Principio</th><th>Limitación principal</th></tr></thead><tbody>
+          <tr><td>Voltaje directo / CW / Van de Graaff</td><td>Campo electrostático DC</td><td>Ruptura dieléctrica / efecto corona (MV)</td></tr>
+          <tr><td>LINAC (RF)</td><td>Tubos de deriva + RF</td><td>Longitud y costo para GeV/TeV</td></tr>
+          <tr><td>Ciclotrón</td><td>$B$ fijo + «Des»</td><td>Efectos relativistas ($\gamma$ creciente)</td></tr>
+          <tr><td>Microtrón</td><td>Cavidad RF + imanes de flexión</td><td>Pérdidas / tamaño a muy alta energía</td></tr>
+          <tr><td>Sincrotrón</td><td>Radio fijo, $B(t)$ sincronizado</td><td>Radiación de sincrotrón en $e^-$</td></tr>
+        </table>
+      </div>
+      <div class="card"><h3>Respaldo JSON</h3><div class="btn-row"><button class="btn primary" id="exp-json">Exportar JSON</button><button class="btn danger" id="reset-prog">Reiniciar progreso</button></div><div id="msg-json" class="muted" style="margin-top:8px"></div></div>
+    </section>
+
+    <!-- T6 -->
+    <section class="panel" id="p-t6">
+      <div class="story"><span class="eyebrow">Examen final</span><h2>Evaluación integradora (12 preguntas · escala 1.0–7.0)</h2></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div><strong class="mono" id="timer" style="color:var(--amber);font-size:1.15rem">25:00</strong> <button class="btn sm primary" id="btn-timer">Iniciar</button></div>
+        <div class="btn-row" style="margin:0"><button class="btn sm" id="btn-hints">Mostrar/ocultar pistas</button><button class="btn success" id="btn-grade">Corregir examen</button></div>
+      </div>
+      <div id="exam-res" style="display:none;margin-bottom:12px"></div>
+      <div id="exam-list"></div>
     </section>
   </main>
 
-  <footer><span>Laboratorio de introducción a la física de partículas y cuántica · Estudiante: Claudio Miranda Obreque</span><span>Tipler &amp; Mosca · Griffiths</span></footer>
+  <footer><span>Laboratorio de Aceleradores de Partículas · Estudiante: Claudio Miranda Obreque</span><span>KaTeX + Canvas · PWA</span></footer>
 </div>
-
-<div class="modal-backdrop" id="install-modal"><div class="modal-box"><h3><span id="install-modal-title">Instalar</span><button class="modal-close" id="install-modal-close">×</button></h3><div id="install-modal-body" class="muted"></div><div class="btn-row" style="justify-content:flex-end"><button class="btn primary" id="install-modal-ok">Entendido</button></div></div></div>
-<div id="print-report"></div>
 
 <script>
 (() => {
-  const H = 6.62607015e-34, HBAR = H/(2*Math.PI), C = 2.99792458e8, KB = 1.380649e-23, EV = 1.602176634e-19;
-  const HC_EV_NM = (H*C/EV)*1e9, ME_KG = 9.1093837e-31, ME_MEV = 0.51099895, MP_MEV = 938.272088;
-  const LAM_C_PM = (H/(ME_KG*C))*1e12, WIEN_B = 2.897771955e-3, BOHR_E1 = 13.605693, R_INF = 1.0973731568e7;
-  const BG_CANVAS='#020202', AMBER='#e6a23c', OK='#6abf7b', ERR='#e05a47', CHALK='#f3f2ee', STEEL='#97a8ba', MUTED='#8e8e88';
+  const KEY='accel_lab_v5';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{done:{},exams:[]};}catch(e){return{done:{},exams:[]};}};
+  const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}};
+  let st=load();
 
-  const KEY_LOGS='lfp_logs_v1', KEY_EXAMS='lfp_exams_v1', KEY_PROG='lfp_progress_v2';
-  const loadJSON=(k,fb)=>{try{const r=localStorage.getItem(k);if(r===null)return fb;const p=JSON.parse(r);return p!==null&&p!==undefined?p:fb;}catch(e){return fb;}};
-  const saveJSON=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-  let logs=loadJSON(KEY_LOGS,[]), examHistory=loadJSON(KEY_EXAMS,[]), progress=loadJSON(KEY_PROG,{blackbody:false,quantum:false,bohr:false,sm:false,cloud:false,exam:false});
+  const KATEX_OPTS={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false};
+  function typeset(el){if(el&&window.renderMathInElement){window.renderMathInElement(el,KATEX_OPTS);}}
+  function setTexHTML(el,h){if(el){el.innerHTML=h;typeset(el);}}
+  function renderMath(){if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}}
 
-  let deferredInstallPrompt=null;
-  const isStandalone=()=>((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true);
-  const isLocalFile=()=>(location.protocol==='file:'||location.protocol==='content:');
-  const isHTTPS=()=>(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
-  if(isHTTPS()&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  const cover=document.getElementById('cover'), app=document.getElementById('app');
+  const tabBtns=[...document.querySelectorAll('.tab-btn')];
+  const panels={t1:'p-t1',t2:'p-t2',t3:'p-t3',t4:'p-t4',t5:'p-t5',t6:'p-t6'};
 
-  function updateInstallUI(lbl){
-    const c=document.getElementById('cover-install-btn'), l=document.getElementById('log-install-btn'), e=document.getElementById('cover-env');
-    if(isStandalone()){if(c)c.textContent='✓ App instalada';if(l)l.textContent='✓ Instalada';if(e)e.textContent='App instalada';}
-    else if(deferredInstallPrompt){if(c)c.textContent=lbl||'↓ Instalar app';if(l)l.textContent='↓ Instalar';if(e)e.textContent='HTTPS · Lista';}
-    else if(isLocalFile()){if(e)e.textContent='Modo archivo local';}
-    else if(isHTTPS()){if(e)e.textContent='PWA (HTTPS)';}
-  }
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;updateInstallUI('↓ Instalar app');});
-  window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;updateInstallUI();});
-  function openInstallModal(){
-    const b=document.getElementById('install-modal-body');
-    if(isStandalone())b.innerHTML='<p>Ya está instalada.</p>';
-    else if(isLocalFile())b.innerHTML='<p>En archivos locales Chrome no muestra instalar. Publica en <strong>GitHub Pages (HTTPS)</strong> y abre el enlace en Chrome.</p>';
-    else b.innerHTML='<ol><li><strong>Android (Chrome):</strong> menú <code>⋮</code> → <strong>Añadir a pantalla de inicio</strong>.</li><li><strong>Windows:</strong> icono de instalar en la barra de direcciones.</li></ol>';
-    document.getElementById('install-modal').classList.add('open');
-  }
-  function handleInstallClick(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();deferredInstallPrompt.userChoice.then(()=>{deferredInstallPrompt=null;updateInstallUI();}).catch(openInstallModal);return;}openInstallModal();}
-  ['cover-install-btn','log-install-btn'].forEach(id=>document.getElementById(id).addEventListener('click',handleInstallClick));
-  ['install-modal-close','install-modal-ok'].forEach(id=>document.getElementById(id).addEventListener('click',()=>document.getElementById('install-modal').classList.remove('open')));
-
-  const fmt=(v,d=2)=>Number(v).toFixed(d).replace('.',',');
-  const fmtSci=(v,d=2)=>{if(!Number.isFinite(v)||v===0)return'0';const e=Math.floor(Math.log10(Math.abs(v)));return Math.abs(e)<=2?v.toFixed(d).replace('.',','):`${(v/Math.pow(10,e)).toFixed(d).replace('.',',')}×10^${e}`;};
-  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  function wavelengthToRGB(nm){let r=0,g=0,b=0;if(nm>=380&&nm<440){r=-(nm-440)/60;b=1;}else if(nm>=440&&nm<490){g=(nm-440)/50;b=1;}else if(nm>=490&&nm<510){g=1;b=-(nm-510)/20;}else if(nm>=510&&nm<580){r=(nm-510)/70;g=1;}else if(nm>=580&&nm<645){r=1;g=-(nm-645)/65;}else if(nm>=645&&nm<=750){r=1;}else return nm<380?'#b79ee6':'#d9483b';let f=1;if(nm<420)f=0.35+0.65*(nm-380)/40;else if(nm>700)f=0.35+0.65*(750-nm)/50;const cv=v=>Math.round(255*Math.pow(v*f,0.8));return`rgb(${cv(r)},${cv(g)},${cv(b)})`;}
-  function kelvinToRGB(K){if(K<750)return'#151515';const t=Math.max(1000,Math.min(40000,K))/100;let r,g,b;if(t<=66){r=255;g=99.4708*Math.log(t)-161.1196;b=t<=19?0:138.5177*Math.log(t-10)-305.0448;}else{r=329.6987*Math.pow(t-60,-0.1332);g=288.1222*Math.pow(t-60,-0.0755);b=255;}const cl=x=>Math.max(0,Math.min(255,Math.round(x)));return`rgb(${cl(r)},${cl(g)},${cl(b)})`;}
-
-  const ERRATAS=[
-    {page:'5',orig:'Luz ondulatoria según Newton.',fix:'Newton defendió corpuscular; Huygens, Young y Fresnel desarrollaron la onda.'},
-    {page:'7',orig:'Doble rendija con Davisson-Germer.',fix:'Difracción de electrones en cristal de níquel.'},
-    {page:'13',orig:'Neutrinos en 1970.',fix:'Cowan y Reines: 1956.'},
-    {page:'18 y 27',orig:'Tabla 7 y alcances confusos.',fix:'Gravedad 10⁻⁴⁰ (∞); fuerte ~10⁻¹⁵ m; EM ∞.'},
-    {page:'23',orig:'β⁻ con W⁺ y U/D invertidos.',fix:'Emite W⁻; n(udd): U=+1,D=−2; p(uud): U=+2,D=−1.'},
-    {page:'26',orig:'Tevatron e–p.',fix:'Tevatron era p–p̄; HERA era e–p.'}
-  ];
-
-  const coverScreen=document.getElementById('cover-screen'), appShell=document.getElementById('app-shell');
-  let activeTab='start', activeSub='pe';
-  const tabBtns=document.querySelectorAll('.tab-btn'), panels=document.querySelectorAll('.panel');
-
-  function showCover(){appShell.style.display='none';coverScreen.style.display='block';renderProgress();window.scrollTo(0,0);}
-  function enterLab(tab,sub){coverScreen.style.display='none';appShell.style.display='block';goTab(tab||'start',sub);}
-  window.enterLab=enterLab;
-  document.getElementById('enter-lab-btn').onclick=()=>enterLab('start');
-  document.getElementById('home-btn').onclick=showCover;
-  window.goTab=(tab,sub)=>{
-    if(coverScreen.style.display!=='none'){coverScreen.style.display='none';appShell.style.display='block';}
-    activeTab=tab;
-    tabBtns.forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-    panels.forEach(p=>p.classList.toggle('active',p.id==='tab-'+tab));
-    if(sub&&tab==='quantum')goSub(sub);
-    if(tab==='blackbody')drawBlackbody();
-    if(tab==='quantum'){drawCompton();drawDeBroglie();drawHeisenberg();drawDoubleSlit();}
-    if(tab==='bohr')drawBohr();
-    if(tab==='logbook')renderLogbook();
-    window.scrollTo(0,0);
+  window.openApp=t=>{
+    cover.style.display='none'; app.style.display='block';
+    goTab(t||'t1');
   };
-  tabBtns.forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
-  const subBtns=document.querySelectorAll('.subtab-btn'), subPanels=document.querySelectorAll('.subpanel');
-  function goSub(sub){activeSub=sub;subBtns.forEach(b=>b.classList.toggle('active',b.dataset.sub===sub));subPanels.forEach(p=>p.classList.toggle('active',p.id==='sub-'+sub));if(sub==='compton')drawCompton();if(sub==='debroglie')drawDeBroglie();if(sub==='heisenberg')drawHeisenberg();if(sub==='slit')drawDoubleSlit();}
-  subBtns.forEach(b=>b.addEventListener('click',()=>goSub(b.dataset.sub)));
+  document.getElementById('btn-home').onclick=()=>{app.style.display='none';cover.style.display='block';updateUI();renderMath();};
+  function goTab(t){
+    tabBtns.forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+    Object.entries(panels).forEach(([k,id])=>document.getElementById(id).classList.toggle('active',k===t));
+    drawAll(); renderMath(); window.scrollTo(0,0);
+  }
+  tabBtns.forEach(b=>b.onclick=()=>goTab(b.dataset.t));
 
-  const MODS=[
-    {key:'blackbody',tab:'blackbody',num:'01',title:'Cuerpo Negro',desc:'Planck vs. clásico y ley de Wien.'},
-    {key:'quantum',tab:'quantum',num:'02',title:'Cuántica',desc:'Fotoeléctrico, Compton, De Broglie, Heisenberg y rendija.'},
-    {key:'bohr',tab:'bohr',num:'03',title:'Bohr',desc:'Escalones de energía del hidrógeno.'},
-    {key:'sm',tab:'sm',num:'04',title:'Modelo Estándar',desc:'17 partículas, hadrones y balance.'},
-    {key:'cloud',tab:'cloud',num:'05',title:'Cámara de Niebla',desc:'Curvatura magnética y detective.'},
-    {key:'exam',tab:'exam',num:'06',title:'Práctica y Examen',desc:'15 preguntas con nota 1.0–7.0.'}
-  ];
-  function renderProgress(){
-    const done=MODS.filter(m=>progress[m.key]).length;
-    document.getElementById('cover-prog').textContent=`${done}/6`;
-    document.getElementById('start-prog-text').textContent=`${done} de 6 dominados`;
-    document.getElementById('start-prog-fill').style.width=`${done/6*100}%`;
-    ['blackbody','quantum','bohr','sm','cloud','exam'].forEach(k=>{
-      const t=document.getElementById('tbtn-'+k); if(t)t.classList.toggle('done',!!progress[k]);
-      const c=document.getElementById('tcard-'+k); if(c)c.classList.toggle('done',!!progress[k]);
+  window.markDone=(k,ok,msg)=>{
+    const el=document.getElementById('fb-'+k); el.style.display='block'; el.textContent=msg;
+    if(ok){st.done[k]=true;save(st);updateUI();}
+  };
+  function updateUI(){
+    const c=['t1','t2','t3','t4'].filter(k=>st.done[k]).length;
+    document.getElementById('cov-done').textContent=`${c}/4`;
+    document.getElementById('cov-exam').textContent=st.exams.length?`${st.exams[0].grade} (${st.exams[0].score})`:'—';
+    ['t1','t2','t3','t4'].forEach(k=>{
+      document.getElementById('tb-'+k).classList.toggle('done',!!st.done[k]);
+      document.getElementById('tc-'+k).classList.toggle('done',!!st.done[k]);
     });
-    document.getElementById('roadmap-grid').innerHTML=MODS.map(m=>`<div class="stat"><strong>${progress[m.key]?'✓ ':''}${m.num}. ${m.title}</strong><div class="muted" style="margin:4px 0 8px">${m.desc}</div><button class="btn sm primary" onclick="goTab('${m.tab}')">Abrir →</button></div>`).join('');
-  }
-  window.answerMC=(k,ok,msg)=>{const f=document.getElementById('mc-'+k);f.style.display='block';f.className='mc-feedback '+(ok?'ok':'bad');f.innerHTML=(ok?'✓ ':'✗ ')+msg;if(ok){progress[k]=true;saveJSON(KEY_PROG,progress);renderProgress();}};
-
-  // Blackbody
-  let bbMode='lam';
-  const bbCanvas=document.getElementById('bb-canvas'),bbCtx=bbCanvas.getContext('2d'),bbTemp=document.getElementById('bb-temp'),bbClassic=document.getElementById('bb-show-classic');
-  window.setBBTemp=t=>{bbTemp.value=t;drawBlackbody();};
-  window.bbMission=n=>{const note=document.getElementById('bb-mission-note');note.style.display='block';if(n===1){bbMode='nu';syncBBMode();bbClassic.checked=true;setBBTemp(1500);note.textContent='Divergencia clásica en UV vs. Planck.';}else if(n===2){bbMode='lam';syncBBMode();bbClassic.checked=false;setBBTemp(5778);note.textContent='Pico solar en el visible.';}else{bbMode='lam';syncBBMode();bbClassic.checked=false;setBBTemp(300);note.textContent='Cuerpo humano en IR.';}};
-  function syncBBMode(){document.getElementById('bb-mode-lam').classList.toggle('active',bbMode==='lam');document.getElementById('bb-mode-nu').classList.toggle('active',bbMode==='nu');}
-  document.getElementById('bb-mode-lam').onclick=()=>{bbMode='lam';syncBBMode();drawBlackbody();};
-  document.getElementById('bb-mode-nu').onclick=()=>{bbMode='nu';syncBBMode();drawBlackbody();};
-  bbTemp.oninput=drawBlackbody; bbClassic.onchange=drawBlackbody;
-  const planckNu=(nu,T)=>{const x=H*nu/(KB*T);return x>500?0:(8*Math.PI*H*Math.pow(nu,3)/Math.pow(C,3))/Math.expm1(x);};
-  const rjNu=(nu,T)=>(8*Math.PI*nu*nu/Math.pow(C,3))*KB*T;
-  const planckLam=(l,T)=>{const x=H*C/(l*KB*T);return x>500?0:(8*Math.PI*H*C/Math.pow(l,5))/Math.expm1(x);};
-  const rjLam=(l,T)=>(8*Math.PI*KB*T)/Math.pow(l,4);
-  function drawBlackbody(){
-    const T=parseFloat(bbTemp.value),lmax=WIEN_B/T,numax=2.821439372*KB*T/H;
-    document.getElementById('bb-t-val').textContent=`${T} K (${Math.round(T-273)} °C)`;
-    const rgb=kelvinToRGB(T),gb=document.getElementById('bb-glow-bar');gb.style.background=rgb;gb.style.boxShadow=T<750?'none':`0 0 14px ${rgb}`;
-    document.getElementById('bb-glow-title').textContent=T<750?'IR invisible':T<2200?'Rojo / ámbar':T<4500?'Amarillo cálido':'Blanco solar';
-    const W=bbCanvas.width,Hc=bbCanvas.height,pad={l:60,r:18,t:24,b:42},pw=W-pad.l-pad.r,ph=Hc-pad.t-pad.b;
-    bbCtx.fillStyle=BG_CANVAS;bbCtx.fillRect(0,0,W,Hc);
-    let xMax,yMax,xPeak,pArr=[],rArr=[];
-    if(bbMode==='lam'){xMax=Math.max(3000e-9,lmax*3.6);yMax=planckLam(lmax,T)*1.28;xPeak=lmax;for(let i=1;i<=240;i++){const l=xMax*i/240;pArr.push({x:l,y:planckLam(l,T)});rArr.push({x:l,y:rjLam(l,T)});}}
-    else{xMax=Math.max(0.8e14,numax*3.5);yMax=planckNu(numax,T)*1.28;xPeak=numax;for(let i=1;i<=240;i++){const nu=xMax*i/240;pArr.push({x:nu,y:planckNu(nu,T)});rArr.push({x:nu,y:rjNu(nu,T)});}}
-    const toX=x=>pad.l+x/xMax*pw,toY=y=>pad.t+ph-y/yMax*ph;
-    bbCtx.strokeStyle='#333';bbCtx.beginPath();bbCtx.moveTo(pad.l,pad.t);bbCtx.lineTo(pad.l,pad.t+ph);bbCtx.lineTo(pad.l+pw,pad.t+ph);bbCtx.stroke();
-    bbCtx.save();bbCtx.beginPath();bbCtx.rect(pad.l,pad.t,pw,ph);bbCtx.clip();
-    if(bbClassic.checked){bbCtx.strokeStyle=ERR;bbCtx.setLineDash([6,5]);bbCtx.beginPath();rArr.forEach((p,i)=>{const py=Math.max(pad.t-20,toY(p.y));i?bbCtx.lineTo(toX(p.x),py):bbCtx.moveTo(toX(p.x),py);});bbCtx.stroke();bbCtx.setLineDash([]);}
-    bbCtx.strokeStyle=CHALK;bbCtx.lineWidth=2.5;bbCtx.beginPath();pArr.forEach((p,i)=>i?bbCtx.lineTo(toX(p.x),toY(p.y)):bbCtx.moveTo(toX(p.x),toY(p.y)));bbCtx.stroke();
-    bbCtx.fillStyle=AMBER;bbCtx.beginPath();bbCtx.arc(toX(xPeak),toY(bbMode==='lam'?planckLam(xPeak,T):planckNu(xPeak,T)),5,0,Math.PI*2);bbCtx.fill();
-    bbCtx.restore();
-    document.getElementById('bb-narrator').innerHTML=`<span class="n-title">Lectura</span>λ_max = <strong>${fmt(lmax*1e9,0)} nm</strong> · E_pico = <strong>${fmt(HC_EV_NM/(lmax*1e9),2)} eV</strong>.`;
-    document.getElementById('bb-chalk').innerHTML=`<span class="cb-title">Wien</span>λ_max = 2.897.772 / ${T} = <strong>${fmt(lmax*1e9,0)} nm</strong>`;
+    document.getElementById('cov-env').textContent=(location.protocol==='https:'?'PWA HTTPS':'Archivo local');
   }
 
-  // PE
-  const peCanvas=document.getElementById('pe-canvas'),peCtx=peCanvas.getContext('2d'),peLam=document.getElementById('pe-lam'),peMat=document.getElementById('pe-mat'),peInt=document.getElementById('pe-int');
-  let pePh=[],peEl=[],peSp=[],peTick=0;
-  window.peMission=n=>{const note=document.getElementById('pe-mission-note');note.style.display='block';if(n===1){peLam.value=680;peMat.value='2.28';peInt.value=100;note.textContent='Sin emisión.';}else if(n===2){peLam.value=420;peMat.value='2.28';peInt.value=60;note.textContent='Con emisión.';}else{peLam.value=420;peMat.value='6.35';peInt.value=80;note.textContent='Baja λ a 180 nm.';}updatePE();};
-  function updatePE(){const l=parseFloat(peLam.value),W0=parseFloat(peMat.value),i=parseFloat(peInt.value),E=HC_EV_NM/l,Ec=E-W0;document.getElementById('pe-lam-val').innerHTML=`<span class="color-swatch" style="background:${wavelengthToRGB(l)}"></span>${l} nm`;document.getElementById('pe-mat-val').textContent=`${fmt(W0,2)} eV`;document.getElementById('pe-int-val').textContent=`${i} %`;document.getElementById('pe-narrator').innerHTML=`<span class="n-title">Estado</span>${Ec>0?`Emitiendo (E_c = ${fmt(Ec,2)} eV)`:`Sin emisión (λ₀ = ${fmt(HC_EV_NM/W0,0)} nm)`}.`;document.getElementById('pe-chalk').innerHTML=`<span class="cb-title">Cálculo</span>E = 1240/${l} = <strong>${fmt(E,2)} eV</strong> · E_c = <strong>${Ec>0?fmt(Ec,2):'0'} eV</strong>`;}
-  [peLam,peMat,peInt].forEach(x=>x.oninput=updatePE);
-  function stepPE(){if(appShell.style.display!=='none'&&activeTab==='quantum'&&activeSub==='pe'){peTick++;const l=parseFloat(peLam.value),W0=parseFloat(peMat.value),i=parseFloat(peInt.value),Ec=HC_EV_NM/l-W0,col=wavelengthToRGB(l),W=peCanvas.width,Hc=peCanvas.height,px=185,ax=W-65;if(peTick%Math.max(3,Math.round(28-i*0.24))===0)pePh.push({x:18,y:50+Math.random()*(Hc-100),vx:4.5,alive:true});peCtx.fillStyle=BG_CANVAS;peCtx.fillRect(0,0,W,Hc);peCtx.fillStyle='#383838';peCtx.fillRect(px,34,18,Hc-68);peCtx.fillStyle='#262626';peCtx.fillRect(ax,34,12,Hc-68);pePh.forEach(p=>{p.x+=p.vx;peCtx.fillStyle=col;peCtx.beginPath();peCtx.arc(p.x,p.y,4.5,0,Math.PI*2);peCtx.fill();if(p.x>=px){p.alive=false;if(Ec>0)peEl.push({x:px+20,y:p.y,vx:Math.min(7.5,2+Math.sqrt(Ec)*1.6),alive:true});else peSp.push({x:px-4,y:p.y,life:1});}});pePh=pePh.filter(p=>p.alive);peEl.forEach(e=>{e.x+=e.vx;peCtx.fillStyle=AMBER;peCtx.beginPath();peCtx.arc(e.x,e.y,4.2,0,Math.PI*2);peCtx.fill();if(e.x>=ax)e.alive=false;});peEl=peEl.filter(e=>e.alive);peSp.forEach(s=>{peCtx.strokeStyle=`rgba(224,90,71,${s.life})`;peCtx.beginPath();peCtx.moveTo(s.x,s.y);peCtx.lineTo(s.x-8,s.y-5);peCtx.stroke();s.life-=0.06;});peSp=peSp.filter(s=>s.life>0);}requestAnimationFrame(stepPE);}
+  // Sim 1: Lorentz
+  const sE=document.getElementById('s-E'),sB=document.getElementById('s-B'),sV=document.getElementById('s-V'),sA=document.getElementById('s-A');
+  function drawLorentz(){
+    const E=parseFloat(sE.value)*1e3, B=parseFloat(sB.value), V=parseFloat(sV.value)*1e3, A=parseFloat(sA.value);
+    const e=1.602176634e-19, u=1.6605390666e-27, m=A*u;
+    const vs=E/B, vAcc=Math.sqrt(2*e*V/m), r=m*vAcc/(e*B);
+    document.getElementById('v-E').textContent=`${(E/1e3).toFixed(0)} kV/m`;
+    document.getElementById('v-B').textContent=`${B.toFixed(2).replace('.',',')} T`;
+    document.getElementById('v-V').textContent=`${(V/1e3).toFixed(0)} kV`;
+    document.getElementById('v-A').textContent=`${A} u`;
+    const cv=document.getElementById('c-lorentz'),ctx=cv.getContext('2d');
+    const W=cv.width, H=cv.height;
+    ctx.fillStyle='#020202';ctx.fillRect(0,0,W,H);
 
-  // Compton
-  const cpCanvas=document.getElementById('cp-canvas'),cpCtx=cpCanvas.getContext('2d'),cpAng=document.getElementById('cp-ang'),cpLam=document.getElementById('cp-lam');
-  window.cpMission=n=>{const note=document.getElementById('cp-mission-note');note.style.display='block';if(n===1){cpLam.value='500';cpAng.value=180;note.textContent='0,001% en visible.';}else{cpLam.value='0.01';cpAng.value=180;note.textContent='+48,6% en rayos X duros.';}drawCompton();};
-  function drawCompton(){const th=parseFloat(cpAng.value),l0=parseFloat(cpLam.value),rad=th*Math.PI/180,dlam=LAM_C_PM*(1-Math.cos(rad));document.getElementById('cp-ang-val').textContent=`${th}°`;const W=cpCanvas.width,Hc=cpCanvas.height,cx=W*0.45,cy=Hc*0.55;cpCtx.fillStyle=BG_CANVAS;cpCtx.fillRect(0,0,W,Hc);cpCtx.strokeStyle=AMBER;cpCtx.lineWidth=2.5;cpCtx.beginPath();cpCtx.moveTo(20,cy);cpCtx.lineTo(cx,cy);cpCtx.stroke();cpCtx.strokeStyle=CHALK;cpCtx.beginPath();cpCtx.moveTo(cx,cy);cpCtx.lineTo(cx+Math.cos(-rad)*150,cy+Math.sin(-rad)*150);cpCtx.stroke();cpCtx.fillStyle=OK;cpCtx.beginPath();cpCtx.arc(cx,cy,7,0,Math.PI*2);cpCtx.fill();document.getElementById('cp-narrator').innerHTML=`<span class="n-title">Compton</span>Δλ = <strong>${fmt(dlam,2)} pm</strong>.`;document.getElementById('cp-chalk').innerHTML=`<span class="cb-title">Fórmula</span>Δλ = 2,426(1 − cos ${th}°) = <strong>${fmt(dlam,2)} pm</strong>`;}
-  [cpAng,cpLam].forEach(x=>x.oninput=drawCompton);
+    const sx=36, sy=84, sw=250, sh=136;
+    ctx.fillStyle='#14110b'; ctx.fillRect(sx,sy,sw,sh);
+    ctx.fillStyle='#e6a23c'; ctx.fillRect(sx,sy-8,sw,8);
+    ctx.fillStyle='#e05a47'; ctx.fillRect(sx,sy+sh,sw,8);
+    ctx.strokeStyle='#3a3a3a'; ctx.lineWidth=1.5; ctx.strokeRect(sx,sy,sw,sh);
 
-  // De Broglie
-  const dbCanvas=document.getElementById('db-canvas'),dbCtx=dbCanvas.getContext('2d'),dbMode=document.getElementById('db-mode'),dbSlider=document.getElementById('db-slider');
-  window.setDBQuick=(m,s)=>{dbMode.value=m;dbSlider.value=s;drawDeBroglie();};
-  function drawDeBroglie(){const m=dbMode.value,s=parseFloat(dbSlider.value);let lam_nm,lbl,val;if(m==='electron'){const V=Math.pow(10,s/100);lbl='Voltaje';val=V>=1e3?fmt(V/1e3,1)+' kV':fmt(V,1)+' V';lam_nm=1.22643/Math.sqrt(V);}else if(m==='proton'){const Ec=Math.pow(10,s/75);lbl='E_c';val=fmtSci(Ec,1)+' eV';lam_nm=HC_EV_NM/Math.sqrt(2*MP_MEV*1e6*Ec);}else{const v=Math.max(0.5,s/600*60);lbl='Rapidez';val=fmt(v,1)+' m/s';lam_nm=H/(0.145*v)*1e9;}document.getElementById('db-in-lbl').textContent=lbl;document.getElementById('db-in-val').textContent=val;const W=dbCanvas.width,Hc=dbCanvas.height;dbCtx.fillStyle=BG_CANVAS;dbCtx.fillRect(0,0,W,Hc);dbCtx.strokeStyle=CHALK;dbCtx.lineWidth=2.5;dbCtx.beginPath();const px=Math.max(10,Math.min(240,110*(lam_nm/0.1)));for(let x=30;x<W-30;x+=2){const y=Hc/2+Math.sin(x*2*Math.PI/px)*28;x===30?dbCtx.moveTo(x,y):dbCtx.lineTo(x,y);}dbCtx.stroke();document.getElementById('db-narrator').innerHTML=`<span class="n-title">De Broglie</span>λ ≈ <strong>${lam_nm<0.01?fmt(lam_nm*1e3,2)+' pm':fmt(lam_nm,3)+' nm'}</strong>.`;document.getElementById('db-chalk').innerHTML=`<span class="cb-title">Escala</span>Átomo ~0,1 nm (100 pm)`;}
-  [dbMode,dbSlider].forEach(x=>x.oninput=drawDeBroglie);
+    ctx.fillStyle='#f3f2ee'; ctx.font='11px monospace';
+    ctx.fillText('Placa + (E ↓)', sx+8, sy-13);
+    ctx.fillText('Placa -', sx+8, sy+sh+19);
+    ctx.fillText('Selector E×B', sx+8, sy+18);
 
-  // Heisenberg
-  const hzCanvas=document.getElementById('hz-canvas'),hzCtx=hzCanvas.getContext('2d'),hzDx=document.getElementById('hz-dx'),hzMass=document.getElementById('hz-mass');
-  function drawHeisenberg(){const exp=parseFloat(hzDx.value),dx=Math.pow(10,exp),m=parseFloat(hzMass.value),dp=HBAR/(2*dx);document.getElementById('hz-dx-val').textContent=`${fmtSci(dx,2)} m`;const W=hzCanvas.width,Hc=hzCanvas.height,sq=(-2-exp)/13,sx=160-sq*145,sp=12+sq*125;hzCtx.fillStyle=BG_CANVAS;hzCtx.fillRect(0,0,W,Hc);hzCtx.strokeStyle=CHALK;hzCtx.lineWidth=2.2;hzCtx.beginPath();for(let x=25;x<W-25;x+=2){const u=x-W/2,y=80-Math.exp(-u*u/(2*sx*sx))*Math.cos(u*0.25)*42;x===25?hzCtx.moveTo(x,y):hzCtx.lineTo(x,y);}hzCtx.stroke();hzCtx.strokeStyle=AMBER;hzCtx.beginPath();for(let x=25;x<W-25;x+=2){const u=x-W/2,y=220-Math.exp(-u*u/(2*sp*sp))*52;x===25?hzCtx.moveTo(x,y):hzCtx.lineTo(x,y);}hzCtx.stroke();document.getElementById('hz-narrator').innerHTML=`<span class="n-title">Heisenberg</span>Δp_min = <strong>${fmtSci(dp,2)} kg·m/s</strong>.`;document.getElementById('hz-chalk').innerHTML=`<span class="cb-title">Δv_min</span><strong>${fmtSci(dp/m,2)} m/s</strong>`;}
-  [hzDx,hzMass].forEach(x=>x.oninput=drawHeisenberg);
+    ctx.strokeStyle='rgba(230,162,60,.38)';
+    for(let x=sx+24;x<sx+sw-10;x+=36){
+      ctx.beginPath();ctx.moveTo(x,sy+24);ctx.lineTo(x,sy+sh-16);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x-4,sy+sh-22);ctx.lineTo(x,sy+sh-16);ctx.lineTo(x+4,sy+sh-22);ctx.stroke();
+    }
+    ctx.fillStyle='rgba(151,168,186,.8)'; ctx.font='11px monospace';
+    for(let x=sx+16;x<sx+sw-12;x+=48){
+      for(let y=sy+38;y<sy+sh-14;y+=44){ ctx.fillText('×',x,y); }
+    }
 
-  // Double Slit
-  const dsCanvas=document.getElementById('ds-canvas'),dsCtx=dsCanvas.getContext('2d'),dsLam=document.getElementById('ds-lam'),dsD=document.getElementById('ds-d'),dsL=document.getElementById('ds-L'),dsA=document.getElementById('ds-a');
-  let dsMode='wave',dsDots=[];
-  function setDSMode(m){dsMode=m;dsDots=[];['wave','classic','quantum'].forEach(k=>document.getElementById('ds-mode-'+k).classList.toggle('active',k===m));document.getElementById('ds-mission-note').textContent=m==='wave'?'Patrón ondulatorio.':m==='classic'?'Dos franjas.':'Impactos discretos → interferencia.';drawDoubleSlit();}
-  document.getElementById('ds-mode-wave').onclick=()=>setDSMode('wave');document.getElementById('ds-mode-classic').onclick=()=>setDSMode('classic');document.getElementById('ds-mode-quantum').onclick=()=>setDSMode('quantum');document.getElementById('ds-reset').onclick=()=>{dsDots=[];drawDoubleSlit();};[dsLam,dsD,dsL,dsA].forEach(x=>x.oninput=()=>{dsDots=[];drawDoubleSlit();});
-  function dsI(y,lam,d,a,L){const s=y/Math.sqrt(y*y+L*L),b=Math.PI*a*s/lam,de=Math.PI*d*s/lam;return(b===0?1:Math.pow(Math.sin(b)/b,2))*Math.pow(Math.cos(de),2);}
-  function drawDoubleSlit(){const lam_nm=parseFloat(dsLam.value),d_um=parseFloat(dsD.value),L=parseFloat(dsL.value),a_um=parseFloat(dsA.value);document.getElementById('ds-lam-val').textContent=lam_nm+' nm';document.getElementById('ds-d-val').textContent=d_um+' µm';document.getElementById('ds-L-val').textContent=fmt(L,1)+' m';document.getElementById('ds-a-val').textContent=a_um+' µm';const lam=lam_nm*1e-9,d=d_um*1e-6,a=a_um*1e-6,W=dsCanvas.width,Hc=dsCanvas.height,col=dsMode==='quantum'?AMBER:wavelengthToRGB(lam_nm);dsCtx.fillStyle=BG_CANVAS;dsCtx.fillRect(0,0,W,Hc);const sx=240,sw=140,sh=Hc-34;dsCtx.strokeRect(sx,17,sw,sh);if(dsMode==='wave'){for(let py=0;py<sh;py++){const I=dsI(((py/sh)*2-1)*0.025,lam,d,a,L);dsCtx.fillStyle=col;dsCtx.globalAlpha=Math.pow(I,0.65);dsCtx.fillRect(sx+1,17+py,sw-2,1);}dsCtx.globalAlpha=1;}else{dsCtx.fillStyle=col;for(const p of dsDots)dsCtx.fillRect(sx+4+p.x*(sw-8),17+((p.y/0.025+1)/2)*sh,2.3,2.3);}document.getElementById('ds-chalk').innerHTML=`<span class="cb-title">Δy</span><strong>${fmt(lam*L/d*1e3,2)} mm</strong>`;}
-  function stepDS(){if(appShell.style.display!=='none'&&activeTab==='quantum'&&activeSub==='slit'&&(dsMode==='quantum'||dsMode==='classic')&&dsDots.length<1500){const lam=parseFloat(dsLam.value)*1e-9,d=parseFloat(dsD.value)*1e-6,a=parseFloat(dsA.value)*1e-6,L=parseFloat(dsL.value);for(let i=0;i<6;i++){let y=0;if(dsMode==='classic')y=(Math.random()<0.5?-0.006:0.006)+(Math.random()-0.5)*0.003;else for(let k=0;k<150;k++){const c=(Math.random()*2-1)*0.025;if(Math.random()<dsI(c,lam,d,a,L)){y=c;break;}}dsDots.push({x:Math.random(),y});}drawDoubleSlit();}requestAnimationFrame(stepDS);
+    const midY=sy+sh/2;
+    ctx.strokeStyle='#e6a23c'; ctx.lineWidth=2.5; ctx.setLineDash([6,4]);
+    ctx.beginPath();ctx.moveTo(10,midY);ctx.lineTo(sx+sw,midY);ctx.stroke();
+    ctx.setLineDash([]);
 
-  // Bohr
-  const bohrCanvas=document.getElementById('bohr-canvas'),bohrCtx=bohrCanvas.getContext('2d'),bohrNi=document.getElementById('bohr-ni'),bohrNf=document.getElementById('bohr-nf');
-  let bohrAnim={t:0,on:true,prog:0,ni:3,nf:2,emit:true,col:ERR};
-  window.bohrMission=(ni,nf,msg)=>{bohrNi.value=ni;bohrNf.value=nf;const m=document.getElementById('bohr-mission-note');m.style.display='block';m.textContent=msg;triggerBohr();};
-  function updateBohrUI(){const ni=parseInt(bohrNi.value),nf=parseInt(bohrNf.value),dE=Math.abs(-BOHR_E1/(ni*ni)-(-BOHR_E1/(nf*nf)));if(ni===nf)return{ni,nf,emit:true,col:MUTED};const emit=ni>nf,lam=1e9/(R_INF*Math.abs(1/(nf*nf)-1/(ni*ni))),col=lam>=380&&lam<=750?wavelengthToRGB(lam):AMBER;document.getElementById('bohr-narrator').innerHTML=`<span class="n-title">Transición</span>${emit?'Emisión':'Absorción'} · ΔE = <strong>${fmt(dE,2)} eV</strong> · λ = <strong>${fmt(lam,1)} nm</strong>.`;document.getElementById('bohr-chalk').innerHTML=`<span class="cb-title">Bohr</span>E_n = −13,606 / n² eV`;return{ni,nf,emit,col};}
-  function triggerBohr(){const info=updateBohrUI();bohrAnim={t:bohrAnim.t,on:info.ni!==info.nf,prog:0,ni:info.ni,nf:info.nf,emit:info.emit,col:info.col};}
-  bohrNi.onchange=triggerBohr;bohrNf.onchange=triggerBohr;document.getElementById('bohr-fire').onclick=triggerBohr;
-  function renderBalmerBar(){const lines=[{nm:410.2,l:'Hδ'},{nm:434,l:'Hγ'},{nm:486.1,l:'Hβ'},{nm:656.3,l:'Hα'}];document.getElementById('balmer-bar').innerHTML=lines.map(x=>{const p=(x.nm-380)/370*100,c=wavelengthToRGB(x.nm);return`<div style="position:absolute;left:${p}%;top:0;bottom:0;width:3px;background:${c}"></div>`;}).join('');}
-  function drawBohr(){const W=bohrCanvas.width,Hc=bohrCanvas.height,cx=W/2,cy=Hc/2,rOf=n=>22+(n-1)/6*140;bohrCtx.fillStyle=BG_CANVAS;bohrCtx.fillRect(0,0,W,Hc);for(let n=1;n<=7;n++){bohrCtx.strokeStyle='rgba(255,255,255,0.16)';bohrCtx.beginPath();bohrCtx.arc(cx,cy,rOf(n),0,Math.PI*2);bohrCtx.stroke();}bohrCtx.fillStyle=AMBER;bohrCtx.beginPath();bohrCtx.arc(cx,cy,8,0,Math.PI*2);bohrCtx.fill();const eR=bohrAnim.on?rOf(bohrAnim.ni)+(rOf(bohrAnim.nf)-rOf(bohrAnim.ni))*Math.min(1,bohrAnim.prog):rOf(parseInt(bohrNi.value));const ang=bohrAnim.t*1.2;bohrCtx.fillStyle=CHALK;bohrCtx.beginPath();bohrCtx.arc(cx+Math.cos(ang)*eR,cy+Math.sin(ang)*eR,5.5,0,Math.PI*2);bohrCtx.fill();}
-  function stepBohr(){if(appShell.style.display!=='none'&&activeTab==='bohr'){bohrAnim.t+=0.04;if(bohrAnim.on){bohrAnim.prog+=0.016;if(bohrAnim.prog>=1.2)bohrAnim.prog=0;}drawBohr();}requestAnimationFrame(stepBohr);}
+    const detX=sx+sw+16;
+    const rPx=Math.max(22, Math.min(118, r*420));
+    ctx.fillStyle='#0a120d'; ctx.fillRect(detX, 34, W-detX-18, H-58);
+    ctx.strokeStyle='#2f4b38'; ctx.strokeRect(detX, 34, W-detX-18, H-58);
+    ctx.fillStyle='#6abf7b'; ctx.font='11px monospace';
+    ctx.fillText('Cámara B (×)', detX+10, 52);
 
-  // SM
-  const SM_GRID=[{sym:'u',name:'Up',cat:'quark',Q:'+2/3',s:'1/2'},{sym:'c',name:'Charm',cat:'quark',Q:'+2/3',s:'1/2'},{sym:'t',name:'Top',cat:'quark',Q:'+2/3',s:'1/2'},{sym:'g',name:'Gluón',cat:'gauge',Q:'0',s:'1'},{sym:'H',name:'Higgs',cat:'scalar',Q:'0',s:'0'},{sym:'d',name:'Down',cat:'quark',Q:'−1/3',s:'1/2'},{sym:'s',name:'Strange',cat:'quark',Q:'−1/3',s:'1/2'},{sym:'b',name:'Bottom',cat:'quark',Q:'−1/3',s:'1/2'},{sym:'γ',name:'Fotón',cat:'gauge',Q:'0',s:'1'},null,{sym:'e⁻',name:'Electrón',cat:'lepton',Q:'−1',s:'1/2'},{sym:'μ⁻',name:'Muón',cat:'lepton',Q:'−1',s:'1/2'},{sym:'τ⁻',name:'Tauón',cat:'lepton',Q:'−1',s:'1/2'},{sym:'Z⁰',name:'Z⁰',cat:'gauge',Q:'0',s:'1'},null,{sym:'νₑ',name:'νₑ',cat:'lepton',Q:'0',s:'1/2'},{sym:'νμ',name:'νμ',cat:'lepton',Q:'0',s:'1/2'},{sym:'ντ',name:'ντ',cat:'lepton',Q:'0',s:'1/2'},{sym:'W±',name:'W±',cat:'gauge',Q:'±1',s:'1'},null];
-  function renderSM(){const g=document.getElementById('sm-grid');g.innerHTML='';SM_GRID.forEach(p=>{if(!p){const d=document.createElement('div');d.className='sm-empty';d.textContent='—';g.appendChild(d);return;}const b=document.createElement('button');b.className=`p-tile p-${p.cat}`;b.innerHTML=`<div class="sym">${p.sym}</div><div class="pname">${p.name}</div><div class="pmeta">Q:${p.Q}</div>`;b.onclick=()=>document.getElementById('sm-detail').innerHTML=`<strong>${p.name} (${p.sym})</strong> · Q=${p.Q} · s=${p.s}`;g.appendChild(b);});}
-  window.showHadron=k=>{const map={p:'uud (Q=+1)',n:'udd (Q=0)','pi+':'ud̄ (Q=+1)','K-':'sū (Q=−1)','Om-':'sss (Q=−1)'};document.getElementById('hadron-box').innerHTML=`<span class="cb-title">Composición</span>${map[k]}`;};
-  const PARTICLES={p:{label:'p',Q:1,B:1,Le:0,Lmu:0},n:{label:'n',Q:0,B:1,Le:0,Lmu:0},'e-':{label:'e⁻',Q:-1,B:0,Le:1,Lmu:0},'e+':{label:'e⁺',Q:1,B:0,Le:-1,Lmu:0},veb:{label:'ν̄ₑ',Q:0,B:0,Le:-1,Lmu:0},'mu-':{label:'μ⁻',Q:-1,B:0,Le:0,Lmu:1},g:{label:'γ',Q:0,B:0,Le:0,Lmu:0}};
-  let rxL=['n'],rxR=['p','e-','veb'];
-  const lSel=document.getElementById('rx-left-sel'),rSel=document.getElementById('rx-right-sel');
-  Object.entries(PARTICLES).forEach(([k,p])=>{lSel.add(new Option(p.label,k));rSel.add(new Option(p.label,k));});
-  const RX_PRESETS=[{name:'β⁻',L:['n'],R:['p','e-','veb']},{name:'Prohibida μ⁻→e⁻γ',L:['mu-'],R:['e-','g']}];
-  RX_PRESETS.forEach(pr=>{const b=document.createElement('button');b.className='btn sm';b.textContent=pr.name;b.onclick=()=>{rxL=[...pr.L];rxR=[...pr.R];renderRx();checkRx();};document.getElementById('rx-presets').appendChild(b);});
-  function renderRx(){const d=(arr,id)=>{const el=document.getElementById(id);el.innerHTML=arr.map((k,i)=>`<span class="chip">${PARTICLES[k].label}<button onclick="rxRm('${id}',${i})">×</button></span>`).join('');};d(rxL,'rx-left-chips');d(rxR,'rx-right-chips');}
-  window.rxRm=(id,i)=>{if(id==='rx-left-chips')rxL.splice(i,1);else rxR.splice(i,1);renderRx();};
-  document.getElementById('rx-left-add').onclick=()=>{rxL.push(lSel.value);renderRx();};
-  document.getElementById('rx-right-add').onclick=()=>{rxR.push(rSel.value);renderRx();};
-  document.getElementById('rx-clear').onclick=()=>{rxL=[];rxR=[];renderRx();document.getElementById('rx-result').innerHTML='';};
-  document.getElementById('rx-check').onclick=checkRx;
-  function checkRx(){const sum=(a,k)=>a.reduce((t,x)=>t+PARTICLES[x][k],0);const ok=['Q','B','Le','Lmu'].every(k=>sum(rxL,k)===sum(rxR,k));document.getElementById('rx-result').innerHTML=`<div class="narrator ${ok?'':'err'}"><span class="n-title">${ok?'PERMITIDA':'PROHIBIDA'}</span>Balance Q, B, Lₑ, Lμ ${ok?'cuadra':'no cuadra'}.</div>`;}
+    ctx.strokeStyle='#6abf7b'; ctx.lineWidth=2.6;
+    ctx.beginPath(); ctx.arc(detX, midY+rPx, rPx, -Math.PI/2, 0); ctx.stroke();
 
-  // Cloud
-  const ccCanvas=document.getElementById('cc-canvas'),ccCtx=ccCanvas.getContext('2d'),ccB=document.getElementById('cc-b'),ccAuto=document.getElementById('cc-auto');
-  let tracks=[],mystery=null,ccTick=0;
-  ccB.oninput=()=>document.getElementById('cc-b-val').textContent=`${parseFloat(ccB.value)>0?'+':''}${fmt(parseFloat(ccB.value),1)} T`;
-  document.getElementById('cc-clear').onclick=()=>tracks=[];
-  window.spawnParticle=(kind,opts={})=>{const B=parseFloat(ccB.value),q=kind.includes('+')||kind==='alpha'?1:-1,p=kind==='alpha'?0.3:2,k=((0.3*B*q)/p)/120,pts=[{x:120+Math.random()*420,y:80+Math.random()*220}];let ang=Math.random()*6.28;for(let i=0;i<50;i++){ang+=k*4;pts.push({x:pts[pts.length-1].x+Math.cos(ang)*4,y:pts[pts.length-1].y+Math.sin(ang)*4});}tracks.push({pts,col:opts.hideColor?CHALK:AMBER,w:kind==='alpha'?5:1.8,life:1});document.getElementById('cc-narrator').innerHTML=`<span class="n-title">Traza</span>${kind}`;};
-  window.spawnCosmicShower=()=>{spawnParticle('mu-',{silent:true});spawnParticle('alpha',{silent:true});};
-  window.spawnNeutralLambda=()=>spawnParticle('mu+',{silent:true});
-  window.ccStartMystery=()=>{mystery='alpha';document.getElementById('cc-mystery-box').style.display='block';spawnParticle('alpha',{hideColor:true});};
-  window.ccGuess=g=>{document.getElementById('cc-mystery-fb').textContent=g===mystery?'✓ Correcto':'✗ Era alfa';mystery=null;};
-  function stepCloud(){if(appShell.style.display!=='none'&&activeTab==='cloud'){ccTick++;if(ccAuto.checked&&ccTick%140===0&&tracks.length<12)spawnParticle('mu-',{silent:true});ccCtx.fillStyle=BG_CANVAS;ccCtx.fillRect(0,0,ccCanvas.width,ccCanvas.height);tracks=tracks.filter(t=>t.life>0.03);tracks.forEach(t=>{ccCtx.globalAlpha=t.life;ccCtx.strokeStyle=t.col;ccCtx.lineWidth=t.w;ccCtx.beginPath();t.pts.forEach((p,i)=>i?ccCtx.lineTo(p.x,p.y):ccCtx.moveTo(p.x,p.y));ccCtx.stroke();t.life*=0.996;});ccCtx.globalAlpha=1;}requestAnimationFrame(stepCloud);}
+    ctx.strokeStyle='#f3f2ee'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(detX+rPx, midY); ctx.lineTo(detX+rPx, H-26); ctx.stroke();
+    ctx.fillStyle='#f3f2ee'; ctx.font='10px monospace';
+    ctx.fillText(`r=${(r*100).toFixed(1)}cm`, detX+Math.min(rPx+6, 110), midY+rPx-6);
+
+    setTexHTML(
+      document.getElementById('n-lorentz'),
+      `$v_s = E/B = ${(vs/1e6).toFixed(2)}\\times 10^6\\text{ m/s}$ · $v_{\\Delta V} = ${(vAcc/1e6).toFixed(2)}\\times 10^6\\text{ m/s}$ · $r = ${(r*100).toFixed(2)}\\text{ cm}$.`
+    );
+  }
+  [sE,sB,sV,sA].forEach(x=>x.oninput=drawLorentz);
+
+  // Sim 2: Rel
+  const sBeta=document.getElementById('s-beta'),sPart=document.getElementById('s-part');
+  function drawRel(){
+    const b=parseFloat(sBeta.value),g=1/Math.sqrt(1-b*b),m0=parseFloat(sPart.value),Et=g*m0,Ec=(g-1)*m0;
+    document.getElementById('v-beta').textContent=`${b.toFixed(3).replace('.',',')} c`;
+    const cv=document.getElementById('c-rel'),ctx=cv.getContext('2d');
+    ctx.fillStyle='#020202';ctx.fillRect(0,0,cv.width,cv.height);
+    const pad={l:50,r:20,t:20,b:36},pw=cv.width-pad.l-pad.r,ph=cv.height-pad.t-pad.b;
+    ctx.strokeStyle='#333';ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+ph);ctx.lineTo(pad.l+pw,pad.t+ph);ctx.stroke();
+    ctx.strokeStyle='#e6a23c';ctx.lineWidth=2.5;ctx.beginPath();
+    for(let i=0;i<=100;i++){const x=i/100*0.995,y=1/Math.sqrt(1-x*x),px=pad.l+x/0.995*pw,py=pad.t+ph-Math.min(1,y/10)*ph;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+    ctx.stroke();
+    document.getElementById('calc-rel').innerHTML=`$\\gamma = ${g.toFixed(3)}$ · $E_0 = ${m0.toFixed(2)}\\text{ MeV}$ · $E_c = ${Ec.toFixed(2)}\\text{ MeV}$ · $E = ${Et.toFixed(2)}\\text{ MeV}$.`;
+    document.getElementById('n-rel').textContent=`A β = ${b.toFixed(3)} c, el factor de Lorentz es γ = ${g.toFixed(3)}.`;
+  }
+  [sBeta,sPart].forEach(x=>x.oninput=drawRel);
+
+  // Sim 3: LINAC
+  const sN=document.getElementById('s-n'),sVm=document.getElementById('s-Vm'),sTubes=document.getElementById('s-tubes');
+  function drawLinac(){
+    const n=parseInt(sN.value),Vm=parseFloat(sVm.value),iT=parseInt(sTubes.value);
+    document.getElementById('v-n').textContent=n; document.getElementById('v-Vm').textContent=Vm+' kV'; document.getElementById('v-tubes').textContent=iT;
+    const cv=document.getElementById('c-linac'),ctx=cv.getContext('2d');
+    ctx.fillStyle='#020202';ctx.fillRect(0,0,cv.width,cv.height);
+    for(let k=0;k<Math.min(12,n);k++){ctx.fillStyle='#191919';ctx.strokeStyle='#e6a23c';ctx.fillRect(30+k*50,180-k*10,36,24);ctx.strokeRect(30+k*50,180-k*10,36,24);}
+    document.getElementById('n-linac').innerHTML=`Cockcroft-Walton ($n=${n}$): $V_{\\max} = ${(2*n*Vm/1e3).toFixed(2)}\\text{ MV}$ · LINAC ($i=${iT}$): $E_i = ${(iT*Vm/1e3).toFixed(2)}\\text{ MeV}$ (si $q=e$).`;
+  }
+  [sN,sVm,sTubes].forEach(x=>x.oninput=drawLinac);
+
+  // Sim 4: Cyc
+  const sCycMode=document.getElementById('s-cyc-mode'),sCb=document.getElementById('s-cb'),sCe=document.getElementById('s-ce');
+  function drawCyc(){
+    const mode=sCycMode.value, B=parseFloat(sCb.value), E=parseFloat(sCe.value);
+    document.getElementById('v-cb').textContent=B.toFixed(1).replace('.',',')+' T';
+    document.getElementById('v-ce').textContent=E+' GeV';
+    const cv=document.getElementById('c-cyc'), ctx=cv.getContext('2d');
+    const W=cv.width, H=cv.height;
+    ctx.fillStyle='#020202'; ctx.fillRect(0,0,W,H);
+    const cx=W/2, cy=H/2;
+
+    if(mode==='cyc'){
+      const turns=5;
+      const maxR=Math.min(126, 230/Math.max(0.5, B));
+      ctx.strokeStyle='#232323'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(cx,cy,maxR,0,Math.PI*2); ctx.stroke();
+
+      ctx.strokeStyle='#e6a23c'; ctx.lineWidth=2.2;
+      ctx.beginPath();
+      for(let a=0; a<=Math.PI*2*turns; a+=0.08){
+        const r=6+(a/(Math.PI*2*turns))*(maxR-6);
+        const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+        a===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+
+      const fMHz=(1.602e-19*B)/(2*Math.PI*1.673e-27)/1e6;
+      ctx.fillStyle='#f3f2ee'; ctx.font='11px monospace';
+      ctx.fillText(`Ciclotrón p+ · B=${B.toFixed(1)} T · f_c≈${fMHz.toFixed(1)} MHz`, 16, 24);
+      setTexHTML(document.getElementById('n-cyc'), `Ciclotrón no relativista: $\\omega_c = qB/m$ · $f_c \\approx ${fMHz.toFixed(1)}\\text{ MHz}$ (al subir $B$, el radio se cierra).`);
+    } else {
+      const R_km=(E/(0.3*B))/1e3;
+      const ringR=108;
+      ctx.strokeStyle='#6abf7b'; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.arc(cx,cy,ringR,0,Math.PI*2); ctx.stroke();
+      ctx.strokeStyle='rgba(230,162,60,.45)'; ctx.lineWidth=1.5; ctx.setLineDash([5,5]);
+      ctx.beginPath(); ctx.arc(cx,cy,ringR-12,0,Math.PI*2); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle='#f3f2ee'; ctx.font='11px monospace';
+      ctx.fillText(`Sincrotrón · E=${E} GeV · B=${B.toFixed(1)} T · R≈${R_km.toFixed(2)} km`, 16, 24);
+      setTexHTML(document.getElementById('n-cyc'), `Sincrotrón ($E=${E}\\text{ GeV}$, $B=${B}\\text{ T}$): $R = E/(0{,}3 B) \\approx ${R_km.toFixed(3)}\\text{ km}$.`);
+    }
+  }
+  [sCycMode,sCb,sCe].forEach(x=>x.oninput=drawCyc);
+  function drawAll(){drawLorentz();drawRel();drawLinac();drawCyc();}
 
   // Exam
-  const QUESTIONS=[
-    {q:'1. ¿Qué resolvió Planck en 1900?',opts:['Cuantización E=hν','Gravedad','Carga','Óptica'],ans:0,hint:'Paquetes.',exp:'E=hν.',go:['blackbody']},
-    {q:'2. E de 620 nm (hc≈1240)?',opts:['0,5 eV','2,0 eV','4,1 eV','12,4 eV'],ans:1,hint:'1240/620',exp:'2,0 eV.',go:['quantum','pe']},
-    {q:'3. Errata apunte pág. 7:',opts:['Níquel difracción','Doble rendija','Higgs','Fotoeléctrico'],ans:0,hint:'Cristal.',exp:'Difracción en níquel.',go:['quantum','debroglie']},
-    {q:'4. β⁻ corrige apunte pág. 23:',opts:['W⁻','W⁺','g','γ'],ans:0,hint:'Carga.',exp:'d → u + W⁻.',go:['sm']}
+  const EXAM=[
+    {q:'¿Qué campo realiza trabajo para acelerar una carga?',opts:['Campo eléctrico','Campo magnético','Ninguno'],ans:0,hint:'$W = \int q\vec{E}\cdot d\vec{r}$',exp:'Solo el campo eléctrico modifica la energía cinética.'},
+    {q:'Condición del selector de velocidades:',opts:['$v_s = E/B$','$v_s = B/E$','$v_s = qEB$'],ans:0,hint:'$qE = qvB$',exp:'Al equilibrar $qE = qvB$ resulta $v_s = E/B$.'},
+    {q:'En un espectrómetro de masas, la relación $m/q$ es:',opts:['$r^2 B^2 / (2|\Delta V|)$','$2|\Delta V|/(r B)$','$r B / \Delta V$'],ans:0,hint:'Combina $r = mv/(qB)$ y $\frac{1}{2}mv^2 = q|\Delta V|$.',exp:'$m/q = r^2 B^2 / (2|\Delta V|)$.'},
+    {q:'Factor de Lorentz $\gamma$ para $\beta = v/c$:',opts:['$(1-\beta^2)^{-1/2}$','$(1+\beta^2)^{-1/2}$','$\sqrt{1-\beta^2}$'],ans:0,hint:'$\gamma \ge 1$',exp:'$\gamma = 1/\sqrt{1-\beta^2}$.'},
+    {q:'Energía relativista total en función del momento:',opts:['$E = \sqrt{(pc)^2 + (mc^2)^2}$','$E = pc + mc^2$','$E = \frac{1}{2}mv^2 + mc^2$'],ans:0,hint:'Invariante relativista',exp:'$E^2 = (pc)^2 + (mc^2)^2$.'},
+    {q:'Voltaje máximo teórico de Cockcroft-Walton ($n$ etapas):',opts:['$2n V_m$','$n^2 V_m$','$V_m/n$'],ans:0,hint:'Multiplicador por etapas',exp:'$V_{\max} = 2n V_m$.'},
+    {q:'Función del gas stripper en un tándem:',opts:['Cambiar polaridad del ion para acelerar dos veces','Enfriar el vacío','Generar RF'],ans:0,hint:'$X^- \to X^+$',exp:'Arranca electrones para reutilizar el potencial.'},
+    {q:'Longitud aproximada del LINAC del SLAC:',opts:['3,2 km','27 km','11 cm'],ans:0,hint:'Acelerador lineal de electrones/positrones',exp:'El SLAC mide 3,2 km y alcanza ~50 GeV.'},
+    {q:'Frecuencia de ciclotrón no relativista:',opts:['$\omega = qB/m$','$\omega = m/(qB)$','$\omega = qvB$'],ans:0,hint:'$m\omega^2 r = qvB$',exp:'$\omega = qB/m$ es independiente de $r$.'},
+    {q:'Causa principal de pérdida de sincronía en un ciclotrón clásico:',opts:['Aumento relativista de $\gamma m$','Inversión del campo $B$','Pérdida de carga'],ans:0,hint:'$\omega_c = qB/(\gamma m)$',exp:'Al crecer $\gamma$, cae la frecuencia angular.'},
+    {q:'En un sincrotrón de radio fijo, para mantener $R$ constante:',opts:['$B$ debe aumentar sincronizado con $E$','$B$ debe hacerse cero','La frecuencia RF debe apagarse'],ans:0,hint:'$R \propto E/B$',exp:'Se sincroniza el campo magnético con el momento/energía.'},
+    {q:'Energía de colisión en el LHC (6,5 TeV por haz):',opts:['13 TeV','6,5 TeV','27 TeV'],ans:0,hint:'Suma de haces opuestos',exp:'$6{,}5 + 6{,}5 = 13\text{ TeV}$.'}
   ];
-  let practiceMode=true,examGraded=false,timerSec=1200,timerRun=false,timerInt=null;
-  document.getElementById('mode-practice').onclick=()=>{practiceMode=true;renderExam();};
-  document.getElementById('mode-real').onclick=()=>{practiceMode=false;renderExam();};
-  function renderExam(){document.getElementById('exam-questions').innerHTML=QUESTIONS.map((q,i)=>`<div class="q-card" id="q-card-${i}"><div class="q-title">${q.q}</div>${q.opts.map((o,k)=>`<label class="opt-label"><input type="radio" name="q-${i}" value="${k}"/><span>${o}</span></label>`).join('')}${practiceMode?`<div class="btn-row"><button class="btn sm primary" onclick="showHint(${i})">Pista</button><button class="btn sm" onclick="checkOne(${i})">Comprobar</button></div>`:''}<div class="q-hint" id="q-hint-${i}">${q.hint}</div><div class="q-rationale" id="q-rat-${i}"></div></div>`).join('');}
-  window.showHint=i=>{const el=document.getElementById('q-hint-'+i);el.style.display=el.style.display==='block'?'none':'block';};
-  window.checkOne=i=>{const s=document.querySelector(`input[name="q-${i}"]:checked`),ok=s&&parseInt(s.value)===QUESTIONS[i].ans,r=document.getElementById('q-rat-'+i);r.style.display='block';r.innerHTML=`<strong>${ok?'✓':'✗'}</strong> ${QUESTIONS[i].exp}`;};
-  const updTimer=()=>{document.getElementById('exam-timer').textContent=`${String(Math.floor(timerSec/60)).padStart(2,'0')}:${String(timerSec%60).padStart(2,'0')}`;};
-  document.getElementById('timer-toggle').onclick=e=>{if(timerRun){clearInterval(timerInt);timerRun=false;e.target.textContent='Iniciar';}else{timerRun=true;e.target.textContent='Pausar';timerInt=setInterval(()=>{if(timerSec>0){timerSec--;updTimer();}},1000);}};
-  document.getElementById('timer-reset').onclick=()=>{clearInterval(timerInt);timerRun=false;timerSec=1200;updTimer();};
-  document.getElementById('exam-shuffle').onclick=renderExam;
-  document.getElementById('exam-reset').onclick=()=>{examGraded=false;document.getElementById('exam-summary').style.display='none';renderExam();};
-  document.getElementById('exam-submit').onclick=()=>{if(examGraded)return;let ok=0;QUESTIONS.forEach((q,i)=>{const s=document.querySelector(`input[name="q-${i}"]:checked`);if(s&&parseInt(s.value)===q.ans)ok++;checkOne(i);});examGraded=true;const g=(ok/QUESTIONS.length>=0.6?4+3*(ok/QUESTIONS.length-0.6)/0.4:1+3*(ok/QUESTIONS.length)/0.6).toFixed(1);examHistory.unshift({date:new Date().toLocaleString('es-CL'),score:`${ok}/${QUESTIONS.length}`,pct:`${Math.round(ok/QUESTIONS.length*100)}%`,time:'—',grade:g});saveJSON(KEY_EXAMS,examHistory);renderLogbook();document.getElementById('cover-grade').textContent=g;const sum=document.getElementById('exam-summary');sum.style.display='block';sum.innerHTML=`<div class="card">Nota: <strong>${g}</strong></div>`;};
+  let showHints=false,sec=1500,run=false,iv=null;
+  function renderExam(){
+    document.getElementById('exam-list').innerHTML=EXAM.map((x,i)=>`<div class="q-card" id="eq-${i}"><strong>${i+1}. ${x.q}</strong>${x.opts.map((o,k)=>`<label class="opt"><input type="radio" name="eq${i}" value="${k}"/><span>${o}</span></label>`).join('')}${showHints?`<div class="warn-box">Pista: ${x.hint}</div>`:''}<div class="narrator" id="ef-${i}" style="display:none"></div></div>`).join('');
+  }
+  document.getElementById('btn-hints').onclick=()=>{showHints=!showHints;renderExam();renderMath();};
+  document.getElementById('btn-timer').onclick=e=>{if(run){clearInterval(iv);run=false;e.target.textContent='Iniciar';}else{run=true;e.target.textContent='Pausar';iv=setInterval(()=>{if(sec>0){sec--;document.getElementById('timer').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;}},1000);}};
+  document.getElementById('btn-grade').onclick=()=>{
+    let ok=0;
+    EXAM.forEach((x,i)=>{const s=document.querySelector(`input[name="eq${i}"]:checked`),c=s&&parseInt(s.value)===x.ans;if(c)ok++;const card=document.getElementById('eq-'+i),fb=document.getElementById('ef-'+i);card.classList.remove('ok','bad');card.classList.add(c?'ok':'bad');fb.style.display='block';fb.textContent=(c?'✓ ':'✗ ')+x.exp;});
+    const pct=ok/EXAM.length, g=(pct>=0.6?4+3*(pct-0.6)/0.4:1+3*pct/0.6).toFixed(1);
+    st.exams.unshift({date:new Date().toLocaleString('es-CL'),score:`${ok}/${EXAM.length}`,grade:g}); save(st); updateUI();
+    const res=document.getElementById('exam-res'); res.style.display='block';
+    res.innerHTML=`<div class="card" style="display:flex;align-items:center;gap:14px"><div class="badge ${parseFloat(g)>=4?'':'fail'}"><div class="n">${g}</div><small>${parseFloat(g)>=4?'APROBADO':'REPROBADO'}</small></div><div><strong>${ok}/${EXAM.length} correctas</strong> · Guardado en historial.</div></div>`;
+  };
 
-  // Logbook
-  window.prefillLog=(e,t)=>{document.getElementById('log-exp').value=e;document.getElementById('log-title').value=t;};
-  document.getElementById('log-add').onclick=()=>{const t=document.getElementById('log-title').value.trim();if(!t)return;logs.unshift({id:Date.now(),date:new Date().toLocaleDateString('es-CL'),exp:document.getElementById('log-exp').value,title:t,notes:document.getElementById('log-notes').value.trim()});saveJSON(KEY_LOGS,logs);renderLogbook();};
-  document.getElementById('hist-clear').onclick=()=>{examHistory=[];saveJSON(KEY_EXAMS,examHistory);renderLogbook();};
-  function renderLogbook(){document.getElementById('log-count').textContent=logs.length;document.getElementById('log-list').innerHTML=logs.map(x=>`<div class="stat" style="margin-bottom:6px"><strong>${esc(x.title)}</strong> <span class="muted">${esc(x.date)}</span></div>`).join('');document.getElementById('hist-body').innerHTML=examHistory.map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(h.score)}</td><td>${esc(h.pct)}</td><td>${esc(h.time)}</td><td><strong>${esc(h.grade)}</strong></td></tr>`).join('');}
-  document.getElementById('errata-tbody').innerHTML=ERRATAS.map(e=>`<tr><td>${esc(e.page)}</td><td>${esc(e.orig)}</td><td>${esc(e.fix)}</td></tr>`).join('');
-  document.getElementById('exp-json').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({logs,examHistory,progress},null,2)],{type:'application/json'}));a.download='bitacora_v4.json';a.click();};
-  document.getElementById('imp-json').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.logs)logs=d.logs;if(d.examHistory)examHistory=d.examHistory;if(d.progress)progress=Object.assign({},progress,d.progress);saveJSON(KEY_LOGS,logs);saveJSON(KEY_EXAMS,examHistory);saveJSON(KEY_PROG,progress);renderProgress();renderLogbook();}catch(err){}};r.readAsText(f);};
-  function buildReportHTML(s){const inner=`<h1>Laboratorio de introducción a la física de partículas y cuántica</h1><p><strong>Estudiante:</strong> Claudio Miranda Obreque</p><h2>Exámenes</h2><table>${examHistory.map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(h.score)}</td><td>${esc(h.grade)}</td></tr>`).join('')}</table><h2>Erratas</h2><table>${ERRATAS.map(e=>`<tr><td>${esc(e.page)}</td><td>${esc(e.fix)}</td></tr>`).join('')}</table>`;return s?`<!DOCTYPE html><html><body>${inner}</body></html>`:inner;}
-  document.getElementById('exp-print').onclick=()=>{document.getElementById('print-report').innerHTML=buildReportHTML(false);window.print();};
-  document.getElementById('exp-html').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildReportHTML(true)],{type:'text/html'}));a.download='informe_v4.html';a.click();};
-  function runJsPDF(){const{jsPDF}=window.jspdf,doc=new jsPDF();doc.text('Laboratorio de introduccion a la fisica de particulas y cuantica',14,18);doc.text('Estudiante: Claudio Miranda Obreque',14,25);doc.save('informe_v4.pdf');}
-  document.getElementById('exp-jspdf').onclick=()=>{if(window.jspdf&&window.jspdf.jsPDF){runJsPDF();return;}const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=runJsPDF;sc.onerror=()=>{document.getElementById('print-report').innerHTML=buildReportHTML(false);window.print();};document.head.appendChild(sc);};
+  document.getElementById('exp-json').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,2)],{type:'application/json'}));a.download='aceleradores_bitacora.json';a.click();document.getElementById('msg-json').textContent='JSON descargado.';};
+  document.getElementById('reset-prog').onclick=()=>{st={done:{},exams:[]};save(st);updateUI();document.getElementById('msg-json').textContent='Progreso reiniciado.';};
 
-  updateInstallUI(); renderProgress();
-  if(examHistory.length)document.getElementById('cover-grade').textContent=examHistory[0].grade;
-  drawBlackbody(); updatePE(); stepPE(); drawCompton(); drawDeBroglie(); drawHeisenberg(); setDSMode('wave'); stepDS();
-  renderBalmerBar(); updateBohrUI(); drawBohr(); stepBohr(); renderSM(); showHadron('p'); renderRx(); checkRx();
-  spawnCosmicShower(); stepCloud(); renderExam(); updTimer(); renderLogbook();
+  let dp=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('btn-install').textContent='↓ Instalar app';});
+  document.getElementById('btn-install').onclick=()=>{if(dp){dp.prompt();dp=null;}else alert('Publica en GitHub Pages (HTTPS) y usa el menú de Chrome para instalar el acceso directo.');};
+
+  updateUI(); renderExam(); drawAll();
+  window.addEventListener('load',renderMath);
 })();
 </script>
 </body>
