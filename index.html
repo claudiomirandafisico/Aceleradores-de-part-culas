@@ -233,7 +233,7 @@
           <p class="muted"><strong>LHC (CERN):</strong> 27 km de circunferencia; haces de protones de 6,5 TeV → 13 TeV en centro de masas (detectores ATLAS, CMS, ALICE, LHCb).</p>
         </div>
       </div>
-      <div class="card"><h3>Mini-reto · Tema 4</h3><p>¿Por qué el ciclotrón clásico pierde sincronía a energías relativistas?</p><div class="btn-row"><button class="btn sm" onclick="markDone('t4',true,'Correcto: al aumentar γ, ω_c = qB/(γm) disminuye.')">Porque aumenta $\\gamma m$ y cae $\\omega_c$</button><button class="btn sm" onclick="markDone('t4',false,'No.')">Porque cambia el signo de $q$</button></div><div id="fb-t4" class="narrator" style="display:none"></div></div>
+      <div class="card"><h3>Mini-reto · Tema 4</h3><p>¿Por qué el ciclotrón clásico pierde sincronía a energías relativistas?</p><div class="btn-row"><button class="btn sm" onclick="markDone('t4',true,'Correcto: al aumentar γ, ω_c = qB/(γm) disminuye.')">Porque aumenta $\gamma m$ y cae $\omega_c$</button><button class="btn sm" onclick="markDone('t4',false,'No.')">Porque cambia el signo de $q$</button></div><div id="fb-t4" class="narrator" style="display:none"></div></div>
     </section>
 
     <!-- T5 -->
@@ -276,224 +276,477 @@
 
 <script>
 (() => {
-  const KEY='accel_lab_v5';
-  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{done:{},exams:[]};}catch(e){return{done:{},exams:[]};}};
-  const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}};
-  let st=load();
-
-  const KATEX_OPTS={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false};
-  function typeset(el){if(el&&window.renderMathInElement){window.renderMathInElement(el,KATEX_OPTS);}}
-  function setTexHTML(el,h){if(el){el.innerHTML=h;typeset(el);}}
-  function renderMath(){if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}}
-
-  const cover=document.getElementById('cover'), app=document.getElementById('app');
-  const tabBtns=[...document.querySelectorAll('.tab-btn')];
-  const panels={t1:'p-t1',t2:'p-t2',t3:'p-t3',t4:'p-t4',t5:'p-t5',t6:'p-t6'};
-
-  window.openApp=t=>{
-    cover.style.display='none'; app.style.display='block';
-    goTab(t||'t1');
+  const KEY = 'accel_lab_v6';
+  const load = () => {
+    try { return JSON.parse(localStorage.getItem(KEY)) || { done: {}, exams: [] }; }
+    catch (e) { return { done: {}, exams: [] }; }
   };
-  document.getElementById('btn-home').onclick=()=>{app.style.display='none';cover.style.display='block';updateUI();renderMath();};
-  function goTab(t){
-    tabBtns.forEach(b=>b.classList.toggle('active',b.dataset.t===t));
-    Object.entries(panels).forEach(([k,id])=>document.getElementById(id).classList.toggle('active',k===t));
-    drawAll(); renderMath(); window.scrollTo(0,0);
+  const save = d => {
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  };
+  let st = load();
+
+  const KATEX_OPTS = {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '$', right: '$', display: false }
+    ],
+    throwOnError: false
+  };
+
+  function typeset(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    try { window.renderMathInElement(el, KATEX_OPTS); } catch (e) {}
   }
-  tabBtns.forEach(b=>b.onclick=()=>goTab(b.dataset.t));
 
-  window.markDone=(k,ok,msg)=>{
-    const el=document.getElementById('fb-'+k); el.style.display='block'; el.textContent=msg;
-    if(ok){st.done[k]=true;save(st);updateUI();}
+  function setTexHTML(el, texHtml) {
+    if (!el) return;
+    el.innerHTML = texHtml;
+    typeset(el);
+  }
+
+  function renderMath() {
+    typeset(document.body);
+  }
+
+  const cover = document.getElementById('cover');
+  const app = document.getElementById('app');
+  const tabBtns = [...document.querySelectorAll('.tab-btn')];
+  const panels = { t1: 'p-t1', t2: 'p-t2', t3: 'p-t3', t4: 'p-t4', t5: 'p-t5', t6: 'p-t6' };
+
+  window.openApp = t => {
+    cover.style.display = 'none';
+    app.style.display = 'block';
+    goTab(t || 't1');
   };
-  function updateUI(){
-    const c=['t1','t2','t3','t4'].filter(k=>st.done[k]).length;
-    document.getElementById('cov-done').textContent=`${c}/4`;
-    document.getElementById('cov-exam').textContent=st.exams.length?`${st.exams[0].grade} (${st.exams[0].score})`:'—';
-    ['t1','t2','t3','t4'].forEach(k=>{
-      document.getElementById('tb-'+k).classList.toggle('done',!!st.done[k]);
-      document.getElementById('tc-'+k).classList.toggle('done',!!st.done[k]);
+
+  document.getElementById('btn-home').onclick = () => {
+    app.style.display = 'none';
+    cover.style.display = 'block';
+    updateUI();
+    typeset(cover);
+  };
+
+  function goTab(t) {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.t === t));
+    Object.entries(panels).forEach(([k, id]) => {
+      const p = document.getElementById(id);
+      if (p) p.classList.toggle('active', k === t);
     });
-    document.getElementById('cov-env').textContent=(location.protocol==='https:'?'PWA HTTPS':'Archivo local');
+    drawAll();
+    typeset(panels[t] ? document.getElementById(panels[t]) : app);
+    window.scrollTo(0, 0);
+  }
+  tabBtns.forEach(b => { b.onclick = () => goTab(b.dataset.t); });
+
+  window.markDone = (k, ok, msg) => {
+    const el = document.getElementById('fb-' + k);
+    if (!el) return;
+    el.style.display = 'block';
+    setTexHTML(el, msg);
+    if (ok) { st.done[k] = true; save(st); updateUI(); }
+  };
+
+  function updateUI() {
+    const c = ['t1', 't2', 't3', 't4'].filter(k => st.done[k]).length;
+    const doneEl = document.getElementById('cov-done');
+    if (doneEl) doneEl.textContent = `${c}/4`;
+    const exEl = document.getElementById('cov-exam');
+    if (exEl) exEl.textContent = st.exams.length ? `${st.exams[0].grade} (${st.exams[0].score})` : '—';
+    ['t1', 't2', 't3', 't4'].forEach(k => {
+      const tb = document.getElementById('tb-' + k);
+      const tc = document.getElementById('tc-' + k);
+      if (tb) tb.classList.toggle('done', !!st.done[k]);
+      if (tc) tc.classList.toggle('done', !!st.done[k]);
+    });
+    const envEl = document.getElementById('cov-env');
+    if (envEl) envEl.textContent = (location.protocol === 'https:' ? 'PWA HTTPS' : 'Archivo local');
   }
 
   // Sim 1: Lorentz
-  const sE=document.getElementById('s-E'),sB=document.getElementById('s-B'),sV=document.getElementById('s-V'),sA=document.getElementById('s-A');
-  function drawLorentz(){
-    const E=parseFloat(sE.value)*1e3, B=parseFloat(sB.value), V=parseFloat(sV.value)*1e3, A=parseFloat(sA.value);
-    const e=1.602176634e-19, u=1.6605390666e-27, m=A*u;
-    const vs=E/B, vAcc=Math.sqrt(2*e*V/m), r=m*vAcc/(e*B);
-    document.getElementById('v-E').textContent=`${(E/1e3).toFixed(0)} kV/m`;
-    document.getElementById('v-B').textContent=`${B.toFixed(2).replace('.',',')} T`;
-    document.getElementById('v-V').textContent=`${(V/1e3).toFixed(0)} kV`;
-    document.getElementById('v-A').textContent=`${A} u`;
-    const cv=document.getElementById('c-lorentz'),ctx=cv.getContext('2d');
-    const W=cv.width, H=cv.height;
-    ctx.fillStyle='#020202';ctx.fillRect(0,0,W,H);
+  const sE = document.getElementById('s-E');
+  const sB = document.getElementById('s-B');
+  const sV = document.getElementById('s-V');
+  const sA = document.getElementById('s-A');
 
-    const sx=36, sy=84, sw=250, sh=136;
-    ctx.fillStyle='#14110b'; ctx.fillRect(sx,sy,sw,sh);
-    ctx.fillStyle='#e6a23c'; ctx.fillRect(sx,sy-8,sw,8);
-    ctx.fillStyle='#e05a47'; ctx.fillRect(sx,sy+sh,sw,8);
-    ctx.strokeStyle='#3a3a3a'; ctx.lineWidth=1.5; ctx.strokeRect(sx,sy,sw,sh);
+  function drawLorentz() {
+    const E = parseFloat(sE.value) * 1e3;
+    const B = parseFloat(sB.value);
+    const V = parseFloat(sV.value) * 1e3;
+    const A = parseFloat(sA.value);
+    const e = 1.602176634e-19;
+    const u = 1.6605390666e-27;
+    const m = A * u;
+    const vs = E / B;
+    const vAcc = Math.sqrt(2 * e * V / m);
+    const r = m * vAcc / (e * B);
 
-    ctx.fillStyle='#f3f2ee'; ctx.font='11px monospace';
-    ctx.fillText('Placa + (E ↓)', sx+8, sy-13);
-    ctx.fillText('Placa -', sx+8, sy+sh+19);
-    ctx.fillText('Selector E×B', sx+8, sy+18);
+    document.getElementById('v-E').textContent = `${(E / 1e3).toFixed(0)} kV/m`;
+    document.getElementById('v-B').textContent = `${B.toFixed(2).replace('.', ',')} T`;
+    document.getElementById('v-V').textContent = `${(V / 1e3).toFixed(0)} kV`;
+    document.getElementById('v-A').textContent = `${A} u`;
 
-    ctx.strokeStyle='rgba(230,162,60,.38)';
-    for(let x=sx+24;x<sx+sw-10;x+=36){
-      ctx.beginPath();ctx.moveTo(x,sy+24);ctx.lineTo(x,sy+sh-16);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(x-4,sy+sh-22);ctx.lineTo(x,sy+sh-16);ctx.lineTo(x+4,sy+sh-22);ctx.stroke();
+    const cv = document.getElementById('c-lorentz');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.fillStyle = '#020202';
+    ctx.fillRect(0, 0, W, H);
+
+    const sx = 36, sy = 84, sw = 250, sh = 136;
+    ctx.fillStyle = '#14110b';
+    ctx.fillRect(sx, sy, sw, sh);
+    ctx.fillStyle = '#e6a23c';
+    ctx.fillRect(sx, sy - 8, sw, 8);
+    ctx.fillStyle = '#e05a47';
+    ctx.fillRect(sx, sy + sh, sw, 8);
+    ctx.strokeStyle = '#3a3a3a';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(sx, sy, sw, sh);
+
+    ctx.fillStyle = '#f3f2ee';
+    ctx.font = '11px monospace';
+    ctx.fillText('Placa + (E ↓)', sx + 8, sy - 13);
+    ctx.fillText('Placa -', sx + 8, sy + sh + 19);
+    ctx.fillText('Selector E×B', sx + 8, sy + 18);
+
+    ctx.strokeStyle = 'rgba(230,162,60,.45)';
+    for (let x = sx + 24; x < sx + sw - 10; x += 36) {
+      ctx.beginPath(); ctx.moveTo(x, sy + 24); ctx.lineTo(x, sy + sh - 16); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 4, sy + sh - 22); ctx.lineTo(x, sy + sh - 16); ctx.lineTo(x + 4, sy + sh - 22); ctx.stroke();
     }
-    ctx.fillStyle='rgba(151,168,186,.8)'; ctx.font='11px monospace';
-    for(let x=sx+16;x<sx+sw-12;x+=48){
-      for(let y=sy+38;y<sy+sh-14;y+=44){ ctx.fillText('×',x,y); }
+
+    ctx.fillStyle = 'rgba(151,168,186,.85)';
+    ctx.font = '11px monospace';
+    for (let x = sx + 16; x < sx + sw - 12; x += 48) {
+      for (let y = sy + 38; y < sy + sh - 14; y += 44) {
+        ctx.fillText('×', x, y);
+      }
     }
 
-    const midY=sy+sh/2;
-    ctx.strokeStyle='#e6a23c'; ctx.lineWidth=2.5; ctx.setLineDash([6,4]);
-    ctx.beginPath();ctx.moveTo(10,midY);ctx.lineTo(sx+sw,midY);ctx.stroke();
+    const midY = sy + sh / 2;
+    ctx.strokeStyle = '#e6a23c';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(10, midY); ctx.lineTo(sx + sw, midY); ctx.stroke();
     ctx.setLineDash([]);
 
-    const detX=sx+sw+16;
-    const rPx=Math.max(22, Math.min(118, r*420));
-    ctx.fillStyle='#0a120d'; ctx.fillRect(detX, 34, W-detX-18, H-58);
-    ctx.strokeStyle='#2f4b38'; ctx.strokeRect(detX, 34, W-detX-18, H-58);
-    ctx.fillStyle='#6abf7b'; ctx.font='11px monospace';
-    ctx.fillText('Cámara B (×)', detX+10, 52);
+    const detX = sx + sw + 16;
+    const rPx = Math.max(20, Math.min(118, r * 420));
+    ctx.fillStyle = '#0a120d';
+    ctx.fillRect(detX, 34, W - detX - 18, H - 58);
+    ctx.strokeStyle = '#2f4b38';
+    ctx.strokeRect(detX, 34, W - detX - 18, H - 58);
+    ctx.fillStyle = '#6abf7b';
+    ctx.font = '11px monospace';
+    ctx.fillText('Cámara B (×)', detX + 10, 52);
 
-    ctx.strokeStyle='#6abf7b'; ctx.lineWidth=2.6;
-    ctx.beginPath(); ctx.arc(detX, midY+rPx, rPx, -Math.PI/2, 0); ctx.stroke();
+    ctx.strokeStyle = '#6abf7b';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(detX, midY + rPx, rPx, -Math.PI / 2, 0);
+    ctx.stroke();
 
-    ctx.strokeStyle='#f3f2ee'; ctx.lineWidth=3;
-    ctx.beginPath(); ctx.moveTo(detX+rPx, midY); ctx.lineTo(detX+rPx, H-26); ctx.stroke();
-    ctx.fillStyle='#f3f2ee'; ctx.font='10px monospace';
-    ctx.fillText(`r=${(r*100).toFixed(1)}cm`, detX+Math.min(rPx+6, 110), midY+rPx-6);
+    ctx.strokeStyle = '#f3f2ee';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(detX + rPx, midY);
+    ctx.lineTo(detX + rPx, H - 26);
+    ctx.stroke();
+
+    ctx.fillStyle = '#f3f2ee';
+    ctx.font = '10px monospace';
+    ctx.fillText(`r=${(r * 100).toFixed(1)}cm`, detX + Math.min(rPx + 6, 110), midY + rPx - 6);
 
     setTexHTML(
       document.getElementById('n-lorentz'),
-      `$v_s = E/B = ${(vs/1e6).toFixed(2)}\\times 10^6\\text{ m/s}$ · $v_{\\Delta V} = ${(vAcc/1e6).toFixed(2)}\\times 10^6\\text{ m/s}$ · $r = ${(r*100).toFixed(2)}\\text{ cm}$.`
+      `$v_s = E/B = ${(vs / 1e6).toFixed(2)}\\times 10^6\\text{ m/s}$ · $v_{\\Delta V} = ${(vAcc / 1e6).toFixed(2)}\\times 10^6\\text{ m/s}$ · $r = ${(r * 100).toFixed(2)}\\text{ cm}$.`
     );
   }
-  [sE,sB,sV,sA].forEach(x=>x.oninput=drawLorentz);
+  [sE, sB, sV, sA].forEach(x => { x.oninput = drawLorentz; x.onchange = drawLorentz; });
 
   // Sim 2: Rel
-  const sBeta=document.getElementById('s-beta'),sPart=document.getElementById('s-part');
-  function drawRel(){
-    const b=parseFloat(sBeta.value),g=1/Math.sqrt(1-b*b),m0=parseFloat(sPart.value),Et=g*m0,Ec=(g-1)*m0;
-    document.getElementById('v-beta').textContent=`${b.toFixed(3).replace('.',',')} c`;
-    const cv=document.getElementById('c-rel'),ctx=cv.getContext('2d');
-    ctx.fillStyle='#020202';ctx.fillRect(0,0,cv.width,cv.height);
-    const pad={l:50,r:20,t:20,b:36},pw=cv.width-pad.l-pad.r,ph=cv.height-pad.t-pad.b;
-    ctx.strokeStyle='#333';ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+ph);ctx.lineTo(pad.l+pw,pad.t+ph);ctx.stroke();
-    ctx.strokeStyle='#e6a23c';ctx.lineWidth=2.5;ctx.beginPath();
-    for(let i=0;i<=100;i++){const x=i/100*0.995,y=1/Math.sqrt(1-x*x),px=pad.l+x/0.995*pw,py=pad.t+ph-Math.min(1,y/10)*ph;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+  const sBeta = document.getElementById('s-beta');
+  const sPart = document.getElementById('s-part');
+  function drawRel() {
+    const b = parseFloat(sBeta.value);
+    const g = 1 / Math.sqrt(1 - b * b);
+    const m0 = parseFloat(sPart.value);
+    const Et = g * m0;
+    const Ec = (g - 1) * m0;
+    document.getElementById('v-beta').textContent = `${b.toFixed(3).replace('.', ',')} c`;
+
+    const cv = document.getElementById('c-rel');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.fillStyle = '#020202';
+    ctx.fillRect(0, 0, W, H);
+
+    const pad = { l: 50, r: 20, t: 20, b: 36 };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+    ctx.strokeStyle = '#333';
+    ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
+
+    ctx.strokeStyle = '#e6a23c';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const x = i / 100 * 0.995;
+      const y = 1 / Math.sqrt(1 - x * x);
+      const px = pad.l + x / 0.995 * pw;
+      const py = pad.t + ph - Math.min(1, y / 10) * ph;
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
     ctx.stroke();
-    document.getElementById('calc-rel').innerHTML=`$\\gamma = ${g.toFixed(3)}$ · $E_0 = ${m0.toFixed(2)}\\text{ MeV}$ · $E_c = ${Ec.toFixed(2)}\\text{ MeV}$ · $E = ${Et.toFixed(2)}\\text{ MeV}$.`;
-    document.getElementById('n-rel').textContent=`A β = ${b.toFixed(3)} c, el factor de Lorentz es γ = ${g.toFixed(3)}.`;
+
+    const bx = pad.l + b / 0.995 * pw;
+    const by = pad.t + ph - Math.min(1, g / 10) * ph;
+    ctx.fillStyle = '#6abf7b';
+    ctx.beginPath(); ctx.arc(bx, by, 5, 0, Math.PI * 2); ctx.fill();
+
+    setTexHTML(document.getElementById('calc-rel'), `$\\gamma = ${g.toFixed(3)}$ · $E_0 = ${m0.toFixed(2)}\\text{ MeV}$ · $E_c = ${Ec.toFixed(2)}\\text{ MeV}$ · $E = ${Et.toFixed(2)}\\text{ MeV}$.`);
+    setTexHTML(document.getElementById('n-rel'), `A $\\beta = ${b.toFixed(3)}\\,c$, el factor de Lorentz es $\\gamma = ${g.toFixed(3)}$.`);
   }
-  [sBeta,sPart].forEach(x=>x.oninput=drawRel);
+  [sBeta, sPart].forEach(x => { x.oninput = drawRel; x.onchange = drawRel; });
 
   // Sim 3: LINAC
-  const sN=document.getElementById('s-n'),sVm=document.getElementById('s-Vm'),sTubes=document.getElementById('s-tubes');
-  function drawLinac(){
-    const n=parseInt(sN.value),Vm=parseFloat(sVm.value),iT=parseInt(sTubes.value);
-    document.getElementById('v-n').textContent=n; document.getElementById('v-Vm').textContent=Vm+' kV'; document.getElementById('v-tubes').textContent=iT;
-    const cv=document.getElementById('c-linac'),ctx=cv.getContext('2d');
-    ctx.fillStyle='#020202';ctx.fillRect(0,0,cv.width,cv.height);
-    for(let k=0;k<Math.min(12,n);k++){ctx.fillStyle='#191919';ctx.strokeStyle='#e6a23c';ctx.fillRect(30+k*50,180-k*10,36,24);ctx.strokeRect(30+k*50,180-k*10,36,24);}
-    document.getElementById('n-linac').innerHTML=`Cockcroft-Walton ($n=${n}$): $V_{\\max} = ${(2*n*Vm/1e3).toFixed(2)}\\text{ MV}$ · LINAC ($i=${iT}$): $E_i = ${(iT*Vm/1e3).toFixed(2)}\\text{ MeV}$ (si $q=e$).`;
+  const sN = document.getElementById('s-n');
+  const sVm = document.getElementById('s-Vm');
+  const sTubes = document.getElementById('s-tubes');
+  function drawLinac() {
+    const n = parseInt(sN.value, 10);
+    const Vm = parseFloat(sVm.value);
+    const iT = parseInt(sTubes.value, 10);
+    document.getElementById('v-n').textContent = n;
+    document.getElementById('v-Vm').textContent = Vm + ' kV';
+    document.getElementById('v-tubes').textContent = iT;
+
+    const cv = document.getElementById('c-linac');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.fillStyle = '#020202';
+    ctx.fillRect(0, 0, W, H);
+
+    const midX = Math.floor(W * 0.48);
+    ctx.strokeStyle = '#232323';
+    ctx.beginPath(); ctx.moveTo(midX, 14); ctx.lineTo(midX, H - 14); ctx.stroke();
+
+    ctx.fillStyle = '#e6a23c';
+    ctx.font = '12px monospace';
+    ctx.fillText('Cockcroft-Walton (2n Vm)', 18, 26);
+
+    const padL = 48, padR = midX - 18, topY = 52, botY = H - 44;
+    const plotH = botY - topY, plotW = padR - padL;
+    ctx.strokeStyle = '#3a3a3a';
+    ctx.beginPath(); ctx.moveTo(padL, topY); ctx.lineTo(padL, botY); ctx.lineTo(padR, botY); ctx.stroke();
+
+    const vmaxMV = (2 * n * Vm) / 1e3;
+    const refMaxMV = 2 * 12 * 600 / 1e3;
+    let prevY = botY;
+    ctx.strokeStyle = '#e6a23c';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let k = 0; k <= n; k++) {
+      const frac = (k / n) * (vmaxMV / refMaxMV);
+      const x = padL + (k / Math.max(1, n)) * plotW;
+      const y = botY - Math.min(1, frac) * plotH;
+      if (k === 0) ctx.moveTo(x, y);
+      else { ctx.lineTo(x, prevY); ctx.lineTo(x, y); }
+      prevY = y;
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = '#f3f2ee';
+    ctx.font = '11px monospace';
+    ctx.fillText(`Vmax = ${vmaxMV.toFixed(2)} MV`, padL + 6, topY + 14);
+
+    ctx.fillStyle = '#6abf7b';
+    ctx.font = '12px monospace';
+    ctx.fillText('LINAC RF (tubos de deriva)', midX + 18, 26);
+
+    const beamY = Math.floor(H * 0.52);
+    const shown = Math.min(7, Math.max(3, Math.ceil(iT / 14)));
+    let curX = midX + 22;
+    const availW = W - midX - 42;
+    const weights = [];
+    for (let t = 0; t < shown; t++) weights.push(0.45 + Math.min(0.95, 0.12 + 0.14 * (t + 1)));
+    const sumW = weights.reduce((a, b) => a + b, 0);
+
+    for (let t = 0; t < shown; t++) {
+      const segW = (weights[t] / sumW) * availW;
+      const gap = Math.max(5, segW * 0.18);
+      const tubeW = Math.max(10, segW - gap);
+      ctx.fillStyle = t % 2 === 0 ? 'rgba(106,191,123,.18)' : 'rgba(230,162,60,.16)';
+      ctx.strokeStyle = t % 2 === 0 ? '#6abf7b' : '#e6a23c';
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(curX, beamY - 22, tubeW, 44);
+      ctx.strokeRect(curX, beamY - 22, tubeW, 44);
+      curX += segW;
+    }
+
+    const eiMeV = (iT * Vm) / 1e3;
+    setTexHTML(
+      document.getElementById('n-linac'),
+      `Cockcroft-Walton ($n=${n}$): $V_{\\max} = ${vmaxMV.toFixed(2)}\\text{ MV}$ · LINAC ($i=${iT}$): $E_i = ${eiMeV.toFixed(2)}\\text{ MeV}$ (si $q=e$).`
+    );
   }
-  [sN,sVm,sTubes].forEach(x=>x.oninput=drawLinac);
+  [sN, sVm, sTubes].forEach(x => { x.oninput = drawLinac; x.onchange = drawLinac; });
 
   // Sim 4: Cyc
-  const sCycMode=document.getElementById('s-cyc-mode'),sCb=document.getElementById('s-cb'),sCe=document.getElementById('s-ce');
-  function drawCyc(){
-    const mode=sCycMode.value, B=parseFloat(sCb.value), E=parseFloat(sCe.value);
-    document.getElementById('v-cb').textContent=B.toFixed(1).replace('.',',')+' T';
-    document.getElementById('v-ce').textContent=E+' GeV';
-    const cv=document.getElementById('c-cyc'), ctx=cv.getContext('2d');
-    const W=cv.width, H=cv.height;
-    ctx.fillStyle='#020202'; ctx.fillRect(0,0,W,H);
-    const cx=W/2, cy=H/2;
+  const sCycMode = document.getElementById('s-cyc-mode');
+  const sCb = document.getElementById('s-cb');
+  const sCe = document.getElementById('s-ce');
+  function drawCyc() {
+    const mode = sCycMode.value;
+    const B = parseFloat(sCb.value);
+    const E = parseFloat(sCe.value);
+    document.getElementById('v-cb').textContent = B.toFixed(1).replace('.', ',') + ' T';
+    document.getElementById('v-ce').textContent = E + ' GeV';
 
-    if(mode==='cyc'){
-      const turns=5;
-      const maxR=Math.min(126, 230/Math.max(0.5, B));
-      ctx.strokeStyle='#232323'; ctx.lineWidth=1;
-      ctx.beginPath(); ctx.arc(cx,cy,maxR,0,Math.PI*2); ctx.stroke();
+    const cv = document.getElementById('c-cyc');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.fillStyle = '#020202';
+    ctx.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2;
 
-      ctx.strokeStyle='#e6a23c'; ctx.lineWidth=2.2;
+    if (mode === 'cyc') {
+      const turns = 5;
+      const maxR = Math.max(28, Math.min(126, 230 / Math.max(0.5, B)));
+      ctx.strokeStyle = '#232323';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, maxR, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.strokeStyle = '#e6a23c';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      for(let a=0; a<=Math.PI*2*turns; a+=0.08){
-        const r=6+(a/(Math.PI*2*turns))*(maxR-6);
-        const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
-        a===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+      for (let a = 0; a <= Math.PI * 2 * turns; a += 0.08) {
+        const r = 6 + (a / (Math.PI * 2 * turns)) * (maxR - 6);
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+        a === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
       ctx.stroke();
 
-      const fMHz=(1.602e-19*B)/(2*Math.PI*1.673e-27)/1e6;
-      ctx.fillStyle='#f3f2ee'; ctx.font='11px monospace';
+      const fMHz = (1.602e-19 * B) / (2 * Math.PI * 1.673e-27) / 1e6;
+      ctx.fillStyle = '#f3f2ee';
+      ctx.font = '11px monospace';
       ctx.fillText(`Ciclotrón p+ · B=${B.toFixed(1)} T · f_c≈${fMHz.toFixed(1)} MHz`, 16, 24);
-      setTexHTML(document.getElementById('n-cyc'), `Ciclotrón no relativista: $\\omega_c = qB/m$ · $f_c \\approx ${fMHz.toFixed(1)}\\text{ MHz}$ (al subir $B$, el radio se cierra).`);
+      setTexHTML(document.getElementById('n-cyc'), `Ciclotrón no relativista: $\\omega_c = qB/m$ · $f_c \\approx ${fMHz.toFixed(1)}\\text{ MHz}$.`);
     } else {
-      const R_km=(E/(0.3*B))/1e3;
-      const ringR=108;
-      ctx.strokeStyle='#6abf7b'; ctx.lineWidth=3;
-      ctx.beginPath(); ctx.arc(cx,cy,ringR,0,Math.PI*2); ctx.stroke();
-      ctx.strokeStyle='rgba(230,162,60,.45)'; ctx.lineWidth=1.5; ctx.setLineDash([5,5]);
-      ctx.beginPath(); ctx.arc(cx,cy,ringR-12,0,Math.PI*2); ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle='#f3f2ee'; ctx.font='11px monospace';
+      const R_km = (E / (0.3 * B)) / 1e3;
+      const ringR = 108;
+      ctx.strokeStyle = '#6abf7b';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, ringR, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#f3f2ee';
+      ctx.font = '11px monospace';
       ctx.fillText(`Sincrotrón · E=${E} GeV · B=${B.toFixed(1)} T · R≈${R_km.toFixed(2)} km`, 16, 24);
       setTexHTML(document.getElementById('n-cyc'), `Sincrotrón ($E=${E}\\text{ GeV}$, $B=${B}\\text{ T}$): $R = E/(0{,}3 B) \\approx ${R_km.toFixed(3)}\\text{ km}$.`);
     }
   }
-  [sCycMode,sCb,sCe].forEach(x=>x.oninput=drawCyc);
-  function drawAll(){drawLorentz();drawRel();drawLinac();drawCyc();}
+  [sCycMode, sCb, sCe].forEach(x => { x.oninput = drawCyc; x.onchange = drawCyc; });
 
-  // Exam
-  const EXAM=[
-    {q:'¿Qué campo realiza trabajo para acelerar una carga?',opts:['Campo eléctrico','Campo magnético','Ninguno'],ans:0,hint:'$W = \int q\vec{E}\cdot d\vec{r}$',exp:'Solo el campo eléctrico modifica la energía cinética.'},
-    {q:'Condición del selector de velocidades:',opts:['$v_s = E/B$','$v_s = B/E$','$v_s = qEB$'],ans:0,hint:'$qE = qvB$',exp:'Al equilibrar $qE = qvB$ resulta $v_s = E/B$.'},
-    {q:'En un espectrómetro de masas, la relación $m/q$ es:',opts:['$r^2 B^2 / (2|\Delta V|)$','$2|\Delta V|/(r B)$','$r B / \Delta V$'],ans:0,hint:'Combina $r = mv/(qB)$ y $\frac{1}{2}mv^2 = q|\Delta V|$.',exp:'$m/q = r^2 B^2 / (2|\Delta V|)$.'},
-    {q:'Factor de Lorentz $\gamma$ para $\beta = v/c$:',opts:['$(1-\beta^2)^{-1/2}$','$(1+\beta^2)^{-1/2}$','$\sqrt{1-\beta^2}$'],ans:0,hint:'$\gamma \ge 1$',exp:'$\gamma = 1/\sqrt{1-\beta^2}$.'},
-    {q:'Energía relativista total en función del momento:',opts:['$E = \sqrt{(pc)^2 + (mc^2)^2}$','$E = pc + mc^2$','$E = \frac{1}{2}mv^2 + mc^2$'],ans:0,hint:'Invariante relativista',exp:'$E^2 = (pc)^2 + (mc^2)^2$.'},
-    {q:'Voltaje máximo teórico de Cockcroft-Walton ($n$ etapas):',opts:['$2n V_m$','$n^2 V_m$','$V_m/n$'],ans:0,hint:'Multiplicador por etapas',exp:'$V_{\max} = 2n V_m$.'},
-    {q:'Función del gas stripper en un tándem:',opts:['Cambiar polaridad del ion para acelerar dos veces','Enfriar el vacío','Generar RF'],ans:0,hint:'$X^- \to X^+$',exp:'Arranca electrones para reutilizar el potencial.'},
-    {q:'Longitud aproximada del LINAC del SLAC:',opts:['3,2 km','27 km','11 cm'],ans:0,hint:'Acelerador lineal de electrones/positrones',exp:'El SLAC mide 3,2 km y alcanza ~50 GeV.'},
-    {q:'Frecuencia de ciclotrón no relativista:',opts:['$\omega = qB/m$','$\omega = m/(qB)$','$\omega = qvB$'],ans:0,hint:'$m\omega^2 r = qvB$',exp:'$\omega = qB/m$ es independiente de $r$.'},
-    {q:'Causa principal de pérdida de sincronía en un ciclotrón clásico:',opts:['Aumento relativista de $\gamma m$','Inversión del campo $B$','Pérdida de carga'],ans:0,hint:'$\omega_c = qB/(\gamma m)$',exp:'Al crecer $\gamma$, cae la frecuencia angular.'},
-    {q:'En un sincrotrón de radio fijo, para mantener $R$ constante:',opts:['$B$ debe aumentar sincronizado con $E$','$B$ debe hacerse cero','La frecuencia RF debe apagarse'],ans:0,hint:'$R \propto E/B$',exp:'Se sincroniza el campo magnético con el momento/energía.'},
-    {q:'Energía de colisión en el LHC (6,5 TeV por haz):',opts:['13 TeV','6,5 TeV','27 TeV'],ans:0,hint:'Suma de haces opuestos',exp:'$6{,}5 + 6{,}5 = 13\text{ TeV}$.'}
+  function drawAll() { drawLorentz(); drawRel(); drawLinac(); drawCyc(); }
+
+  const EXAM = [
+    { q: '¿Qué campo realiza trabajo para acelerar una carga?', opts: ['Campo eléctrico', 'Campo magnético', 'Ninguno'], ans: 0, hint: '$W = \\int q\\vec{E}\\cdot d\\vec{r}$', exp: 'Solo el campo eléctrico modifica la energía cinética.' },
+    { q: 'Condición del selector de velocidades:', opts: ['$v_s = E/B$', '$v_s = B/E$', '$v_s = qEB$'], ans: 0, hint: '$qE = qvB$', exp: 'Al equilibrar $qE = qvB$ resulta $v_s = E/B$.' },
+    { q: 'En un espectrómetro de masas, la relación $m/q$ es:', opts: ['$r^2 B^2 / (2|\\Delta V|)$', '$2|\\Delta V|/(r B)$', '$r B / \\Delta V$'], ans: 0, hint: 'Combina $r = mv/(qB)$ y $\\frac{1}{2}mv^2 = q|\\Delta V|$.', exp: '$m/q = r^2 B^2 / (2|\\Delta V|)$.' },
+    { q: 'Factor de Lorentz $\\gamma$ para $\\beta = v/c$:', opts: ['$(1-\\beta^2)^{-1/2}$', '$(1+\\beta^2)^{-1/2}$', '$\\sqrt{1-\\beta^2}$'], ans: 0, hint: '$\\gamma \\ge 1$', exp: '$\\gamma = 1/\\sqrt{1-\\beta^2}$.' },
+    { q: 'Energía relativista total en función del momento:', opts: ['$E = \\sqrt{(pc)^2 + (mc^2)^2}$', '$E = pc + mc^2$', '$E = \\frac{1}{2}mv^2 + mc^2$'], ans: 0, hint: 'Invariante relativista', exp: '$E^2 = (pc)^2 + (mc^2)^2$.' },
+    { q: 'Voltaje máximo teórico de Cockcroft-Walton ($n$ etapas):', opts: ['$2n V_m$', '$n^2 V_m$', '$V_m/n$'], ans: 0, hint: 'Multiplicador por etapas', exp: '$V_{\\max} = 2n V_m$.' },
+    { q: 'Función del gas stripper en un tándem:', opts: ['Cambiar polaridad del ion para acelerar dos veces', 'Enfriar el vacío', 'Generar RF'], ans: 0, hint: '$X^- \\to X^+$', exp: 'Arranca electrones para reutilizar el potencial.' },
+    { q: 'Longitud aproximada del LINAC del SLAC:', opts: ['3,2 km', '27 km', '11 cm'], ans: 0, hint: 'Acelerador lineal de electrones/positrones', exp: 'El SLAC mide 3,2 km y alcanza ~50 GeV.' },
+    { q: 'Frecuencia de ciclotrón no relativista:', opts: ['$\\omega = qB/m$', '$\\omega = m/(qB)$', '$\\omega = qvB$'], ans: 0, hint: '$m\\omega^2 r = qvB$', exp: '$\\omega = qB/m$ es independiente de $r$.' },
+    { q: 'Causa principal de pérdida de sincronía en un ciclotrón clásico:', opts: ['Aumento relativista de $\\gamma m$', 'Inversión del campo $B$', 'Pérdida de carga'], ans: 0, hint: '$\\omega_c = qB/(\\gamma m)$', exp: 'Al crecer $\\gamma$, cae la frecuencia angular.' },
+    { q: 'En un sincrotrón de radio fijo, para mantener $R$ constante:', opts: ['$B$ debe aumentar sincronizado con $E$', '$B$ debe hacerse cero', 'La frecuencia RF debe apagarse'], ans: 0, hint: '$R \\propto E/B$', exp: 'Se sincroniza el campo magnético con el momento/energía.' },
+    { q: 'Energía de colisión en el LHC (6,5 TeV por haz):', opts: ['13 TeV', '6,5 TeV', '27 TeV'], ans: 0, hint: 'Suma de haces opuestos', exp: '$6{,}5 + 6{,}5 = 13\\text{ TeV}$.' }
   ];
-  let showHints=false,sec=1500,run=false,iv=null;
-  function renderExam(){
-    document.getElementById('exam-list').innerHTML=EXAM.map((x,i)=>`<div class="q-card" id="eq-${i}"><strong>${i+1}. ${x.q}</strong>${x.opts.map((o,k)=>`<label class="opt"><input type="radio" name="eq${i}" value="${k}"/><span>${o}</span></label>`).join('')}${showHints?`<div class="warn-box">Pista: ${x.hint}</div>`:''}<div class="narrator" id="ef-${i}" style="display:none"></div></div>`).join('');
+
+  let showHints = false, sec = 1500, run = false, iv = null;
+  function renderExam() {
+    const el = document.getElementById('exam-list');
+    el.innerHTML = EXAM.map((x, i) => `
+      <div class="q-card" id="eq-${i}">
+        <strong>${i + 1}. ${x.q}</strong>
+        ${x.opts.map((o, k) => `<label class="opt"><input type="radio" name="eq${i}" value="${k}"/><span>${o}</span></label>`).join('')}
+        ${showHints ? `<div class="warn-box">Pista: ${x.hint}</div>` : ''}
+        <div class="narrator" id="ef-${i}" style="display:none"></div>
+      </div>
+    `).join('');
+    typeset(el);
   }
-  document.getElementById('btn-hints').onclick=()=>{showHints=!showHints;renderExam();renderMath();};
-  document.getElementById('btn-timer').onclick=e=>{if(run){clearInterval(iv);run=false;e.target.textContent='Iniciar';}else{run=true;e.target.textContent='Pausar';iv=setInterval(()=>{if(sec>0){sec--;document.getElementById('timer').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;}},1000);}};
-  document.getElementById('btn-grade').onclick=()=>{
-    let ok=0;
-    EXAM.forEach((x,i)=>{const s=document.querySelector(`input[name="eq${i}"]:checked`),c=s&&parseInt(s.value)===x.ans;if(c)ok++;const card=document.getElementById('eq-'+i),fb=document.getElementById('ef-'+i);card.classList.remove('ok','bad');card.classList.add(c?'ok':'bad');fb.style.display='block';fb.textContent=(c?'✓ ':'✗ ')+x.exp;});
-    const pct=ok/EXAM.length, g=(pct>=0.6?4+3*(pct-0.6)/0.4:1+3*pct/0.6).toFixed(1);
-    st.exams.unshift({date:new Date().toLocaleString('es-CL'),score:`${ok}/${EXAM.length}`,grade:g}); save(st); updateUI();
-    const res=document.getElementById('exam-res'); res.style.display='block';
-    res.innerHTML=`<div class="card" style="display:flex;align-items:center;gap:14px"><div class="badge ${parseFloat(g)>=4?'':'fail'}"><div class="n">${g}</div><small>${parseFloat(g)>=4?'APROBADO':'REPROBADO'}</small></div><div><strong>${ok}/${EXAM.length} correctas</strong> · Guardado en historial.</div></div>`;
+
+  document.getElementById('btn-hints').onclick = () => { showHints = !showHints; renderExam(); };
+  document.getElementById('btn-timer').onclick = e => {
+    if (run) { clearInterval(iv); run = false; e.target.textContent = 'Iniciar'; }
+    else {
+      run = true; e.target.textContent = 'Pausar';
+      iv = setInterval(() => {
+        if (sec > 0) {
+          sec--;
+          document.getElementById('timer').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+        }
+      }, 1000);
+    }
   };
 
-  document.getElementById('exp-json').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,2)],{type:'application/json'}));a.download='aceleradores_bitacora.json';a.click();document.getElementById('msg-json').textContent='JSON descargado.';};
-  document.getElementById('reset-prog').onclick=()=>{st={done:{},exams:[]};save(st);updateUI();document.getElementById('msg-json').textContent='Progreso reiniciado.';};
+  document.getElementById('btn-grade').onclick = () => {
+    let ok = 0;
+    EXAM.forEach((x, i) => {
+      const s = document.querySelector(`input[name="eq${i}"]:checked`);
+      const c = s && parseInt(s.value, 10) === x.ans;
+      if (c) ok++;
+      const card = document.getElementById('eq-' + i);
+      const fb = document.getElementById('ef-' + i);
+      card.classList.remove('ok', 'bad');
+      card.classList.add(c ? 'ok' : 'bad');
+      fb.style.display = 'block';
+      setTexHTML(fb, (c ? '✓ ' : '✗ ') + x.exp);
+    });
+    const pct = ok / EXAM.length;
+    const g = (pct >= 0.6 ? 4 + 3 * (pct - 0.6) / 0.4 : 1 + 3 * pct / 0.6).toFixed(1);
+    st.exams.unshift({ date: new Date().toLocaleString('es-CL'), score: `${ok}/${EXAM.length}`, grade: g });
+    save(st); updateUI();
+    const res = document.getElementById('exam-res');
+    res.style.display = 'block';
+    setTexHTML(res, `<div class="card" style="display:flex;align-items:center;gap:14px"><div class="badge ${parseFloat(g) >= 4 ? '' : 'fail'}"><div class="n">${g}</div><small>${parseFloat(g) >= 4 ? 'APROBADO' : 'REPROBADO'}</small></div><div><strong>${ok}/${EXAM.length} correctas</strong> · Guardado en historial.</div></div>`);
+  };
 
-  let dp=null;
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('btn-install').textContent='↓ Instalar app';});
-  document.getElementById('btn-install').onclick=()=>{if(dp){dp.prompt();dp=null;}else alert('Publica en GitHub Pages (HTTPS) y usa el menú de Chrome para instalar el acceso directo.');};
+  document.getElementById('exp-json').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(st, null, 2)], { type: 'application/json' }));
+    a.download = 'aceleradores_bitacora.json';
+    a.click();
+    document.getElementById('msg-json').textContent = 'JSON descargado.';
+  };
+  document.getElementById('reset-prog').onclick = () => {
+    st = { done: {}, exams: [] }; save(st); updateUI();
+    document.getElementById('msg-json').textContent = 'Progreso reiniciado.';
+  };
 
-  updateUI(); renderExam(); drawAll();
-  window.addEventListener('load',renderMath);
+  let dp = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; document.getElementById('btn-install').textContent = '↓ Instalar app'; });
+  document.getElementById('btn-install').onclick = () => {
+    if (dp) { dp.prompt(); dp = null; }
+    else alert('Publica en GitHub Pages (HTTPS) y usa el menú de Chrome para instalar el acceso directo.');
+  };
+
+  function boot() {
+    updateUI();
+    renderExam();
+    drawAll();
+    renderMath();
+    if (typeof window.renderMathInElement !== 'function') {
+      setTimeout(renderMath, 350);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+  window.addEventListener('load', renderMath);
 })();
 </script>
 </body>
