@@ -383,24 +383,104 @@
   [sBeta,sPart].forEach(x=>x.oninput=drawRel);
 
   const sN=document.getElementById('s-n'),sVm=document.getElementById('s-Vm'),sTubes=document.getElementById('s-tubes');
-  function drawLinac(){
-    const n=parseInt(sN.value,10),Vm=parseFloat(sVm.value),iT=parseInt(sTubes.value,10);
+    function drawLinac(){
+    const n=parseInt(sN.value,10), Vm=parseFloat(sVm.value), iT=parseInt(sTubes.value,10);
     document.getElementById('v-n').textContent=n;
     document.getElementById('v-Vm').textContent=Vm+' kV';
     document.getElementById('v-tubes').textContent=iT;
-    const cv=document.getElementById('c-linac'),ctx=cv.getContext('2d');
-    ctx.fillStyle='#020202';ctx.fillRect(0,0,cv.width,cv.height);
-    for(let k=0;k<Math.min(12,n);k++){
-      ctx.fillStyle='#191919';ctx.strokeStyle='#e6a23c';
-      ctx.fillRect(30+k*50,180-k*10,36,24);
-      ctx.strokeRect(30+k*50,180-k*10,36,24);
+
+    const cv=document.getElementById('c-linac'), ctx=cv.getContext('2d');
+    const W=cv.width, H=cv.height;
+    ctx.fillStyle='#020202'; ctx.fillRect(0,0,W,H);
+
+    // Divisor central
+    const midX=Math.floor(W*0.48);
+    ctx.strokeStyle='#232323'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(midX,14); ctx.lineTo(midX,H-14); ctx.stroke();
+
+    // --- Zona izquierda: Multiplicador Cockcroft-Walton ---
+    ctx.fillStyle='#e6a23c'; ctx.font='12px monospace';
+    ctx.fillText('Cockcroft-Walton (2n Vm)', 18, 26);
+
+    const padL=48, padR=midX-18, topY=52, botY=H-44;
+    const plotH=botY-topY, plotW=padR-padL;
+    ctx.strokeStyle='#3a3a3a';
+    ctx.beginPath(); ctx.moveTo(padL,topY); ctx.lineTo(padL,botY); ctx.lineTo(padR,botY); ctx.stroke();
+
+    const vmaxMV=(2*n*Vm)/1e3;
+    const refMaxMV=2*12*600/1e3; // escala fija para apreciar el crecimiento
+    ctx.strokeStyle='#e6a23c'; ctx.lineWidth=2.5;
+    ctx.beginPath();
+    for(let k=0;k<=n;k++){
+      const frac=(k/n)*(vmaxMV/refMaxMV);
+      const x=padL+(k/Math.max(1,n))*plotW;
+      const y=botY-Math.min(1,frac)*plotH;
+      if(k===0) ctx.moveTo(x,y);
+      else { ctx.lineTo(x,prevY); ctx.lineTo(x,y); }
+      prevY=y;
+      if(k>0 && (k===n || n<=6 || k%2===0)){
+        ctx.fillStyle='#9f9f98'; ctx.font='10px monospace';
+        ctx.fillText(`${(2*k*Vm/1e3).toFixed(1)}`, 8, y+3);
+      }
     }
+    var prevY=botY;
+    ctx.stroke();
+
+    ctx.fillStyle='#f3f2ee'; ctx.font='11px monospace';
+    ctx.fillText(`Vmax = ${vmaxMV.toFixed(2)} MV`, padL+6, topY+14);
+    ctx.fillStyle='#9f9f98';
+    ctx.fillText('MV', 14, topY-6);
+    ctx.fillText('Etapas n', padR-54, botY+26);
+
+    // --- Zona derecha: LINAC RF (tubos de deriva) ---
+    ctx.fillStyle='#6abf7b'; ctx.font='12px monospace';
+    ctx.fillText('LINAC RF (tubos de deriva)', midX+18, 26);
+
+    const beamY=Math.floor(H*0.52);
+    ctx.strokeStyle='#2b332b'; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(midX+16,beamY); ctx.lineTo(W-16,beamY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const shown=Math.min(7, Math.max(3, Math.ceil(iT/14)));
+    let curX=midX+22;
+    const availW=W-midX-42;
+    const weights=[];
+    for(let t=0;t<shown;t++){
+      const betaEff=Math.min(0.95, 0.12 + 0.14*(t+1));
+      weights.push(0.45 + betaEff);
+    }
+    const sumW=weights.reduce((a,b)=>a+b,0);
+
+    for(let t=0;t<shown;t++){
+      const segW=(weights[t]/sumW)*availW;
+      const gap=Math.max(5, segW*0.18);
+      const tubeW=Math.max(10, segW-gap);
+      ctx.fillStyle=t%2===0 ? 'rgba(106,191,123,.18)' : 'rgba(230,162,60,.16)';
+      ctx.strokeStyle=t%2===0 ? '#6abf7b' : '#e6a23c';
+      ctx.lineWidth=1.6;
+      ctx.fillRect(curX, beamY-22, tubeW, 44);
+      ctx.strokeRect(curX, beamY-22, tubeW, 44);
+
+      // Flecha de campo RF en el hueco
+      if(t<shown-1){
+        const gx=curX+tubeW+gap*0.5;
+        const dir=t%2===0 ? 1 : -1;
+        ctx.strokeStyle='#f3f2ee'; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.moveTo(gx-dir*4,beamY); ctx.lineTo(gx+dir*4,beamY); ctx.stroke();
+      }
+      curX+=segW;
+    }
+
+    const eiMeV=(iT*Vm)/1e3;
+    ctx.fillStyle='#f3f2ee'; ctx.font='11px monospace';
+    ctx.fillText(`Haz → Ei ≈ ${eiMeV.toFixed(2)} MeV (q=e)`, midX+18, botY+26);
+
     setTexHTML(
       document.getElementById('n-linac'),
-      `Cockcroft-Walton ($n=${n}$): $V_{\\max} = ${(2*n*Vm/1e3).toFixed(2)}\\text{ MV}$ · LINAC ($i=${iT}$): $E_i = ${(iT*Vm/1e3).toFixed(2)}\\text{ MeV}$ (si $q=e$).`
+      `Cockcroft-Walton ($n=${n}$): $V_{\\max} = ${(2*n*Vm/1e3).toFixed(2)}\\text{ MV}$ · LINAC ($i=${iT}$): $E_i = ${(iT*Vm/1e3).toFixed(2)}\\text{ MeV}$ (si $q=e$; en apunte ec. 88 se denota $E_i \\propto i q V_{\\max}$).`
     );
   }
-  [sN,sVm,sTubes].forEach(x=>x.oninput=drawLinac);
+
 
   const sCycMode=document.getElementById('s-cyc-mode'),sCb=document.getElementById('s-cb'),sCe=document.getElementById('s-ce');
   function drawCyc(){
