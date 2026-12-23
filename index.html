@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Laboratorio de Aceleradores de Partículas — Claudio Miranda Obreque</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg:#000; --bg-2:#0a0a0a; --card:#101010; --card-hi:#171717;
+      --border:#232323; --border-hi:#3a3a3a; --text:#f3f2ee; --muted:#9f9f98; --dim:#6f6f69;
+      --amber:#e6a23c; --amber-soft:rgba(230,162,60,.13);
+      --ok:#6abf7b; --ok-soft:rgba(106,191,123,.12);
+      --err:#e05a47; --err-soft:rgba(224,90,71,.12);
+      --steel:#97a8ba; --steel-soft:rgba(151,168,186,.11);
+      --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      --serif:Georgia,Cambria,serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.58;-webkit-font-smoothing:antialiased}
+    button,select,input,textarea{font-family:inherit;color:inherit}
+
+    #cover{min-height:100vh;padding:36px 18px 60px;background:#000}
+    .wrap{max-width:980px;margin:0 auto}
+    .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+    .h1{font-family:var(--serif);font-size:clamp(2rem,5.2vw,3.15rem);line-height:1.09;margin:0 0 12px}
+    .lead{color:var(--muted);font-size:1rem;max-width:740px;margin:0 0 18px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0 18px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:24px}
+    .pill{font-family:var(--mono);font-size:.76rem;padding:5px 10px;border:1px solid var(--border);border-radius:999px;background:var(--bg-2);color:var(--muted)}
+    .pill strong{color:var(--text)} .pill.ok strong{color:var(--ok)}
+    .block-h{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:26px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+    .tema-card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:.14s}
+    @media(hover:hover){.tema-card:hover{border-color:var(--amber);background:var(--card-hi)}}
+    .tema-card.done{border-color:rgba(106,191,123,.48)}
+    .tema-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:.73rem;color:var(--amber)}
+    .tema-card.done .tema-top{color:var(--ok)}
+    .tema-title{font-size:1.06rem;font-weight:700;margin:4px 0 6px}
+    .chips{display:flex;flex-wrap:wrap;gap:5px}
+    .chip{font-family:var(--mono);font-size:.72rem;background:var(--bg-2);border:1px solid var(--border);border-radius:6px;padding:2px 8px;color:#cfcec8}
+
+    #app{display:none;min-height:100vh}
+    .topbar{position:sticky;top:0;z-index:50;height:44px;display:flex;align-items:stretch;background:rgba(0,0,0,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+    .home-btn{background:#000;border:none;border-right:1px solid var(--border);color:var(--amber);padding:0 13px;cursor:pointer;font-size:1rem}
+    .tabs{flex:1;display:flex;overflow-x:auto;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab-btn{background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted);padding:0 13px;cursor:pointer;font-size:.8rem;font-weight:600;white-space:nowrap}
+    .tab-btn.active{color:var(--amber);border-bottom-color:var(--amber);background:#0e0e0e}
+    .tab-btn.done::after{content:" ·";color:var(--ok);font-weight:900}
+
+    main{max-width:1160px;margin:0 auto;padding:16px 14px 60px}
+    .panel{display:none}.panel.active{display:block;animation:fade .18s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+    .grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+    .grid-even{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    @media(max-width:900px){.grid-2,.grid-even{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+    .card h3{margin:0 0 10px;font-size:1rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .story{background:var(--bg-2);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+    .story h2{margin:4px 0 6px;font-size:1.22rem}
+    .eq-box{background:#060706;border:1px solid #252d25;border-radius:9px;padding:10px 12px;margin:8px 0;overflow-x:auto}
+    .narrator{background:var(--ok-soft);border:1px solid rgba(106,191,123,.28);border-left:3px solid var(--ok);border-radius:9px;padding:10px 12px;margin-top:10px;font-size:.88rem}
+    .warn-box{background:var(--amber-soft);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 12px;margin-top:10px;font-size:.85rem;color:#f6e7c5}
+
+    .ctrl{margin-bottom:11px}
+    .ctrl-lbl{display:flex;justify-content:space-between;font-size:.83rem;color:#cccac4;margin-bottom:4px}
+    .ctrl-lbl strong{color:var(--amber);font-family:var(--mono)}
+    input[type="range"]{width:100%;accent-color:var(--amber);cursor:pointer}
+    select,input[type="text"],textarea{width:100%;background:#070707;border:1px solid var(--border-hi);border-radius:7px;padding:8px 10px;font-size:.86rem}
+
+    .btn{background:#171717;border:1px solid var(--border-hi);color:var(--text);padding:7px 12px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer}
+    .btn.amber{background:var(--amber);border-color:var(--amber);color:#000}
+    .btn.primary{background:var(--amber-soft);border-color:rgba(230,162,60,.6);color:#f6d192}
+    .btn.success{background:var(--ok-soft);border-color:rgba(106,191,123,.55);color:#cfead4}
+    .btn.danger{background:var(--err-soft);border-color:rgba(224,90,71,.55);color:#f6c4bc}
+    .btn.sm{padding:5px 9px;font-size:.77rem}
+
+    canvas{display:block;width:100%;height:auto;background:#020202;border:1px solid var(--border);border-radius:10px}
+    table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:8px}
+    th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+    th{background:#0b0b0b}
+
+    .q-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:14px;margin-bottom:11px}
+    .q-card.ok{border-color:rgba(106,191,123,.7)} .q-card.bad{border-color:rgba(224,90,71,.7)}
+    .opt{display:flex;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:.88rem}
+    .opt input{margin-top:3px;accent-color:var(--amber)}
+    .badge{display:inline-flex;flex-direction:column;align-items:center;padding:10px 18px;border-radius:10px;border:2px solid var(--ok);background:#080808}
+    .badge .n{font-size:2rem;font-weight:800;font-family:var(--mono);color:var(--ok);line-height:1}
+    .badge.fail{border-color:var(--err)} .badge.fail .n{color:var(--err)}
+    footer{max-width:1160px;margin:0 auto;padding:14px 14px 36px;color:var(--dim);font-size:.78rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  </style>
+</head>
+<body>
+
+<section id="cover">
+  <div class="wrap">
+    <p class="eyebrow">Estudiante: Claudio Miranda Obreque · Física I</p>
+    <h1 class="h1">Laboratorio de Aceleradores de Partículas</h1>
+    <p class="lead">Guía interactiva extensiva con derivaciones matemáticas en KaTeX, cuadros interactivos, simuladores en tiempo real, corrección de erratas del apunte y examen final (escala 1.0–7.0).</p>
+    <div class="toolbar">
+      <button class="btn amber" onclick="openApp('t1')">Entrar al laboratorio →</button>
+      <button class="btn primary" id="btn-install">↓ Instalar en Chrome</button>
+      <span class="pill ok">Dominados: <strong id="cov-done">0/6</strong></span>
+      <span class="pill">Examen final: <strong id="cov-exam">—</strong></span>
+      <span class="pill" id="cov-env">Modo local</span>
+    </div>
+
+    <div class="block-h">Bloque I · Fundamentos y relatividad</div>
+    <button class="tema-card" id="tc-t1" onclick="openApp('t1')">
+      <div class="tema-top"><span>TEMA 1</span><span>Abrir →</span></div>
+      <div class="tema-title">Electromagnetismo, Lorentz, selector de velocidades y espectrometría</div>
+      <div class="chips"><span class="chip">Coulomb</span><span class="chip">Fuerza de Lorentz</span><span class="chip">Selector v_s = E/B</span><span class="chip">Espectrómetro m/q</span><span class="chip">Simulador interactivo</span></div>
+    </button>
+    <button class="tema-card" id="tc-t2" onclick="openApp('t2')">
+      <div class="tema-top"><span>TEMA 2</span><span>Abrir →</span></div>
+      <div class="tema-title">Relatividad especial, Lorentz, energía y trabajo del campo</div>
+      <div class="chips"><span class="chip">Factor γ</span><span class="chip">Dilatación y contracción</span><span class="chip">Suma de velocidades</span><span class="chip">E² = p²c² + (mc²)²</span><span class="chip">Calculadora γ</span></div>
+    </button>
+
+    <div class="block-h">Bloque II · Aceleradores lineales y circulares</div>
+    <button class="tema-card" id="tc-t3" onclick="openApp('t3')">
+      <div class="tema-top"><span>TEMA 3</span><span>Abrir →</span></div>
+      <div class="tema-title">Aceleradores lineales: voltaje directo, Cockcroft-Walton, Van de Graaff y LINAC</div>
+      <div class="chips"><span class="chip">Multiplicador 2nV</span><span class="chip">Tándem + stripper</span><span class="chip">Tubos de deriva RF</span><span class="chip">SLAC (3,2 km)</span></div>
+    </button>
+    <button class="tema-card" id="tc-t4" onclick="openApp('t4')">
+      <div class="tema-top"><span>TEMA 4</span><span>Abrir →</span></div>
+      <div class="tema-title">Aceleradores circulares: ciclotrón, microtrón y sincrotrón (LHC)</div>
+      <div class="chips"><span class="chip">ω = qB/m</span><span class="chip">Sincrociclotrón / isociclotrón</span><span class="chip">Pista de carreras</span><span class="chip">Imanes multipolares &amp; LHC</span></div>
+    </button>
+
+    <div class="block-h">Bloque III · Comparativa, erratas y evaluación</div>
+    <button class="tema-card" id="tc-t5" onclick="openApp('t5')">
+      <div class="tema-top"><span>TEMA 5</span><span>Abrir →</span></div>
+      <div class="tema-title">Cuadro comparativo, 4 interacciones y erratas del apunte</div>
+      <div class="chips"><span class="chip">Tabla comparativa</span><span class="chip">Erratas de notación</span><span class="chip">Bitácora JSON</span></div>
+    </button>
+    <button class="tema-card" id="tc-t6" onclick="openApp('t6')">
+      <div class="tema-top"><span>EXAMEN FINAL</span><span>Abrir →</span></div>
+      <div class="tema-title">Examen final interactivo (12 preguntas · escala 1.0–7.0)</div>
+      <div class="chips"><span class="chip">Reloj 25 min</span><span class="chip">Pistas</span><span class="chip">Justificación con LaTeX</span><span class="chip">Historial</span></div>
+    </button>
+  </div>
+</section>
+
+<div id="app">
+  <header class="topbar">
+    <button class="home-btn" id="btn-home" title="Portada">⌂</button>
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-t="t1" id="tb-t1">1. Electromagnetismo</button>
+      <button class="tab-btn" data-t="t2" id="tb-t2">2. Relatividad</button>
+      <button class="tab-btn" data-t="t3" id="tb-t3">3. Lineales</button>
+      <button class="tab-btn" data-t="t4" id="tb-t4">4. Circulares y LHC</button>
+      <button class="tab-btn" data-t="t5" id="tb-t5">5. Cuadros y Erratas</button>
+      <button class="tab-btn" data-t="t6" id="tb-t6">6. Examen Final</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel active" id="p-t1">
+      <div class="story"><span class="eyebrow">Tema 1 · Fundamentos</span><h2>Electromagnetismo, Lorentz, selector de velocidades y espectrómetro</h2>
+        <p>Los campos eléctricos aceleran cargas (hacen trabajo $\Delta E = qV$), mientras que los campos magnéticos curvan y enfocan sin hacer trabajo ($\vec{F}_m \perp \vec{v}$).</p>
+        <div class="eq-box">$$\vec{F} = q\left(\vec{E} + \vec{v}\times\vec{B}\right), \qquad v_s = \frac{E}{B}, \qquad r = \frac{mv}{qB}, \qquad \frac{m}{q} = \frac{r^2 B^2}{2|\Delta V|}$$</div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Simulador: Selector + Espectrómetro de masas</h3><canvas id="c-lorentz" width="660" height="330"></canvas><div class="narrator" id="n-lorentz"></div></div>
+        <div class="card"><h3>Controles interactivos</h3>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Campo $E$ (kV/m)</span><strong id="v-E">50 kV/m</strong></div><input type="range" id="s-E" min="10" max="200" value="50" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Campo $B$ (T)</span><strong id="v-B">0,50 T</strong></div><input type="range" id="s-B" min="0.1" max="2.0" step="0.05" value="0.5" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Voltaje acelerador $|\Delta V|$ (kV)</span><strong id="v-V">20 kV</strong></div><input type="range" id="s-V" min="5" max="100" value="20" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Masa isotópica $A$ (u)</span><strong id="v-A">24 u</strong></div><select id="s-A"><option value="24" selected>²⁴Mg (78,7%)</option><option value="25">²⁵Mg (10,1%)</option><option value="26">²⁶Mg (11,2%)</option></select></div>
+          <div class="warn-box"><strong>Nota del apunte:</strong> en las ecuaciones (28)–(31) aparece escrito «$\sin\theta = 1/qE$» por error tipográfico; la condición de equilibrio es $qvB = qE \implies v_s = E/B$.</div>
+        </div>
+      </div>
+      <div class="card"><h3>Mini-reto · Tema 1</h3><p>Si en un selector de velocidades duplicas $E$ manteniendo fijo $B$, ¿qué ocurre con la velocidad seleccionada $v_s$?</p><div class="btn-row"><button class="btn sm" onclick="markDone('t1',false,'Revisa v_s = E/B.')">Se reduce a la mitad</button><button class="btn sm" onclick="markDone('t1',true,'Correcto: v_s = E/B es directamente proporcional a E.')">Se duplica</button><button class="btn sm" onclick="markDone('t1',false,'Depende de E y B.')">No cambia</button></div><div id="fb-t1" class="narrator" style="display:none"></div></div>
+    </section>
+
+    <section class="panel" id="p-t2">
+      <div class="story"><span class="eyebrow">Tema 2 · Relatividad especial</span><h2>Transformaciones de Lorentz, factor $\gamma$ y energía relativista</h2>
+        <div class="eq-box">$$\gamma = \frac{1}{\sqrt{1-\beta^2}}, \quad \beta = \frac{v}{c}, \quad \Delta t = \gamma \Delta t_p, \quad \Delta L = \frac{\Delta L_p}{\gamma}, \quad E^2 = (pc)^2 + (mc^2)^2, \quad E_c = (\gamma - 1)mc^2$$</div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Curva de $\gamma(\beta)$ y $E_c/E_0$</h3><canvas id="c-rel" width="660" height="310"></canvas><div class="narrator" id="n-rel"></div></div>
+        <div class="card"><h3>Calculadora relativista</h3>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Velocidad $\beta = v/c$</span><strong id="v-beta">0,80 c</strong></div><input type="range" id="s-beta" min="0.01" max="0.995" step="0.005" value="0.80" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Partícula</span></div><select id="s-part"><option value="0.511">Electrón (0,511 MeV)</option><option value="938.272" selected>Protón (938,27 MeV)</option><option value="105.658">Muón (105,66 MeV)</option></select></div>
+          <div class="eq-box" id="calc-rel"></div>
+          <div class="warn-box"><strong>Erratas del apunte:</strong> en la ec. (70) figura $m_r = m/(1-u^2/c^2)$ sin raíz (falta $\sqrt{\cdot}$), y en las ecs. (48)–(49) se escribe $\cos\beta = v/c$ en vez de $\beta = v/c$.</div>
+        </div>
+      </div>
+      <div class="card"><h3>Mini-reto · Tema 2</h3><p>El campo magnético estático realiza trabajo sobre una carga móvil:</p><div class="btn-row"><button class="btn sm" onclick="markDone('t2',false,'Recordar W = ∫ F·dr y F_m ⊥ v.')">Sí, aumenta su energía cinética</button><button class="btn sm" onclick="markDone('t2',true,'Correcto: como F_m es perpendicular a v, W_m = 0.')">No, siempre es nulo</button></div><div id="fb-t2" class="narrator" style="display:none"></div></div>
+    </section>
+
+    <section class="panel" id="p-t3">
+      <div class="story"><span class="eyebrow">Tema 3 · Lineales</span><h2>Voltaje directo, Cockcroft-Walton, Van de Graaff y LINAC</h2>
+        <div class="eq-box">$$V_{\text{CW, max}} = 2n V_m, \qquad E_i = i\,q V_{\max}, \qquad L_i = \frac{\beta_i \lambda}{2}$$</div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Multiplicador Cockcroft-Walton y escalera RF</h3><canvas id="c-linac" width="660" height="310"></canvas><div class="narrator" id="n-linac"></div></div>
+        <div class="card"><h3>Parámetros</h3>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Etapas $n$ (CW)</span><strong id="v-n">6</strong></div><input type="range" id="s-n" min="1" max="12" value="6" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Voltaje pico $V_m$ (kV)</span><strong id="v-Vm">300 kV</strong></div><input type="range" id="s-Vm" min="50" max="600" step="25" value="300" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Tubos RF atravesados $i$</span><strong id="v-tubes">20</strong></div><input type="range" id="s-tubes" min="1" max="100" value="20" /></div>
+          <p class="muted">En un <strong>acelerador en tándem</strong>, iones negativos pasan por un <em>gas stripper</em> y aprovechan el alto voltaje dos veces. El <strong>SLAC</strong> (3,2 km) acelera $e^-/e^+$ hasta ~50 GeV.</p>
+        </div>
+      </div>
+      <div class="card"><h3>Mini-reto · Tema 3</h3><p>¿Por qué los tubos de deriva en un LINAC de RF crecen en longitud?</p><div class="btn-row"><button class="btn sm" onclick="markDone('t3',true,'Correcto: mantienen constante el tiempo de tránsito T/2 en cada tubo.')">Para sincronizar con el semiperiodo T/2</button><button class="btn sm" onclick="markDone('t3',false,'No.')">Para reducir el vacío</button></div><div id="fb-t3" class="narrator" style="display:none"></div></div>
+    </section>
+
+    <section class="panel" id="p-t4">
+      <div class="story"><span class="eyebrow">Tema 4 · Circulares y LHC</span><h2>Ciclotrón, microtrón y sincrotrón</h2>
+        <div class="eq-box">$$\omega_c = \frac{qB}{m} \text{ (no relativista)}, \qquad R = \frac{p}{qB} \approx \frac{E}{qcB} \text{ (ultrarrelativista)}$$</div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Trayectoria circular / espiral</h3><canvas id="c-cyc" width="660" height="310"></canvas><div class="narrator" id="n-cyc"></div></div>
+        <div class="card"><h3>Configuración</h3>
+          <div class="ctrl"><select id="s-cyc-mode"><option value="cyc">Ciclotrón (espiral, B fijo)</option><option value="sync">Sincrotrón (radio fijo, B↑ con E)</option></select></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Campo $B$ (T)</span><strong id="v-cb">1,5 T</strong></div><input type="range" id="s-cb" min="0.5" max="5.0" step="0.1" value="1.5" /></div>
+          <div class="ctrl"><div class="ctrl-lbl"><span>Energía (GeV, sincrotrón)</span><strong id="v-ce">100 GeV</strong></div><input type="range" id="s-ce" min="1" max="6500" step="50" value="100" /></div>
+          <p class="muted"><strong>LHC (CERN):</strong> 27 km de circunferencia; haces de protones de 6,5 TeV → 13 TeV en centro de masas (detectores ATLAS, CMS, ALICE, LHCb).</p>
+        </div>
+      </div>
+      <div class="card"><h3>Mini-reto · Tema 4</h3><p>¿Por qué el ciclotrón clásico pierde sincronía a energías relativistas?</p><div class="btn-row"><button class="btn sm" onclick="markDone('t4',true,'Correcto: al aumentar γ, ω_c = qB/(γm) disminuye.')">Porque aumenta γm y cae ω_c</button><button class="btn sm" onclick="markDone('t4',false,'No.')">Porque cambia el signo de q</button></div><div id="fb-t4" class="narrator" style="display:none"></div></div>
+    </section>
+
+    <section class="panel" id="p-t5">
+      <div class="story"><span class="eyebrow">Tema 5 · Cuadros y erratas</span><h2>Comparativa de aceleradores, 4 interacciones y correcciones</h2></div>
+      <div class="card"><h3>Interacciones fundamentales (apunte)</h3>
+        <table><thead><tr><th>Interacción</th><th>Intensidad rel.</th><th>Alcance</th><th>Partículas</th></tr></thead><tbody>
+          <tr><td>Fuerte</td><td>1</td><td>$\sim 10^{-15}\text{ m}$</td><td>Quarks y hadrones</td></tr>
+          <tr><td>Electromagnética</td><td>$\sim 10^{-2}$ (nota: apunte dice $10^{-12}$)</td><td>$\infty$</td><td>Cargas eléctricas</td></tr>
+          <tr><td>Débil</td><td>$\sim 10^{-13}$ (nota: apunte dice $10^{-14}$)</td><td>$\sim 10^{-17}\text{ m}$</td><td>Quarks y leptones</td></tr>
+          <tr><td>Gravitatoria</td><td>$\sim 10^{-38}$ (nota: apunte dice $10^{-40}$)</td><td>$\infty$</td><td>Todas</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card"><h3>Comparativa de aceleradores</h3>
+        <table><thead><tr><th>Tipo</th><th>Principio</th><th>Limitación principal</th></tr></thead><tbody>
+          <tr><td>Voltaje directo / CW / Van de Graaff</td><td>Campo electrostático DC</td><td>Ruptura dieléctrica / efecto corona (MV)</td></tr>
+          <tr><td>LINAC (RF)</td><td>Tubos de deriva + RF</td><td>Longitud y costo para GeV/TeV</td></tr>
+          <tr><td>Ciclotrón</td><td>$B$ fijo + «Des»</td><td>Efectos relativistas ($\gamma$ creciente)</td></tr>
+          <tr><td>Microtrón</td><td>Cavidad RF + imanes de flexión</td><td>Pérdidas / tamaño a muy alta energía</td></tr>
+          <tr><td>Sincrotrón</td><td>Radio fijo, $B(t)$ sincronizado</td><td>Radiación de sincrotrón en $e^-$</td></tr>
+        </table>
+      </div>
+      <div class="card"><h3>Respaldo JSON</h3><div class="btn-row"><button class="btn primary" id="exp-json">Exportar JSON</button><button class="btn danger" id="reset-prog">Reiniciar progreso</button></div><div id="msg-json" class="muted" style="margin-top:8px"></div></div>
+    </section>
+
+    <section class="panel" id="p-t6">
+      <div class="story"><span class="eyebrow">Examen final</span><h2>Evaluación integradora (12 preguntas · escala 1.0–7.0)</h2></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div><strong class="mono" id="timer" style="color:var(--amber);font-size:1.15rem">25:00</strong> <button class="btn sm primary" id="btn-timer">Iniciar</button></div>
+        <div class="btn-row" style="margin:0"><button class="btn sm" id="btn-hints">Mostrar/ocultar pistas</button><button class="btn success" id="btn-grade">Corregir examen</button></div>
+      </div>
+      <div id="exam-res" style="display:none;margin-bottom:12px"></div>
+      <div id="exam-list"></div>
+    </section>
+  </main>
+
+  <footer><span>Laboratorio de Aceleradores de Partículas · Estudiante: Claudio Miranda Obreque</span><span>KaTeX + Canvas · PWA</span></footer>
+</div>
+
+<script>
+(() => {
+  const KEY='accel_lab_v1';
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{done:{},exams:[]};}catch(e){return{done:{},exams:[]};}};
+  const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}};
+  let st=load();
+
+  function renderMath(){if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}}
+
+  const cover=document.getElementById('cover'), app=document.getElementById('app');
+  const tabBtns=[...document.querySelectorAll('.tab-btn')];
+  const panels={t1:'p-t1',t2:'p-t2',t3:'p-t3',t4:'p-t4',t5:'p-t5',t6:'p-t6'};
+
+  window.openApp=t=>{
+    cover.style.display='none'; app.style.display='block';
+    goTab(t||'t1');
+  };
+  document.getElementById('btn-home').onclick=()=>{app.style.display='none';cover.style.display='block';updateUI();renderMath();};
+  function goTab(t){
+    tabBtns.forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+    Object.entries(panels).forEach(([k,id])=>document.getElementById(id).classList.toggle('active',k===t));
+    drawAll(); renderMath(); window.scrollTo(0,0);
+  }
+  tabBtns.forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+
+  window.markDone=(k,ok,msg)=>{
+    const el=document.getElementById('fb-'+k); el.style.display='block'; el.textContent=msg;
+    if(ok){st.done[k]=true;save(st);updateUI();}
+  };
+  function updateUI(){
+    const c=['t1','t2','t3','t4'].filter(k=>st.done[k]).length;
+    document.getElementById('cov-done').textContent=`${c}/4`;
+    document.getElementById('cov-exam').textContent=st.exams.length?`${st.exams[0].grade} (${st.exams[0].score})`:'—';
+    ['t1','t2','t3','t4'].forEach(k=>{
+      document.getElementById('tb-'+k).classList.toggle('done',!!st.done[k]);
+      document.getElementById('tc-'+k).classList.toggle('done',!!st.done[k]);
+    });
+    document.getElementById('cov-env').textContent=(location.protocol==='https:'?'PWA HTTPS':'Archivo local');
+  }
+
+  const sE=document.getElementById('s-E'),sB=document.getElementById('s-B'),sV=document.getElementById('s-V'),sA=document.getElementById('s-A');
+  function drawLorentz(){
+    const E=parseFloat(sE.value)*1e3, B=parseFloat(sB.value), V=parseFloat(sV.value)*1e3, A=parseFloat(sA.value);
+    const e=1.602176634e-19, u=1.6605390666e-27, m=A*u;
+    const vs=E/B, vAcc=Math.sqrt(2*e*V/m), r=m*vAcc/(e*B);
+    document.getElementById('v-E').textContent=`${(E/1e3).toFixed(0)} kV/m`;
+    document.getElementById('v-B').textContent=`${B.toFixed(2).replace('.',',')} T`;
+    document.getElementById('v-V').textContent=`${(V/1e3).toFixed(0)} kV`;
+    document.getElementById('v-A').textContent=`${A} u`;
+    const cv=document.getElementById('c-lorentz'),ctx=cv.getContext('2d');
+    ctx.fillStyle='#020202';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle='#e6a23c';ctx.lineWidth=2;ctx.strokeRect(40,90,220,120);
+    ctx.fillStyle='#f3f2ee';ctx.font='12px monospace';ctx.fillText('Selector E×B',52,82);
+    ctx.beginPath();ctx.moveTo(40,150);ctx.lineTo(260,150);ctx.stroke();
+    ctx.strokeStyle='#6abf7b';ctx.beginPath();ctx.arc(260,150+Math.min(110,r*600),Math.min(110,r*600),-Math.PI/2,0);ctx.stroke();
+    document.getElementById('n-lorentz').innerHTML=`$v_s = E/B = ${(vs/1e6).toFixed(2)}\\times 10^6\\text{ m/s}$ · $v_{\\Delta V} = ${(vAcc/1e6).toFixed(2)}\\times 10^6\\text{ m/s}$ · $r = ${(r*100).toFixed(2)}\\text{ cm}$.`;
+  }
+  [sE,sB,sV,sA].forEach(x=>x.oninput=drawLorentz);
+
+  const sBeta=document.getElementById('s-beta'),sPart=document.getElementById('s-part');
+  function drawRel(){
+    const b=parseFloat(sBeta.value),g=1/Math.sqrt(1-b*b),m0=parseFloat(sPart.value),Et=g*m0,Ec=(g-1)*m0;
+    document.getElementById('v-beta').textContent=`${b.toFixed(3).replace('.',',')} c`;
+    const cv=document.getElementById('c-rel'),ctx=cv.getContext('2d');
+    ctx.fillStyle='#020202';ctx.fillRect(0,0,cv.width,cv.height);
+    const pad={l:50,r:20,t:20,b:36},pw=cv.width-pad.l-pad.r,ph=cv.height-pad.t-pad.b;
+    ctx.strokeStyle='#333';ctx.beginPath();ctx.moveTo(pad.l,pad.t);ctx.lineTo(pad.l,pad.t+ph);ctx.lineTo(pad.l+pw,pad.t+ph);ctx.stroke();
+    ctx.strokeStyle='#e6a23c';ctx.lineWidth=2.5;ctx.beginPath();
+    for(let i=0;i<=100;i++){const x=i/100*0.995,y=1/Math.sqrt(1-x*x),px=pad.l+x/0.995*pw,py=pad.t+ph-Math.min(1,y/10)*ph;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+    ctx.stroke();
+    document.getElementById('calc-rel').innerHTML=`$\\gamma = ${g.toFixed(3)}$ · $E_0 = ${m0.toFixed(2)}\\text{ MeV}$ · $E_c = ${Ec.toFixed(2)}\\text{ MeV}$ · $E = ${Et.toFixed(2)}\\text{ MeV}$.`;
+    document.getElementById('n-rel').textContent=`A β = ${b.toFixed(3)} c, el factor de Lorentz es γ = ${g.toFixed(3)}.`;
+  }
+  [sBeta,sPart].forEach(x=>x.oninput=drawRel);
+
+  const sN=document.getElementById('s-n'),sVm=document.getElementById('s-Vm'),sTubes=document.getElementById('s-tubes');
+  function drawLinac(){
+    const n=parseInt(sN.value),Vm=parseFloat(sVm.value),iT=parseInt(sTubes.value);
+    document.getElementById('v-n').textContent=n; document.getElementById('v-Vm').textContent=Vm+' kV'; document.getElementById('v-tubes').textContent=iT;
+    const cv=document.getElementById('c-linac'),ctx=cv.getContext('2d');
+    ctx.fillStyle='#020202';ctx.fillRect(0,0,cv.width,cv.height);
+    for(let k=0;k<Math.min(12,n);k++){ctx.fillStyle='#191919';ctx.strokeStyle='#e6a23c';ctx.fillRect(30+k*50,180-k*10,36,24);ctx.strokeRect(30+k*50,180-k*10,36,24);}
+    document.getElementById('n-linac').innerHTML=`Cockcroft-Walton ($n=${n}$): $V_{\\max} = ${(2*n*Vm/1e3).toFixed(2)}\\text{ MV}$ · LINAC ($i=${iT}$): $E_i = ${(iT*Vm/1e3).toFixed(2)}\\text{ MeV}$ (si $q=e$).`;
+  }
+  [sN,sVm,sTubes].forEach(x=>x.oninput=drawLinac);
+
+  const sCycMode=document.getElementById('s-cyc-mode'),sCb=document.getElementById('s-cb'),sCe=document.getElementById('s-ce');
+  function drawCyc(){
+    const mode=sCycMode.value,B=parseFloat(sCb.value),E=parseFloat(sCe.value);
+    document.getElementById('v-cb').textContent=B.toFixed(1)+' T'; document.getElementById('v-ce').textContent=E+' GeV';
+    const cv=document.getElementById('c-cyc'),ctx=cv.getContext('2d');
+    ctx.fillStyle='#020202';ctx.fillRect(0,0,cv.width,cv.height);
+    const cx=cv.width/2,cy=cv.height/2;
+    ctx.strokeStyle='#e6a23c';ctx.lineWidth=2;
+    if(mode==='cyc'){ctx.beginPath();for(let a=0;a<Math.PI*10;a+=0.1){const r=8+a*6.2;ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}ctx.stroke();}
+    else{ctx.beginPath();ctx.arc(cx,cy,110,0,Math.PI*2);ctx.stroke();}
+    const R_km=(E/(0.3*B))/1e3;
+    document.getElementById('n-cyc').innerHTML=mode==='cyc'?`Ciclotrón no relativista: $\\omega_c = qB/m$.`:`Sincrotrón ($E=${E}\\text{ GeV}$, $B=${B}\\text{ T}$): $R = E/(0{,}3 B) \\approx ${R_km.toFixed(3)}\\text{ km}$.`;
+  }
+  [sCycMode,sCb,sCe].forEach(x=>x.oninput=drawCyc);
+  function drawAll(){drawLorentz();drawRel();drawLinac();drawCyc();}
+
+  const EXAM=[
+    {q:'¿Qué campo realiza trabajo para acelerar una carga?',opts:['Campo eléctrico','Campo magnético','Ninguno'],ans:0,hint:'W = ∫ qE·dr',exp:'Solo el campo eléctrico modifica la energía cinética.'},
+    {q:'Condición del selector de velocidades:',opts:['v_s = E/B','v_s = B/E','v_s = qEB'],ans:0,hint:'qE = qvB',exp:'Al equilibrar qE = qvB resulta v_s = E/B.'},
+    {q:'Voltaje máximo teórico de Cockcroft-Walton (n etapas):',opts:['2n V_m','n² V_m','V_m/n'],ans:0,hint:'Multiplicador por etapas',exp:'V_max = 2n V_m.'},
+    {q:'Función del gas stripper en un tándem:',opts:['Cambiar polaridad del ion para acelerar dos veces','Enfriar el vacío','Generar RF'],ans:0,hint:'X⁻ → X⁺',exp:'Arranca electrones para reutilizar el potencial.'},
+    {q:'Frecuencia de ciclotrón no relativista:',opts:['ω = qB/m','ω = m/(qB)','ω = qvB'],ans:0,hint:'mω²r = qvB',exp:'ω = qB/m es independiente de r.'},
+    {q:'Energía de colisión en el LHC (6,5 TeV por haz):',opts:['13 TeV','6,5 TeV','27 TeV'],ans:0,hint:'Suma de haces opuestos',exp:'6,5 + 6,5 = 13 TeV.'}
+  ];
+  let showHints=false,sec=1500,run=false,iv=null;
+  function renderExam(){
+    document.getElementById('exam-list').innerHTML=EXAM.map((x,i)=>`<div class="q-card" id="eq-${i}"><strong>${i+1}. ${x.q}</strong>${x.opts.map((o,k)=>`<label class="opt"><input type="radio" name="eq${i}" value="${k}"/><span>${o}</span></label>`).join('')}${showHints?`<div class="warn-box">Pista: ${x.hint}</div>`:''}<div class="narrator" id="ef-${i}" style="display:none"></div></div>`).join('');
+  }
+  document.getElementById('btn-hints').onclick=()=>{showHints=!showHints;renderExam();renderMath();};
+  document.getElementById('btn-timer').onclick=e=>{if(run){clearInterval(iv);run=false;e.target.textContent='Iniciar';}else{run=true;e.target.textContent='Pausar';iv=setInterval(()=>{if(sec>0){sec--;document.getElementById('timer').textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;}},1000);}};
+  document.getElementById('btn-grade').onclick=()=>{
+    let ok=0;
+    EXAM.forEach((x,i)=>{const s=document.querySelector(`input[name="eq${i}"]:checked`),c=s&&parseInt(s.value)===x.ans;if(c)ok++;const card=document.getElementById('eq-'+i),fb=document.getElementById('ef-'+i);card.classList.remove('ok','bad');card.classList.add(c?'ok':'bad');fb.style.display='block';fb.textContent=(c?'✓ ':'✗ ')+x.exp;});
+    const pct=ok/EXAM.length, g=(pct>=0.6?4+3*(pct-0.6)/0.4:1+3*pct/0.6).toFixed(1);
+    st.exams.unshift({date:new Date().toLocaleString('es-CL'),score:`${ok}/${EXAM.length}`,grade:g}); save(st); updateUI();
+    const res=document.getElementById('exam-res'); res.style.display='block';
+    res.innerHTML=`<div class="card" style="display:flex;align-items:center;gap:14px"><div class="badge ${parseFloat(g)>=4?'':'fail'}"><div class="n">${g}</div><small>${parseFloat(g)>=4?'APROBADO':'REPROBADO'}</small></div><div><strong>${ok}/${EXAM.length} correctas</strong> · Guardado en historial.</div></div>`;
+  };
+
+  document.getElementById('exp-json').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,2)],{type:'application/json'}));a.download='aceleradores_bitacora.json';a.click();document.getElementById('msg-json').textContent='JSON descargado.';};
+  document.getElementById('reset-prog').onclick=()=>{st={done:{},exams:[]};save(st);updateUI();document.getElementById('msg-json').textContent='Progreso reiniciado.';};
+
+  let dp=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('btn-install').textContent='↓ Instalar app';});
+  document.getElementById('btn-install').onclick=()=>{if(dp){dp.prompt();dp=null;}else alert('Publica en GitHub Pages (HTTPS) y usa el menú de Chrome para instalar el acceso directo.');};
+
+  updateUI(); renderExam(); drawAll();
+  window.addEventListener('load',renderMath);
+})();
+</script>
+</body>
+</html>
