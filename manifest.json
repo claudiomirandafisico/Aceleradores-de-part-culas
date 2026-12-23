@@ -1,8 +1,8 @@
 {
   "id": "./index.html",
-  "name": "Laboratorio de Aceleradores de Partículas",
-  "short_name": "Lab Aceleradores",
-  "description": "Laboratorio interactivo de Aceleradores de Partículas — Estudiante: Claudio Miranda Obreque.",
+  "name": "Laboratorio de introducción a la física de partículas y cuántica",
+  "short_name": "Lab Partículas",
+  "description": "Laboratorio de introducción a la física de partículas y cuántica — Estudiante: Claudio Miranda Obreque.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
