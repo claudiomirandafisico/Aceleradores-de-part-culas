@@ -267,7 +267,7 @@
 
 <script>
 (() => {
-  const KEY='accel_lab_v2';
+  const KEY='accel_lab_v3';
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{done:{},exams:[]};}catch(e){return{done:{},exams:[]};}};
   const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}};
   let st=load();
@@ -383,7 +383,7 @@
   [sBeta,sPart].forEach(x=>x.oninput=drawRel);
 
   const sN=document.getElementById('s-n'),sVm=document.getElementById('s-Vm'),sTubes=document.getElementById('s-tubes');
-    function drawLinac(){
+  function drawLinac(){
     const n=parseInt(sN.value,10), Vm=parseFloat(sVm.value), iT=parseInt(sTubes.value,10);
     document.getElementById('v-n').textContent=n;
     document.getElementById('v-Vm').textContent=Vm+' kV';
@@ -393,12 +393,11 @@
     const W=cv.width, H=cv.height;
     ctx.fillStyle='#020202'; ctx.fillRect(0,0,W,H);
 
-    // Divisor central
     const midX=Math.floor(W*0.48);
     ctx.strokeStyle='#232323'; ctx.lineWidth=1;
     ctx.beginPath(); ctx.moveTo(midX,14); ctx.lineTo(midX,H-14); ctx.stroke();
 
-    // --- Zona izquierda: Multiplicador Cockcroft-Walton ---
+    // Zona izquierda: escalera Cockcroft-Walton
     ctx.fillStyle='#e6a23c'; ctx.font='12px monospace';
     ctx.fillText('Cockcroft-Walton (2n Vm)', 18, 26);
 
@@ -408,7 +407,8 @@
     ctx.beginPath(); ctx.moveTo(padL,topY); ctx.lineTo(padL,botY); ctx.lineTo(padR,botY); ctx.stroke();
 
     const vmaxMV=(2*n*Vm)/1e3;
-    const refMaxMV=2*12*600/1e3; // escala fija para apreciar el crecimiento
+    const refMaxMV=2*12*600/1e3;
+    let prevY=botY;
     ctx.strokeStyle='#e6a23c'; ctx.lineWidth=2.5;
     ctx.beginPath();
     for(let k=0;k<=n;k++){
@@ -423,7 +423,6 @@
         ctx.fillText(`${(2*k*Vm/1e3).toFixed(1)}`, 8, y+3);
       }
     }
-    var prevY=botY;
     ctx.stroke();
 
     ctx.fillStyle='#f3f2ee'; ctx.font='11px monospace';
@@ -432,7 +431,7 @@
     ctx.fillText('MV', 14, topY-6);
     ctx.fillText('Etapas n', padR-54, botY+26);
 
-    // --- Zona derecha: LINAC RF (tubos de deriva) ---
+    // Zona derecha: LINAC RF con tubos de deriva crecientes
     ctx.fillStyle='#6abf7b'; ctx.font='12px monospace';
     ctx.fillText('LINAC RF (tubos de deriva)', midX+18, 26);
 
@@ -461,7 +460,6 @@
       ctx.fillRect(curX, beamY-22, tubeW, 44);
       ctx.strokeRect(curX, beamY-22, tubeW, 44);
 
-      // Flecha de campo RF en el hueco
       if(t<shown-1){
         const gx=curX+tubeW+gap*0.5;
         const dir=t%2===0 ? 1 : -1;
@@ -480,7 +478,7 @@
       `Cockcroft-Walton ($n=${n}$): $V_{\\max} = ${(2*n*Vm/1e3).toFixed(2)}\\text{ MV}$ · LINAC ($i=${iT}$): $E_i = ${(iT*Vm/1e3).toFixed(2)}\\text{ MeV}$ (si $q=e$; en apunte ec. 88 se denota $E_i \\propto i q V_{\\max}$).`
     );
   }
-
+  [sN,sVm,sTubes].forEach(x=>x.oninput=drawLinac);
 
   const sCycMode=document.getElementById('s-cyc-mode'),sCb=document.getElementById('s-cb'),sCe=document.getElementById('s-ce');
   function drawCyc(){
